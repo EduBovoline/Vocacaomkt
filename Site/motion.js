@@ -118,17 +118,26 @@
 
   /* ---- Cursor halo ---- */
   const halo = document.getElementById('cursorHalo');
-  if (halo && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    let mx = window.innerWidth/2, my = window.innerHeight/2;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (halo && !reducedMotion && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let mx = window.innerWidth / 2, my = window.innerHeight / 2;
     let cx = mx, cy = my;
-    window.addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; });
-    function tick(){
+    let rafId = null;
+    function tick() {
       cx += (mx - cx) * 0.12;
       cy += (my - cy) * 0.12;
       halo.style.transform = `translate(${cx}px, ${cy}px) translate(-50%,-50%)`;
-      requestAnimationFrame(tick);
+      if (Math.abs(mx - cx) >= 0.2 || Math.abs(my - cy) >= 0.2) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
     }
-    tick();
+    window.addEventListener('pointermove', e => {
+      mx = e.clientX;
+      my = e.clientY;
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    }, { passive: true });
   }
 
   /* ---- Open first FAQ by default ---- */

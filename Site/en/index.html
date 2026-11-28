@@ -9,10 +9,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="icon" type="image/png" href="/logo-vocacao.png" />
-<link rel="stylesheet" href="/styles.css" />
-<link rel="stylesheet" href="/styles-sections.css" />
-<link rel="stylesheet" href="/styles-more.css" />
-<link rel="stylesheet" href="/styles-premium.css" />
 
 <!-- Canonical & hreflang -->
 <link rel="canonical" href="https://vocacao.digital/en" />
@@ -30,8 +26,8 @@
 <meta property="og:description" content="No rebuilds from scratch. No $5k agency bills. We take what you have and elevate it to high-converting editorial standards in 5 business days." />
 <meta property="og:image" content="https://vocacao.digital/logo-vocacao.png" />
 <meta name="theme-color" content="#04121b" />
-<script src="/google-tracking.js"></script>
-<script src="/meta-tracking.js"></script>
+<script src="/google-tracking.js" defer></script>
+<script src="/meta-tracking.js" defer></script>
 
 <!-- Schema.org JSON-LD -->
 <script type="application/ld+json">
@@ -94,6 +90,7 @@
   --font-display: 'Poppins', sans-serif;
   --font-body: 'Montserrat', sans-serif;
 }
+*, *::before, *::after { box-sizing: border-box; }
 body {
   margin: 0;
   background: var(--sw-bg);
@@ -251,6 +248,14 @@ footer {
   border-top: 1px solid rgba(255,255,255,0.08);
   color: var(--sw-ink-soft);
   font-size: 0.85rem;
+}
+@media (max-width: 768px) {
+  .polish-wrap { padding: 16px; }
+  .polish-nav { flex-wrap: wrap; gap: 12px; }
+  .polish-nav > div { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .polish-nav > div a { margin-left: 0 !important; }
+  .hero-box { padding: 48px 0 36px; }
+  .guarantee-box { padding: 32px 20px; margin: 40px 0; }
 }
 </style>
 </head>

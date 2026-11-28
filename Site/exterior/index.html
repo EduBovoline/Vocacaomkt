@@ -36,8 +36,8 @@
 <meta name="twitter:title" content="Vocação Exterior | Site Rápido (&lt;0,5s) para Brasileiros no Exterior" />
 <meta name="twitter:description" content="Atendimento em português, entrega em 4 a 5 dias úteis e pagamento único via Stripe sem mensalidade." />
 <meta name="theme-color" content="#04121b" />
-<script src="/google-tracking.js"></script>
-<script src="/meta-tracking.js"></script>
+<script src="/google-tracking.js" defer></script>
+<script src="/meta-tracking.js" defer></script>
 
 <script type="application/ld+json">
 {
@@ -250,8 +250,8 @@
 <div class="nav-overlay" id="navOverlay"></div>
 
 <section class="hero" id="topo">
-  <video class="hero-video-bg" autoplay loop muted playsinline>
-    <source src="/videos/bg-hero-vocacao.mp4" type="video/mp4">
+  <video class="hero-video-bg" autoplay loop muted playsinline preload="none" aria-hidden="true">
+    <source data-src="/videos/bg-hero-vocacao.mp4" type="video/mp4">
   </video>
   <div class="hero-overlay"></div>
   <div class="wrap">
@@ -455,6 +455,23 @@
 
 <script>
 (function () {
+  // Vídeo do hero apenas em desktop sem Save-Data nem prefers-reduced-motion
+  const heroVideo = document.querySelector('.hero-video-bg');
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  if (
+    heroVideo &&
+    !(conn && conn.saveData) &&
+    window.matchMedia('(min-width: 769px) and (prefers-reduced-motion: no-preference)').matches
+  ) {
+    const src = heroVideo.querySelector('source[data-src]');
+    if (src) {
+      src.src = src.getAttribute('data-src');
+      heroVideo.load();
+      const p = heroVideo.play();
+      if (p && p.catch) p.catch(() => {});
+    }
+  }
+
   // Detecção silenciosa apenas entre moedas internacionais (USD / EUR / GBP).
   const UK_TZ = new Set([
     'Europe/London', 'Europe/Belfast', 'Europe/Guernsey',

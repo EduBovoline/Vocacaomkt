@@ -19,19 +19,41 @@
     return; // Pixel ainda não configurado: não carrega nada.
   }
 
-  // Código base oficial do Pixel
-  !function (f, b, e, v, n, t, s) {
-    if (f.fbq) return; n = f.fbq = function () {
-      n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
-    };
-    if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
-    n.queue = []; t = b.createElement(e); t.async = !0;
-    t.src = v; s = b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t, s);
-  }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+  // Inicialização diferida do Meta Pixel após load/idle para proteger FCP/LCP
+  window.fbq = window.fbq || function () {
+    window.fbq.callMethod ? window.fbq.callMethod.apply(window.fbq, arguments) : window.fbq.queue.push(arguments);
+  };
+  if (!window._fbq) window._fbq = window.fbq;
+  window.fbq.push = window.fbq;
+  window.fbq.loaded = !0;
+  window.fbq.version = '2.0';
+  window.fbq.queue = window.fbq.queue || [];
 
-  fbq('init', config.pixelId);
-  fbq('track', 'PageView');
+  var metaLoaded = false;
+  function loadMetaPixel() {
+    if (metaLoaded) return;
+    metaLoaded = true;
+    var t = document.createElement('script');
+    t.async = !0;
+    t.src = 'https://connect.facebook.net/en_US/fbevents.js';
+    var s = document.getElementsByTagName('script')[0];
+    if (s && s.parentNode) s.parentNode.insertBefore(t, s);
+    else document.head.appendChild(t);
+    fbq('init', config.pixelId);
+    fbq('track', 'PageView');
+  }
+  function scheduleMeta() {
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(loadMetaPixel, { timeout: 2500 });
+    } else {
+      window.setTimeout(loadMetaPixel, 1500);
+    }
+  }
+  if (document.readyState === 'complete') {
+    scheduleMeta();
+  } else {
+    window.addEventListener('load', scheduleMeta, { once: true });
+  }
 
   // Parâmetros de campanha (reaproveita o que o google-tracking.js já salvou)
   function getCampaignData() {

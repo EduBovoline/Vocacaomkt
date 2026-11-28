@@ -58,9 +58,10 @@
     gtag('config', config.googleAdsId);
   }
 
-  // Configura Microsoft Clarity (Heatmaps & Gravações) de forma assíncrona
+  // Configura Microsoft Clarity (Heatmaps & Gravações) após load/idle para proteger o LCP
   const clarityId = config.clarityId || 'zjfc5dj13o';
-  if (clarityId && !window.clarity) {
+  function loadClarity() {
+    if (!clarityId || window.clarity) return;
     (function (c, l, a, r, i, t, y) {
       c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
       t = l.createElement(r);
@@ -70,6 +71,18 @@
       if (y && y.parentNode) y.parentNode.insertBefore(t, y);
       else l.head.appendChild(t);
     })(window, document, 'clarity', 'script', clarityId);
+  }
+  function scheduleClarity() {
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(loadClarity, { timeout: 2500 });
+    } else {
+      window.setTimeout(loadClarity, 1500);
+    }
+  }
+  if (document.readyState === 'complete') {
+    scheduleClarity();
+  } else {
+    window.addEventListener('load', scheduleClarity, { once: true });
   }
 
   // Captura Parâmetros de UTM e GCLID da URL para persistência

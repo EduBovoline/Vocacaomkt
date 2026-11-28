@@ -345,7 +345,7 @@
 .faq-q .plus::before { width: 16px; height: 1.5px; transform: translate(-50%,-50%); }
 .faq-q .plus::after { width: 1.5px; height: 16px; transform: translate(-50%,-50%); }
 .faq-item.open .faq-q .plus::after { transform: translate(-50%,-50%) scaleY(0); }
-.faq-item.open .faq-q { color: var(--accent); }
+.faq-item.open .faq-q { color: #7A5E00; }
 .faq-a {
   max-height: 0;
   overflow: hidden;

@@ -44,8 +44,8 @@
 <link rel="apple-touch-icon" href="logo-vocacao.png" />
 <link rel="manifest" href="site.webmanifest" />
 <!-- Google Analytics & Meta Tracking -->
-<script src="google-tracking.js"></script>
-<script src="meta-tracking.js"></script>
+<script src="google-tracking.js" defer></script>
+<script src="meta-tracking.js" defer></script>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -726,25 +726,25 @@
 
 <!-- ============ 1. HERO ============ -->
 <section class="hero" id="home" data-screen-label="01 Hero">
-  <video class="hero-video-bg" autoplay loop muted playsinline>
-    <source src="videos/bg-hero-vocacao.mp4" type="video/mp4">
+  <video class="hero-video-bg" autoplay loop muted playsinline preload="none" aria-hidden="true">
+    <source data-src="videos/bg-hero-vocacao.mp4" type="video/mp4">
   </video>
   <div class="hero-overlay"></div>
   <div class="wrap">
-    <div class="hero-meta reveal">
+    <div class="hero-meta">
       <span class="status"><span class="pulse"></span>Pronto em <b style="margin-left:6px">4 a 5 dias úteis</b></span>
       <span class="eyebrow">Vocação · Sites Profissionais</span>
       <span class="hero-meta-time">R$ 490 Único · <b>Sem Mensalidade</b></span>
     </div>
 
-    <h1 class="reveal" data-d="1" id="hero-headline">Seu próximo cliente merece um <em style="color:#E5B910">site à altura</em> do seu trabalho.</h1>
+    <h1 id="hero-headline">Seu próximo cliente merece um <em style="color:#E5B910">site à altura</em> do seu trabalho.</h1>
 
     <div class="hero-grid">
       <div>
-        <p class="hero-lede reveal" data-d="2">
+        <p class="hero-lede">
           Criamos o site da sua empresa do zero ou reformamos o atual em 4 a 5 dias úteis. Ele abre em menos de meio segundo no celular e manda o cliente direto pro seu WhatsApp, sem reuniões longas e sem você escrever nada.
         </p>
-        <div class="hero-ctas reveal" data-d="3">
+        <div class="hero-ctas">
           <a href="#portfolio" class="btn btn-primary magnet">
             Ver 9 Sites ao Vivo
             <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"></path></svg>
@@ -753,7 +753,7 @@
         </div>
       </div>
 
-      <aside class="hero-aside reveal" data-d="4">
+      <aside class="hero-aside">
         <div class="row">
           <span style="display:inline-flex;align-items:center;gap:8px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E5B910" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>No celular</span>
           <b>Abre em menos de 0,5s</b>
@@ -851,7 +851,7 @@
             Toque para mexer neste site
           </button>
         </div>
-        <iframe class="liquid-iframe" id="activeIframe" src="musgo-in-vitro/index.html" loading="lazy" title="Prévia interativa do site"></iframe>
+        <iframe class="liquid-iframe" id="activeIframe" src="musgo-in-vitro/index.html" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" title="Prévia interativa do site"></iframe>
       </div>
     </div>
   </div>
@@ -902,19 +902,19 @@
 
     <div class="reveal" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:20px; margin-bottom:28px;">
       <div style="background:var(--bg-2); border:1px solid var(--line); border-top:3px solid var(--accent); padding:26px 24px; border-radius:var(--radius);">
-        <span style="font-family:var(--mono); font-size:11px; color:var(--accent); text-transform:uppercase; letter-spacing:0.1em; font-weight:700; display:block; margin-bottom:10px;">Passo 01</span>
+        <span style="font-family:var(--mono); font-size:11px; color:#7A5E00; text-transform:uppercase; letter-spacing:0.1em; font-weight:700; display:block; margin-bottom:10px;">Passo 01</span>
         <h3 style="font-family:var(--display); font-size:clamp(22px, 2.2vw, 26px); margin:0 0 10px; color:var(--ink);">Você manda seu link ou @</h3>
         <p style="font-size:14.5px; line-height:1.55; color:var(--ink-2); margin:0;">Envie o endereço do site atual ou do Instagram da empresa. Se você já usa domínio próprio e e-mails, tudo continua funcionando igual.</p>
       </div>
 
       <div style="background:var(--bg-2); border:1px solid var(--line); border-top:3px solid var(--accent); padding:26px 24px; border-radius:var(--radius);">
-        <span style="font-family:var(--mono); font-size:11px; color:var(--accent); text-transform:uppercase; letter-spacing:0.1em; font-weight:700; display:block; margin-bottom:10px;">Passo 02</span>
+        <span style="font-family:var(--mono); font-size:11px; color:#7A5E00; text-transform:uppercase; letter-spacing:0.1em; font-weight:700; display:block; margin-bottom:10px;">Passo 02</span>
         <h3 style="font-family:var(--display); font-size:clamp(22px, 2.2vw, 26px); margin:0 0 10px; color:var(--ink);">Nós montamos tudo</h3>
         <p style="font-size:14.5px; line-height:1.55; color:var(--ink-2); margin:0;">Sem formulário longo e sem parar seu dia para reuniões. A gente busca suas fotos e informações atuais e organiza a página inteira.</p>
       </div>
 
       <div style="background:var(--bg-2); border:1px solid var(--line); border-top:3px solid var(--accent); padding:26px 24px; border-radius:var(--radius);">
-        <span style="font-family:var(--mono); font-size:11px; color:var(--accent); text-transform:uppercase; letter-spacing:0.1em; font-weight:700; display:block; margin-bottom:10px;">Passo 03</span>
+        <span style="font-family:var(--mono); font-size:11px; color:#7A5E00; text-transform:uppercase; letter-spacing:0.1em; font-weight:700; display:block; margin-bottom:10px;">Passo 03</span>
         <h3 style="font-family:var(--display); font-size:clamp(22px, 2.2vw, 26px); margin:0 0 10px; color:var(--ink);">Você aprova no celular</h3>
         <p style="font-size:14.5px; line-height:1.55; color:var(--ink-2); margin:0;">Em 4 a 5 dias úteis seu site fica no ar, abrindo em menos de 0,5 segundo e com botão direto para o seu WhatsApp.</p>
       </div>
@@ -928,7 +928,7 @@
           <h4 style="font-family:var(--body); font-size:16px; font-weight:700; color:var(--ink); margin:6px 0;">Detalhes da Reforma e Criação de Sites</h4>
           <p style="font-size:13.5px; color:var(--ink-2); line-height:1.5; margin:0 0 12px;">Veja o passo a passo completo, tabela técnica e o comparativo Antes e Depois da Maçã d'Amor e Safety First.</p>
         </div>
-        <span style="font-family:var(--mono); font-size:11.5px; font-weight:700; color:#b38b00;">Abrir página detalhada →</span>
+        <span style="font-family:var(--mono); font-size:11.5px; font-weight:700; color:#7A5E00;">Abrir página detalhada →</span>
       </a>
 
       <a href="/presenca-local" style="display:flex; flex-direction:column; justify-content:space-between; background:var(--bg); border:1px solid var(--line); padding:20px 22px; border-radius:var(--radius); text-decoration:none; color:inherit;">
@@ -937,7 +937,7 @@
           <h4 style="font-family:var(--body); font-size:16px; font-weight:700; color:var(--ink); margin:6px 0;">Organização de Ficha no Google Maps</h4>
           <p style="font-size:13.5px; color:var(--ink-2); line-height:1.5; margin:0 0 12px;">Precisa corrigir endereço, recuperar perfil ou melhorar como sua empresa aparece no mapa? Veja como funciona.</p>
         </div>
-        <span style="font-family:var(--mono); font-size:11.5px; font-weight:700; color:#b38b00;">Ver serviço do Google Maps →</span>
+        <span style="font-family:var(--mono); font-size:11.5px; font-weight:700; color:#7A5E00;">Ver serviço do Google Maps →</span>
       </a>
 
       <a href="/diagnostico" style="display:flex; flex-direction:column; justify-content:space-between; background:var(--bg); border:1px solid var(--line); padding:20px 22px; border-radius:var(--radius); text-decoration:none; color:inherit;">
@@ -946,7 +946,7 @@
           <h4 style="font-family:var(--body); font-size:16px; font-weight:700; color:var(--ink); margin:6px 0;">Diagnóstico Gratuito (2 min)</h4>
           <p style="font-size:13.5px; color:var(--ink-2); line-height:1.5; margin:0 0 12px;">Quer avaliar como sua empresa aparece hoje na busca do Google antes de contratar seu site novo?</p>
         </div>
-        <span style="font-family:var(--mono); font-size:11.5px; font-weight:700; color:#b38b00;">Fazer avaliação rápida →</span>
+        <span style="font-family:var(--mono); font-size:11.5px; font-weight:700; color:#7A5E00;">Fazer avaliação rápida →</span>
       </a>
     </div>
   </div>
@@ -1054,7 +1054,7 @@
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button">Vocês também atendem Google Maps?<span class="plus" aria-hidden="true"></span></button>
-        <div class="faq-a"><div style="padding-top:6px;">Sim. Como complemento opcional, organizamos e ajustamos fichas no Google Maps quando o cliente precisa. Você pode ver os detalhes na <a href="/presenca-local" style="color:var(--accent);font-weight:700;">página de Presença Local</a>.</div></div>
+        <div class="faq-a"><div style="padding-top:6px;">Sim. Como complemento opcional, organizamos e ajustamos fichas no Google Maps quando o cliente precisa. Você pode ver os detalhes na <a href="/presenca-local" style="color:#7A5E00;font-weight:700;">página de Presença Local</a>.</div></div>
       </div>
     </div>
   </div>
@@ -1125,13 +1125,26 @@
   window.__TWEAKS__ = /*EDITMODE-BEGIN*/{
     "accent": "#E5B910",
     "palette": "warm",
-    "displayFont": "Poppins",
-    "bodyFont": "Montserrat",
     "motion": "medium",
     "grain": true
   }/*EDITMODE-END*/;
 </script>
-<script src="motion.js"></script>
+<script src="motion.js" defer></script>
+<script>
+(function () {
+  var v = document.querySelector('.hero-video-bg');
+  if (!v) return;
+  var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  if (conn && conn.saveData) return;
+  if (!window.matchMedia('(min-width: 769px) and (prefers-reduced-motion: no-preference)').matches) return;
+  var src = v.querySelector('source[data-src]');
+  if (!src) return;
+  src.src = src.getAttribute('data-src');
+  v.load();
+  var p = v.play();
+  if (p && p.catch) p.catch(function () {});
+})();
+</script>
 <script>
 (function() {
   var toggle = document.getElementById('navToggle');
