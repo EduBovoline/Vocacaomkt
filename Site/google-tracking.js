@@ -152,8 +152,6 @@
         currency: 'BRL'
       });
     }
-
-    console.log('[Vocação Tracking] Diagnóstico concluído e enviado:', leadData);
   };
 
   // Intercepta cliques em botões do WhatsApp automaticamente em toda a página

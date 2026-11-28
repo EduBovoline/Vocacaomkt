@@ -4,7 +4,8 @@ on:
   push:
     branches:
       - main
-      - configurar_chatbot_whatsapp_vendas
+    paths:
+      - 'Site/**'
   schedule:
     # Executa todo dia às 12:00 UTC (09:00 BRT) para manter as URLs com freshness máximo nos crawlers
     - cron: '0 12 * * *'

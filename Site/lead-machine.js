@@ -241,15 +241,19 @@
       body: JSON.stringify(payload)
     }).then(r => r.ok).catch(() => false);
 
-    // 2. Dispara simultaneamente para o Motor Local (PostgreSQL Twenty CRM + SQLite + DeepSeek Harness)
-    const localPromise = fetch(LOCAL_WEBHOOK_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-      mode: 'cors'
-    }).then(r => r.ok).catch(() => false);
+    // 2. Dispara para o Motor Local apenas em ambiente de desenvolvimento
+    const isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+    const localPromise = isLocalHost
+      ? fetch(LOCAL_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          mode: 'cors'
+        }).then(r => r.ok).catch(() => false)
+      : Promise.resolve(false);
 
     Promise.all([cloudPromise, localPromise]).then(([cloudOk, localOk]) => {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
       if (statusBadge) {
         statusBadge.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E5B910" stroke-width="2.5" style="vertical-align:-2px;margin-right:6px;"><polyline points="20 6 9 17 4 12"/></svg> Dados gravados com segurança · Protocolo ' + escapeHtml(ans.protocol_id);
       }
@@ -449,11 +453,7 @@
         el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); next(); } });
       });
     } else if (step.type === 'contact') {
-      const checked = answers.lgpd_consent !== false;
-      if (answers.lgpd_consent === undefined) {
-        answers.lgpd_consent = true;
-        answers.lgpd_timestamp = new Date().toISOString();
-      }
+      const checked = answers.lgpd_consent === true;
       qArea.innerHTML = `
         <div class="lm-eye">${step.eyebrow}</div>
         <h2>${step.title}</h2>

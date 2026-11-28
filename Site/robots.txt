@@ -4,6 +4,11 @@ Allow: /
 Disallow: /tweaks-panel.jsx
 Disallow: /tweaks.jsx
 Disallow: /screenshots-check/
+Disallow: /legado/
+Disallow: /scripts/
+Disallow: /.i18n-sync-state.json
+Disallow: /tiwshirts/
+Disallow: /cases/
 
 # Motores de Busca & AI Search Bots (GEO / SGE / Gemini / ChatGPT / Perplexity / Claude)
 User-agent: Googlebot

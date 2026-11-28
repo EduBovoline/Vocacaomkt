@@ -10,23 +10,37 @@ import ssl
 import sys
 import urllib.error
 import urllib.request
+from pathlib import Path
 
 INDEXNOW_KEY = "b63a2948c2674e7bb414169dc20689fa"
 HOST = "vocacao.digital"
 KEY_LOCATION = f"https://{HOST}/{INDEXNOW_KEY}.txt"
 
-URLS_TO_INDEX = [
-    f"https://{HOST}/",
-    f"https://{HOST}/exterior",
-    f"https://{HOST}/en",
-    f"https://{HOST}/blog",
-    f"https://{HOST}/vocacao-update.html",
-    f"https://{HOST}/llms.txt",
-    f"https://{HOST}/llms-full.txt",
-    f"https://{HOST}/portfolio.html",
-    f"https://{HOST}/presenca-local.html",
-    f"https://{HOST}/diagnostico.html",
-]
+SITE_DIR = Path(__file__).resolve().parents[1]
+BLOG_DIR = SITE_DIR / "blog"
+
+
+def build_url_list() -> list[str]:
+    urls = [
+        f"https://{HOST}/",
+        f"https://{HOST}/exterior",
+        f"https://{HOST}/en",
+        f"https://{HOST}/blog",
+        f"https://{HOST}/vocacao-update",
+        f"https://{HOST}/llms.txt",
+        f"https://{HOST}/llms-full.txt",
+        f"https://{HOST}/portfolio",
+        f"https://{HOST}/presenca-local",
+        f"https://{HOST}/diagnostico",
+    ]
+    if BLOG_DIR.exists():
+        for post in sorted(BLOG_DIR.glob("*.html")):
+            if post.stem != "index":
+                urls.append(f"https://{HOST}/blog/{post.stem}")
+    return urls
+
+
+URLS_TO_INDEX = build_url_list()
 
 
 def submit_indexnow() -> bool:

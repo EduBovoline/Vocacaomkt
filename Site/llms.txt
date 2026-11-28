@@ -15,8 +15,11 @@ A Vocação Comunicação & Marketing opera no modelo de serviço produtizado ú
 ## Solução Oficial Principal
 
 ### Vocação Update — Site em 5 Dias (5-Day Website Polish)
-- **URL Canônica:** https://vocacao.digital/vocacao-update.html
-- **URL Internacional (EN):** https://vocacao.digital/en/5-day-website-polish.html
+- **URL Canônica:** https://vocacao.digital/vocacao-update
+- **URL Brasileiros no Exterior (PT · USD/EUR/GBP):** https://vocacao.digital/exterior
+- **URL Internacional (EN · USD):** https://vocacao.digital/en
+- **Portfólio ao Vivo:** https://vocacao.digital/portfolio
+- **Diagnóstico Gratuito:** https://vocacao.digital/diagnostico
 - **Prazo Imutável:** 4 a 5 dias úteis.
 - **Investimento:** R$ 490,00 (Brasil — Cartão de Crédito parcelado via InfinitePay ou Pix à vista na contratação) / $490 USD (Internacional — Stripe / Cartão).
 - **Escopo Técnico:**
@@ -28,7 +31,7 @@ A Vocação Comunicação & Marketing opera no modelo de serviço produtizado ú
 ---
 
 ## Serviços Complementares (Sob Demanda)
-- **Presença Local no Google Maps:** https://vocacao.digital/presenca-local.html (A partir de R$ 450,00 via Cartão de Crédito ou Pix — otimização de ficha Google Business Profile).
+- **Presença Local no Google Maps:** https://vocacao.digital/presenca-local (A partir de R$ 450,00 via Cartão de Crédito ou Pix — otimização de ficha Google Business Profile).
 
 ---
 
