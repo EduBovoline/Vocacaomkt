@@ -1,13 +1,12 @@
 /**
  * Vercel Serverless Function — /api/diagnostico
- * Recebe os dados do formulário diagnostico 24/7 na nuvem,
+ * Recebe os dados do formulário /diagnostico 24/7 na nuvem,
  * registra o pacote estruturado [VOCACAO-DB-INTAKE] em contato@vocacao.digital (Zoho SMTP TLS)
  * para sincronização automática com o banco local (Twenty CRM Postgres + SQLite + DeepSeek).
  */
 
 const tls = require('tls');
 
-const ZOHO_HOST = 'smtp.zoho.com';
 const ZOHO_PORT = 465;
 const ZOHO_USER = process.env.ZOHO_USER || 'contato@vocacao.digital';
 const ALLOWED_ORIGINS = new Set([
@@ -28,18 +27,37 @@ function sanitizeHeader(val) {
   return String(val ?? '').replace(/[\r\n]+/g, ' ').trim();
 }
 
-function sendSmtpPacket(subject, htmlBody, jsonPayload, zohoPass) {
+function sendSmtpToHost(host, subject, htmlBody, jsonPayload, zohoPass) {
   return new Promise((resolve, reject) => {
-    const socket = tls.connect(ZOHO_PORT, ZOHO_HOST, {
+    const socket = tls.connect(ZOHO_PORT, host, {
       rejectUnauthorized: true,
-      servername: ZOHO_HOST
+      servername: host
     });
+
+    let settled = false;
     let step = 0;
-    const b64User = Buffer.from(ZOHO_USER).toString('base64');
-    const b64Pass = Buffer.from(zohoPass).toString('base64');
+    let buffer = '';
+
+    const b64User = Buffer.from(ZOHO_USER, 'utf-8').toString('base64');
+    const b64Pass = Buffer.from(zohoPass, 'utf-8').toString('base64');
     const b64Json = Buffer.from(JSON.stringify(jsonPayload), 'utf-8').toString('base64');
     const safeLeadId = sanitizeHeader(jsonPayload.lead_id || 'UNKNOWN');
     const safeSubject = sanitizeHeader(subject);
+
+    const rawBody = [
+      `From: "Vocacao Database Intake" <${ZOHO_USER}>`,
+      `To: <${ZOHO_USER}>`,
+      `Subject: =?UTF-8?B?${Buffer.from(safeSubject, 'utf-8').toString('base64')}?=`,
+      `MIME-Version: 1.0`,
+      `Content-Type: text/html; charset=UTF-8`,
+      `X-Vocacao-Lead-Id: ${safeLeadId}`,
+      ``,
+      htmlBody,
+      `<hr/><pre id="vocacao-db-payload" style="display:none;">VOCACAO_PAYLOAD_B64:${b64Json}:END_PAYLOAD</pre>`
+    ].join('\r\n');
+
+    // Dot-stuffing conforme RFC 5321
+    const stuffedData = rawBody.replace(/^\./gm, '..') + '\r\n.\r\n';
 
     const commands = [
       `EHLO vocacao.digital\r\n`,
@@ -49,43 +67,68 @@ function sendSmtpPacket(subject, htmlBody, jsonPayload, zohoPass) {
       `MAIL FROM:<${ZOHO_USER}>\r\n`,
       `RCPT TO:<${ZOHO_USER}>\r\n`,
       `DATA\r\n`,
-      [
-        `From: "Vocacao Database Intake" <${ZOHO_USER}>`,
-        `To: <${ZOHO_USER}>`,
-        `Subject: =?UTF-8?B?${Buffer.from(safeSubject).toString('base64')}?=`,
-        `MIME-Version: 1.0`,
-        `Content-Type: text/html; charset=UTF-8`,
-        `X-Vocacao-Lead-Id: ${safeLeadId}`,
-        ``,
-        htmlBody,
-        `<hr/><pre id="vocacao-db-payload" style="display:none;">VOCACAO_PAYLOAD_B64:${b64Json}:END_PAYLOAD</pre>`,
-        `.\r\n`
-      ].join('\r\n'),
+      stuffedData,
       `QUIT\r\n`
     ];
 
-    socket.setTimeout(12000, () => {
+    function fail(err) {
+      if (settled) return;
+      settled = true;
       socket.destroy();
-      reject(new Error('SMTP timeout'));
+      reject(err);
+    }
+
+    socket.setTimeout(12000, () => {
+      fail(new Error(`SMTP timeout (${host})`));
     });
 
-    socket.on('data', (data) => {
-      const resp = data.toString();
-      if (resp.startsWith('4') || resp.startsWith('5')) {
-        socket.destroy();
-        return reject(new Error('SMTP Error'));
-      }
-      if (step < commands.length) {
-        socket.write(commands[step]);
-        step++;
-      } else {
-        socket.end();
-        resolve(true);
+    socket.on('data', (chunk) => {
+      buffer += chunk.toString('utf8');
+      const lines = buffer.split('\r\n');
+      buffer = lines.pop(); // preserva linha incompleta
+
+      for (const line of lines) {
+        if (!line) continue;
+        // Resposta intermediária multiline (ex: "250-SIZE ...") -> aguarda linha final "250 "
+        if (/^\d{3}-/.test(line)) continue;
+        if (!/^\d{3}(?: |$)/.test(line)) continue;
+
+        if (line.startsWith('4') || line.startsWith('5')) {
+          return fail(new Error(`SMTP ${host} -> ${line}`));
+        }
+
+        if (step < commands.length) {
+          socket.write(commands[step]);
+          step++;
+        } else if (!settled) {
+          settled = true;
+          socket.end();
+          resolve(true);
+        }
       }
     });
 
-    socket.on('error', (err) => reject(err));
+    socket.on('error', (err) => fail(err));
   });
+}
+
+async function sendSmtpPacket(subject, htmlBody, jsonPayload, zohoPass) {
+  const hosts = Array.from(new Set([
+    (process.env.ZOHO_HOST || '').trim(),
+    'smtppro.zoho.com',
+    'smtp.zoho.com'
+  ].filter(Boolean)));
+
+  let lastErr = null;
+  for (const host of hosts) {
+    try {
+      await sendSmtpToHost(host, subject, htmlBody, jsonPayload, zohoPass);
+      return true;
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr || new Error('SMTP delivery failed');
 }
 
 module.exports = async (req, res) => {
@@ -106,6 +149,7 @@ module.exports = async (req, res) => {
 
   const zohoPass = (process.env.ZOHO_PASSWORD || '').trim();
   if (!zohoPass) {
+    console.error('[api/diagnostico] Missing ZOHO_PASSWORD env var');
     return res.status(503).json({ status: 'error', message: 'Service temporarily unavailable' });
   }
 
@@ -141,6 +185,7 @@ module.exports = async (req, res) => {
     await sendSmtpPacket(subject, htmlBody, payload, zohoPass);
     return res.status(200).json({ status: 'ok', lead_id: leadId });
   } catch (err) {
-    return res.status(200).json({ status: 'queued_fallback' });
+    console.error('[api/diagnostico] SMTP error:', err && err.message ? err.message : err);
+    return res.status(502).json({ status: 'error', message: 'Delivery failed' });
   }
 };

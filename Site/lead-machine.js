@@ -253,9 +253,14 @@
       : Promise.resolve(false);
 
     Promise.all([cloudPromise, localPromise]).then(([cloudOk, localOk]) => {
-      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-      if (statusBadge) {
-        statusBadge.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E5B910" stroke-width="2.5" style="vertical-align:-2px;margin-right:6px;"><polyline points="20 6 9 17 4 12"/></svg> Dados gravados com segurança · Protocolo ' + escapeHtml(ans.protocol_id);
+      if (cloudOk || localOk) {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        if (statusBadge) {
+          statusBadge.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E5B910" stroke-width="2.5" style="vertical-align:-2px;margin-right:6px;"><polyline points="20 6 9 17 4 12"/></svg> Dados gravados com segurança · Protocolo ' + escapeHtml(ans.protocol_id);
+        }
+      } else if (statusBadge) {
+        const waMsg = encodeURIComponent(`Olá! Acabei de preencher o diagnóstico (${ans.empresa || 'minha empresa'} · Protocolo ${ans.protocol_id}) e quero receber meu relatório.`);
+        statusBadge.innerHTML = `<span style="color:#f87171;">Não foi possível confirmar o envio automático.</span> <a href="https://wa.me/5515981512083?text=${waMsg}" target="_blank" rel="noopener noreferrer" style="color:#E5B910;text-decoration:underline;margin-left:6px;">Enviar Protocolo ${escapeHtml(ans.protocol_id)} no WhatsApp →</a>`;
       }
     });
   }
