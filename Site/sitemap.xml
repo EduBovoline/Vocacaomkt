@@ -73,6 +73,14 @@
     <priority>0.6</priority>
   </url>
 
+  <!-- POLÍTICA DE PRIVACIDADE -->
+  <url>
+    <loc>https://vocacao.digital/privacidade</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+
   <!-- BLOG VOCAÇÃO START -->
   <url>
     <loc>https://vocacao.digital/blog</loc>

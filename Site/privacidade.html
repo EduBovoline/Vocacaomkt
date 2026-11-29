@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Política de Privacidade e Cookies (LGPD &amp; GDPR) | Vocação</title>
+<meta name="description" content="Política de Privacidade, tratamento de dados pessoais e gerenciamento de preferências de cookies da Vocação Comunicação & Marketing conforme LGPD e GDPR." />
+<link rel="canonical" href="https://vocacao.digital/privacidade" />
+<meta name="robots" content="index, follow" />
+<link rel="icon" type="image/png" href="/logo-vocacao.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<script src="/google-tracking.js" defer></script>
+<script src="/meta-tracking.js" defer></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #04121b;
+    color: #F8F9F9;
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    line-height: 1.7;
+  }
+  .wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 36px 20px 72px;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+  .brand img { width: 28px; height: 28px; }
+  .back-link {
+    color: #E5B910;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .eyebrow {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #E5B910;
+  }
+  h1 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+    line-height: 1.1;
+    margin: 10px 0 14px;
+    color: #fff;
+  }
+  h2 {
+    font-size: 1.25rem;
+    color: #fff;
+    margin: 32px 0 10px;
+  }
+  p, li {
+    color: #cbd5e1;
+    font-size: 0.98rem;
+  }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  .card {
+    background: rgba(7, 29, 43, 0.85);
+    border: 1px solid rgba(229, 185, 16, 0.3);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin: 28px 0;
+  }
+  .btn-pref {
+    background: #E5B910;
+    color: #04121b;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-weight: 800;
+    font-size: 0.92rem;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  .btn-pref:hover { background: #f2c929; }
+  .status-line {
+    font-family: 'Geist Mono', monospace;
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 10px;
+  }
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #94a3b8;
+    font-size: 0.86rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  a { color: #E5B910; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <a href="/" class="brand"><img src="/logo-vocacao-white-gold.svg" alt="Vocação" width="28" height="28" /> Vocação</a>
+    <a href="/" class="back-link">← Voltar para a página inicial</a>
+  </header>
+
+  <span class="eyebrow">Transparência &amp; Conformidade · LGPD &amp; GDPR</span>
+  <h1>Política de Privacidade e Cookies</h1>
+  <p>Última atualização: 29 de novembro de 2026.</p>
+
+  <div class="card">
+    <strong style="color:#fff;">Gerenciar preferências de cookies</strong>
+    <p style="margin:6px 0 0;">Você pode alterar seu consentimento de métricas e mapas de calor a qualquer momento.</p>
+    <div class="status-line" id="consentStatusText">Status atual: verificando...</div>
+    <button type="button" class="btn-pref" id="btnResetConsent">Alterar preferências de cookies</button>
+  </div>
+
+  <h2>1. Quem trata seus dados (Controlador)</h2>
+  <p>A <strong>Vocação Comunicação &amp; Marketing</strong> (Sorocaba, SP, Brasil — contato oficial: <a href="mailto:contato@vocacao.digital">contato@vocacao.digital</a> e WhatsApp <a href="https://wa.me/5515981512083" target="_blank" rel="noopener noreferrer">+55 (15) 98151-2083</a>) é responsável pelo tratamento dos dados coletados no domínio <code>vocacao.digital</code>.</p>
+
+  <h2>2. Quais dados coletamos e por quê</h2>
+  <ul>
+    <li><strong>Formulário de Diagnóstico (<code>/diagnostico</code>):</strong> nome, telefone/WhatsApp, e-mail opcional, nome da empresa e links informados, usados exclusivamente mediante seu consentimento expresso para elaborar e enviar o diagnóstico solicitado.</li>
+    <li><strong>Atendimento via WhatsApp:</strong> quando você clica para iniciar uma conversa, os dados compartilhados na conversa são usados para responder ao seu orçamento ou dúvida.</li>
+    <li><strong>Pagamentos:</strong> transações no Brasil ocorrem pela <strong>InfinitePay</strong> e pagamentos internacionais via <strong>Stripe</strong>. A Vocação não armazena números de cartão de crédito em seus servidores.</li>
+  </ul>
+
+  <h2>3. Cookies, Mapas de Calor e Analytics</h2>
+  <ul>
+    <li><strong>Microsoft Clarity:</strong> utilizamos mapas de calor e métricas de usabilidade para identificar gargalos visuais nas páginas. Para visitantes da União Europeia e Reino Unido, o carregamento depende de consentimento explícito prévio.</li>
+    <li><strong>Meta Pixel:</strong> utilizado apenas para mensurar conversões de campanhas quando autorizado pelas preferências de cookies.</li>
+  </ul>
+
+  <h2>4. Seus direitos (LGPD — Lei nº 13.709/2018)</h2>
+  <p>Você pode solicitar confirmação de tratamento, acesso, correção, revogação do consentimento ou exclusão dos seus dados pessoais a qualquer momento pelo e-mail <a href="mailto:contato@vocacao.digital">contato@vocacao.digital</a>.</p>
+
+  <hr style="border:none;border-top:1px solid rgba(255,255,255,0.1);margin:40px 0;" />
+
+  <section id="en-summary" lang="en">
+    <span class="eyebrow">Privacy Summary — International Visitors (GDPR / UK GDPR)</span>
+    <h2>Privacy &amp; Cookie Notice</h2>
+    <p>Vocação Comunicação &amp; Marketing processes contact and diagnostic form data solely to respond to your service inquiry. International payments are processed securely through <strong>Stripe</strong>; we do not store card details.</p>
+    <p>For visitors in the European Economic Area and the United Kingdom, non-essential analytics scripts (Microsoft Clarity and Meta Pixel) remain disabled by default until you explicitly click <strong>Accept</strong> in our cookie banner. To update your choice or request data deletion under GDPR/UK GDPR, use the button above or email <a href="mailto:contato@vocacao.digital">contato@vocacao.digital</a>.</p>
+  </section>
+
+  <footer>
+    <span>© 2026 Vocação Comunicação &amp; Marketing</span>
+    <span><a href="/">Brasil</a> · <a href="/exterior">Exterior</a> · <a href="/en">English</a></span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var statusEl = document.getElementById('consentStatusText');
+  var btn = document.getElementById('btnResetConsent');
+
+  function refreshStatus() {
+    var st = null;
+    try { st = localStorage.getItem('vocacao_consent'); } catch (e) {}
+    if (!statusEl) return;
+    if (st === 'granted') statusEl.textContent = 'Status atual: Todos os cookies aceitos (Métricas e Mapas de Calor ativos).';
+    else if (st === 'essential') statusEl.textContent = 'Status atual: Apenas essenciais (Analytics e Pixels desativados).';
+    else statusEl.textContent = 'Status atual: Nenhuma escolha salva ainda.';
+  }
+
+  refreshStatus();
+
+  if (btn) {
+    btn.addEventListener('click', function () {
+      try { localStorage.removeItem('vocacao_consent'); } catch (e) {}
+      refreshStatus();
+      if (window.VocacaoConsent && typeof window.VocacaoConsent.showBanner === 'function') {
+        window.VocacaoConsent.showBanner();
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>

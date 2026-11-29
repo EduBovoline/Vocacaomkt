@@ -32,6 +32,7 @@ def build_url_list() -> list[str]:
         f"https://{HOST}/portfolio",
         f"https://{HOST}/presenca-local",
         f"https://{HOST}/diagnostico",
+        f"https://{HOST}/privacidade",
     ]
     if BLOG_DIR.exists():
         for post in sorted(BLOG_DIR.glob("*.html")):

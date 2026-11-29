@@ -27,10 +27,14 @@ twenty-crm/.env
 openseo/.env
 serpbear/.env
 
-# Backups pesados
+# Backups pesados e bancos temporários
 *.zip
+*.sqlite
+*.db
+*.bak
 backups_legado/
 .temp_leads/
+operacoes/scripts_internos/
 
 # Pastas de Leads e Catálogos
 Catálogo/

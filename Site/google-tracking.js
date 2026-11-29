@@ -1,53 +1,73 @@
 /* ============================================
-   VOCAÇÃO — Google Analytics 4 & Google Ads Tracking Central
+   VOCAÇÃO — Google Analytics 4, Clarity & Consentimento LGPD/GDPR
    ============================================ */
 
 (function () {
   'use strict';
 
-  // Configurações do Google (Substitua pelos seus IDs reais quando disponíveis)
+  const CONSENT_KEY = 'vocacao_consent';
+  const EU_UK_TZ = new Set([
+    'Europe/London', 'Europe/Belfast', 'Europe/Guernsey', 'Europe/Isle_of_Man', 'Europe/Jersey', 'Europe/Gibraltar',
+    'Europe/Amsterdam', 'Europe/Andorra', 'Europe/Athens', 'Europe/Berlin', 'Europe/Bratislava', 'Europe/Brussels',
+    'Europe/Bucharest', 'Europe/Budapest', 'Europe/Busingen', 'Europe/Copenhagen', 'Europe/Dublin', 'Europe/Helsinki',
+    'Europe/Lisbon', 'Europe/Ljubljana', 'Europe/Luxembourg', 'Europe/Madrid', 'Europe/Malta', 'Europe/Monaco',
+    'Europe/Nicosia', 'Europe/Paris', 'Europe/Prague', 'Europe/Riga', 'Europe/Rome', 'Europe/San_Marino',
+    'Europe/Sofia', 'Europe/Stockholm', 'Europe/Tallinn', 'Europe/Vatican', 'Europe/Vienna', 'Europe/Vilnius',
+    'Europe/Warsaw', 'Europe/Zagreb', 'Atlantic/Azores', 'Atlantic/Madeira', 'Atlantic/Canary',
+    'Africa/Ceuta', 'Asia/Nicosia'
+  ]);
+
+  function getConsentStatus() {
+    try {
+      const v = localStorage.getItem(CONSENT_KEY);
+      return (v === 'granted' || v === 'essential') ? v : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function isEUorUK() {
+    try {
+      const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '').trim();
+      return EU_UK_TZ.has(tz);
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function isAnalyticsAllowed() {
+    const status = getConsentStatus();
+    if (status === 'essential') return false;
+    if (isEUorUK()) return status === 'granted';
+    return true;
+  }
+
+  // Configurações do Google e Clarity
   window.VOCACAO_TRACKING_CONFIG = window.VOCACAO_TRACKING_CONFIG || {
-    // ID do Google Analytics 4 (Ex: 'G-XXXXXXXXXX')
     ga4Id: 'G-XXXXXXXXXX',
-
-    // ID de Conversão do Google Ads (Ex: 'AW-XXXXXXXXXX')
     googleAdsId: 'AW-XXXXXXXXXX',
-
-    // Rótulo da Conversão de WhatsApp no Google Ads (Ex: 'AW-123456789/WhatsAppClickLabel')
     whatsappConversionLabel: '',
-
-    // Rótulo da Conversão do Diagnóstico (Lead) no Google Ads (Ex: 'AW-123456789/LeadFormLabel')
     leadConversionLabel: '',
-
-    // ID do Microsoft Clarity (Heatmaps & Gravações)
     clarityId: 'zjfc5dj13o'
   };
 
   const config = window.VOCACAO_TRACKING_CONFIG;
 
-  // Inicializa dataLayer e gtag
   window.dataLayer = window.dataLayer || [];
   function gtag() {
     window.dataLayer.push(arguments);
   }
   window.gtag = gtag;
-
   gtag('js', new Date());
 
-  // Configura GA4 se informado ID válido
   if (config.ga4Id && config.ga4Id !== 'G-XXXXXXXXXX') {
     const scriptGA4 = document.createElement('script');
     scriptGA4.async = true;
     scriptGA4.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(config.ga4Id);
     document.head.appendChild(scriptGA4);
-
-    gtag('config', config.ga4Id, {
-      send_page_view: true,
-      anonymize_ip: true
-    });
+    gtag('config', config.ga4Id, { send_page_view: true, anonymize_ip: true });
   }
 
-  // Configura Google Ads se informado ID válido
   if (config.googleAdsId && config.googleAdsId !== 'AW-XXXXXXXXXX') {
     if (!config.ga4Id || config.ga4Id === 'G-XXXXXXXXXX') {
       const scriptAds = document.createElement('script');
@@ -58,10 +78,10 @@
     gtag('config', config.googleAdsId);
   }
 
-  // Configura Microsoft Clarity (Heatmaps & Gravações) após load/idle para proteger o LCP
+  // Microsoft Clarity (Heatmaps & Gravações) diferido e condicionado a consentimento
   const clarityId = config.clarityId || 'zjfc5dj13o';
   function loadClarity() {
-    if (!clarityId || window.clarity) return;
+    if (!clarityId || window.clarity || !isAnalyticsAllowed()) return;
     (function (c, l, a, r, i, t, y) {
       c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
       t = l.createElement(r);
@@ -72,17 +92,108 @@
       else l.head.appendChild(t);
     })(window, document, 'clarity', 'script', clarityId);
   }
+
   function scheduleClarity() {
+    if (!isAnalyticsAllowed()) return;
     if ('requestIdleCallback' in window) {
       window.requestIdleCallback(loadClarity, { timeout: 2500 });
     } else {
       window.setTimeout(loadClarity, 1500);
     }
   }
+
   if (document.readyState === 'complete') {
     scheduleClarity();
   } else {
     window.addEventListener('load', scheduleClarity, { once: true });
+  }
+
+  // Banner discreto de consentimento LGPD/GDPR
+  function removeBanner() {
+    const existing = document.getElementById('voc-consent-banner');
+    if (existing) existing.remove();
+  }
+
+  function grantConsent() {
+    try { localStorage.setItem(CONSENT_KEY, 'granted'); } catch (e) {}
+    removeBanner();
+    loadClarity();
+    if (typeof window.clarity === 'function') {
+      try { window.clarity('consent', true); } catch (e) {}
+    }
+    window.dispatchEvent(new CustomEvent('vocacao:consent-granted'));
+  }
+
+  function denyConsent() {
+    try { localStorage.setItem(CONSENT_KEY, 'essential'); } catch (e) {}
+    removeBanner();
+    if (typeof window.clarity === 'function') {
+      try { window.clarity('consent', false); } catch (e) {}
+    }
+  }
+
+  function showBanner() {
+    if (!document.body || document.getElementById('voc-consent-banner')) return;
+    const isEn = (document.documentElement.lang || '').toLowerCase().startsWith('en');
+
+    const wrap = document.createElement('aside');
+    wrap.id = 'voc-consent-banner';
+    wrap.setAttribute('aria-label', isEn ? 'Cookie preferences' : 'Preferências de cookies');
+    wrap.style.cssText = [
+      'position:fixed', 'bottom:16px', 'left:16px', 'z-index:9999',
+      'max-width:410px', 'width:calc(100% - 32px)',
+      'background:rgba(4,18,27,0.96)', 'color:#F8F9F9',
+      'border:1px solid rgba(229,185,16,0.38)', 'border-radius:14px',
+      'padding:14px 16px', 'box-shadow:0 14px 36px rgba(0,0,0,0.45)',
+      'font-family:system-ui,-apple-system,sans-serif', 'font-size:12.5px', 'line-height:1.5'
+    ].join(';');
+
+    const msg = document.createElement('p');
+    msg.style.cssText = 'margin:0 0 10px;color:#cbd5e1;';
+    msg.innerHTML = isEn
+      ? 'We use analytics and heatmap cookies to improve conversion. See our <a href="/privacidade#en-summary" style="color:#E5B910;text-decoration:underline;">Privacy Policy</a>.'
+      : 'Usamos cookies de análise e mapa de calor para melhorar sua navegação. Veja a <a href="/privacidade" style="color:#E5B910;text-decoration:underline;">Política de Privacidade</a>.';
+
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;';
+
+    const btnEssential = document.createElement('button');
+    btnEssential.type = 'button';
+    btnEssential.textContent = isEn ? 'Essential only' : 'Apenas essenciais';
+    btnEssential.style.cssText = 'background:transparent;color:#cbd5e1;border:1px solid rgba(255,255,255,0.22);border-radius:8px;padding:7px 12px;font-size:12px;font-weight:600;cursor:pointer;';
+    btnEssential.addEventListener('click', denyConsent);
+
+    const btnAccept = document.createElement('button');
+    btnAccept.type = 'button';
+    btnAccept.textContent = isEn ? 'Accept' : 'Aceitar';
+    btnAccept.style.cssText = 'background:#E5B910;color:#04121b;border:none;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:800;cursor:pointer;';
+    btnAccept.addEventListener('click', grantConsent);
+
+    row.appendChild(btnEssential);
+    row.appendChild(btnAccept);
+    wrap.appendChild(msg);
+    wrap.appendChild(row);
+    document.body.appendChild(wrap);
+  }
+
+  window.VocacaoConsent = {
+    getStatus: getConsentStatus,
+    isEUorUK: isEUorUK,
+    isAnalyticsAllowed: isAnalyticsAllowed,
+    grant: grantConsent,
+    deny: denyConsent,
+    showBanner: showBanner
+  };
+
+  function initBanner() {
+    if (getConsentStatus() === null) {
+      window.setTimeout(showBanner, 900);
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initBanner);
+  } else {
+    initBanner();
   }
 
   // Captura Parâmetros de UTM e GCLID da URL para persistência
@@ -91,24 +202,16 @@
       const urlParams = new URLSearchParams(window.location.search);
       const paramsToSave = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'wbraid', 'gbraid'];
       const campaignData = {};
-
       paramsToSave.forEach(param => {
-        if (urlParams.has(param)) {
-          campaignData[param] = urlParams.get(param);
-        }
+        if (urlParams.has(param)) campaignData[param] = urlParams.get(param);
       });
-
       if (Object.keys(campaignData).length > 0) {
         sessionStorage.setItem('vocacao_utm_data', JSON.stringify(campaignData));
       }
-    } catch (e) {
-      console.warn('[Vocação Tracking] Erro ao capturar parâmetros de campanha:', e);
-    }
+    } catch (e) {}
   }
-
   captureCampaignParams();
 
-  // Função utilitária para obter parâmetros salvos
   function getCampaignData() {
     try {
       const stored = sessionStorage.getItem('vocacao_utm_data');
@@ -118,36 +221,22 @@
     }
   }
 
-  // Tracking de Clique no WhatsApp
   window.trackWhatsAppClick = function (locationLabel) {
     const label = locationLabel || window.location.pathname;
     const campaignData = getCampaignData();
-
-    // Evento GA4
     gtag('event', 'click_whatsapp', {
       event_category: 'Engagement',
       event_label: label,
       page_path: window.location.pathname,
       ...campaignData
     });
-
-    // Conversão Google Ads
     if (config.whatsappConversionLabel) {
-      gtag('event', 'conversion', {
-        send_to: config.whatsappConversionLabel,
-        value: 1.0,
-        currency: 'BRL'
-      });
+      gtag('event', 'conversion', { send_to: config.whatsappConversionLabel, value: 1.0, currency: 'BRL' });
     }
-
-    console.log('[Vocação Tracking] WhatsApp click enviado:', label);
   };
 
-  // Tracking de Conclusão do Diagnóstico (Lead Form)
   window.trackDiagnosticConversion = function (leadData) {
     const campaignData = getCampaignData();
-
-    // Evento GA4
     gtag('event', 'generate_lead', {
       event_category: 'Diagnostic',
       event_label: leadData ? leadData.empresa || 'Empresa Sem Nome' : 'Diagnóstico Concluído',
@@ -156,18 +245,11 @@
       page_path: window.location.pathname,
       ...campaignData
     });
-
-    // Conversão Google Ads
     if (config.leadConversionLabel) {
-      gtag('event', 'conversion', {
-        send_to: config.leadConversionLabel,
-        value: 5.0,
-        currency: 'BRL'
-      });
+      gtag('event', 'conversion', { send_to: config.leadConversionLabel, value: 5.0, currency: 'BRL' });
     }
   };
 
-  // Intercepta cliques em botões do WhatsApp automaticamente em toda a página
   document.addEventListener('click', function (e) {
     const target = e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"]');
     if (target) {
@@ -175,5 +257,4 @@
       window.trackWhatsAppClick(section || target.textContent.trim());
     }
   });
-
 })();

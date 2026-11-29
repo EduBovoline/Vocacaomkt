@@ -1,25 +1,29 @@
 /* ============================================
    VOCAÇÃO — Meta Pixel (Facebook/Instagram Ads) Tracking Central
-   Segue o mesmo padrão do google-tracking.js:
-   enquanto o ID for o de exemplo, NADA é carregado nem enviado.
    ============================================ */
 
 (function () {
   'use strict';
 
   window.VOCACAO_META_CONFIG = window.VOCACAO_META_CONFIG || {
-    // ID do Pixel da Meta (Vocação Pixel PLANO)
     pixelId: '1055819192507297'
   };
 
   var config = window.VOCACAO_META_CONFIG;
   var ativo = config.pixelId && config.pixelId !== 'XXXXXXXXXXXXXXX';
+  if (!ativo) return;
 
-  if (!ativo) {
-    return; // Pixel ainda não configurado: não carrega nada.
+  function canLoadMeta() {
+    if (window.VocacaoConsent && typeof window.VocacaoConsent.isAnalyticsAllowed === 'function') {
+      return window.VocacaoConsent.isAnalyticsAllowed();
+    }
+    try {
+      return localStorage.getItem('vocacao_consent') !== 'essential';
+    } catch (e) {
+      return true;
+    }
   }
 
-  // Inicialização diferida do Meta Pixel após load/idle para proteger FCP/LCP
   window.fbq = window.fbq || function () {
     window.fbq.callMethod ? window.fbq.callMethod.apply(window.fbq, arguments) : window.fbq.queue.push(arguments);
   };
@@ -31,7 +35,7 @@
 
   var metaLoaded = false;
   function loadMetaPixel() {
-    if (metaLoaded) return;
+    if (metaLoaded || !canLoadMeta()) return;
     metaLoaded = true;
     var t = document.createElement('script');
     t.async = !0;
@@ -42,20 +46,23 @@
     fbq('init', config.pixelId);
     fbq('track', 'PageView');
   }
+
   function scheduleMeta() {
+    if (!canLoadMeta()) return;
     if ('requestIdleCallback' in window) {
       window.requestIdleCallback(loadMetaPixel, { timeout: 2500 });
     } else {
       window.setTimeout(loadMetaPixel, 1500);
     }
   }
+
   if (document.readyState === 'complete') {
     scheduleMeta();
   } else {
     window.addEventListener('load', scheduleMeta, { once: true });
   }
+  window.addEventListener('vocacao:consent-granted', loadMetaPixel);
 
-  // Parâmetros de campanha (reaproveita o que o google-tracking.js já salvou)
   function getCampaignData() {
     try {
       var stored = sessionStorage.getItem('vocacao_utm_data');
@@ -65,21 +72,19 @@
     }
   }
 
-  // Clique em qualquer botão de WhatsApp = evento "Contact" (padrão da Meta para conversa)
   document.addEventListener('click', function (e) {
+    if (!metaLoaded) return;
     var alvo = e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"]');
     if (!alvo) return;
-
     var secao = alvo.closest('section') ? alvo.closest('section').id : 'global';
     var dados = getCampaignData();
     dados.content_name = window.location.pathname;
     dados.button_location = secao || 'global';
-
     fbq('track', 'Contact', dados);
   });
 
-  // Conclusão do diagnóstico (formulário) = evento "Lead"
   window.trackMetaLead = function (leadData) {
+    if (!metaLoaded) return;
     var dados = getCampaignData();
     if (leadData && leadData.segmento) dados.content_category = leadData.segmento;
     fbq('track', 'Lead', dados);
