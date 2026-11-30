@@ -9,22 +9,22 @@
     },
     {
       "source": "/vocacao-start",
-      "destination": "/vocacao-update",
+      "destination": "/",
       "statusCode": 301
     },
     {
       "source": "/vocacao-start.html",
-      "destination": "/vocacao-update",
+      "destination": "/",
       "statusCode": 301
     },
     {
       "source": "/tour-virtual",
-      "destination": "/vocacao-update",
+      "destination": "/presenca-local",
       "statusCode": 301
     },
     {
       "source": "/tour-virtual.html",
-      "destination": "/vocacao-update",
+      "destination": "/presenca-local",
       "statusCode": 301
     },
     {

@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Portfólio em Leque de Telas Líquidas — Vocação Comunicação &amp; Marketing</title>
-<meta name="description" content="Explore ao vivo os 9 projetos em destaque da Vocação (Musgo in Vitro, Prof. Chico UEPG, Safety First, Maçã d'Amor, Samurai Car Styling, Sorelle Zanoni, TiwShirts, Manual do Usuário e Jardim Vivo) em um leque interativo de Telas Líquidas responsivas." />
+<meta name="description" content="Explore ao vivo os 9 projetos em destaque da Vocação (Maçã d'Amor, Safety First, Samurai Car Styling, Sorelle Zanoni, Musgo in Vitro, Prof. Chico UEPG, TiwShirts, Manual do Usuário e Jardim Vivo) em um leque interativo de Telas Líquidas responsivas." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600;1,700&family=Montserrat:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -838,6 +838,62 @@ body {
   line-height: 1.55;
 }
 
+.active-proj-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.scope-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: 'Geist Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.scope-badge--standard {
+  background: rgba(229, 185, 16, 0.14);
+  border: 1px solid rgba(229, 185, 16, 0.45);
+  color: #E5B910;
+}
+
+.scope-badge--custom {
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  color: #7dd3fc;
+}
+
+.fan-wing-scope {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-family: 'Geist Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.fan-wing-scope--standard {
+  background: rgba(229, 185, 16, 0.16);
+  border: 1px solid rgba(229, 185, 16, 0.45);
+  color: #E5B910;
+}
+
+.fan-wing-scope--custom {
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  color: #7dd3fc;
+}
+
 /* ==========================================================================
    GOOGLE MAPS LOCAL PRESENCE SECTION
    ========================================================================== */
@@ -1386,11 +1442,11 @@ body {
     <div class="liquid-hud">
       <div class="liquid-hud-left">
         <span class="active-tag-badge">● SITE ATIVO</span>
-        <span class="liquid-hud-url" id="activeHudUrl">musgoinvitro.com.br</span>
+        <span class="liquid-hud-url" id="activeHudUrl">macadamor.com.br · Confeitaria &amp; Eventos</span>
       </div>
       <div class="liquid-hud-actions">
         <button type="button" class="hud-unlock-btn" onclick="disableMobileIframeInteraction()">✕ Rolagem Página</button>
-        <a href="musgo-in-vitro/index.html" target="_blank" id="activeFullLink" class="hud-action-link">Abrir Tela Cheia ↗</a>
+        <a href="maca-de-amor/index.html" target="_blank" id="activeFullLink" class="hud-action-link">Abrir Tela Cheia ↗</a>
       </div>
     </div>
 
@@ -1402,7 +1458,7 @@ body {
           Toque para Navegar ao Vivo neste Site
         </button>
       </div>
-      <iframe class="liquid-iframe" id="activeIframe" src="musgo-in-vitro/index.html" title="Site Ativo no Portfólio"></iframe>
+      <iframe class="liquid-iframe" id="activeIframe" src="maca-de-amor/index.html" title="Site Ativo no Portfólio"></iframe>
     </div>
   </div>
 </section>
@@ -1411,13 +1467,16 @@ body {
 <div style="padding: 0 16px;">
   <div class="active-project-bar">
     <div class="active-project-info">
-      <span style="font-family:'Geist Mono',monospace;font-size:11px;color:var(--accent-gold);letter-spacing:0.15em;text-transform:uppercase;" id="activeProjCategory">PROJETO 01 · BOTÂNICA &amp; TERRÁRIOS ARTESANAIS</span>
-      <h2 id="activeProjTitle">Musgo in Vitro — Terrários, Kokedamas &amp; Catálogo WhatsApp</h2>
-      <p id="activeProjDesc">Vitrine botânica em 8 páginas com galeria filtrável, modal de detalhes e seleção inteligente de referências com orçamento montado no WhatsApp.</p>
+      <div class="active-proj-meta">
+        <span class="scope-badge scope-badge--standard" id="activeProjScopeBadge">Padrão R$ 490 · Página única</span>
+        <span style="font-family:'Geist Mono',monospace;font-size:11px;color:var(--accent-gold);letter-spacing:0.15em;text-transform:uppercase;" id="activeProjCategory">PROJETO 01 · GASTRONOMIA &amp; EVENTOS · SÃO PAULO/SP</span>
+      </div>
+      <h2 id="activeProjTitle">Maçã d'Amor — Confeitaria Gourmet &amp; Eventos</h2>
+      <p id="activeProjDesc">Modernização Vocação Update: de uma página antiga que demorava 4.6s para abrir para uma vitrine editorial gourmet (&lt;0.5s) com pedido pré-montado direto no WhatsApp.</p>
     </div>
     <div style="display:flex;gap:12px;flex-wrap:wrap;width:100%;max-width:fit-content;">
       <a href="https://wa.me/5515981512083" target="_blank" id="activeWhatsappCta" class="pf-nav-cta" style="padding:14px 24px;font-size:13.5px;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;">
-        Quero um site nesse padrão
+        <span id="activeWhatsappCtaLabel">Quero um site nesse padrão (R$ 490)</span>
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
     </div>
@@ -1557,47 +1616,13 @@ body {
 <script>
   const PROJECTS = [
     {
-      id: 'musgo',
-      num: '01',
-      shortName: 'Musgo in Vitro',
-      title: 'Musgo in Vitro — Terrários, Kokedamas & Catálogo WhatsApp',
-      category: 'PROJETO 01 · BOTÂNICA & TERRÁRIOS ARTESANAIS',
-      desc: 'Vitrine botânica em 8 páginas com galeria filtrável, modal de detalhes e seleção inteligente de referências com orçamento montado no WhatsApp.',
-      url: 'musgo-in-vitro/index.html',
-      externalUrl: 'musgo-in-vitro/index.html',
-      domainLabel: 'musgoinvitro.com.br · Terrários & Kokedamas',
-      poster: 'musgo-in-vitro/assets/terrario-1.webp'
-    },
-    {
-      id: 'chico',
-      num: '02',
-      shortName: 'Prof. Chico UEPG',
-      title: 'Prof. Chico · UEPG — Quantum Symmetry Lab 3D',
-      category: 'PROJETO 02 · PLATAFORMA ACADÊMICA & SIMULADOR 3D',
-      desc: 'Laboratório interativo em 3D para ensino de Simetria Molecular, Grupos Pontuais, Tabela de Caracteres e orbitais LCAO-MO construído sob medida.',
-      url: 'chico-uepg/index.html',
-      externalUrl: 'chico-uepg/index.html',
-      domainLabel: 'chicouepg · Quantum Symmetry Lab 3D',
-      poster: 'cases/chico-uepg-poster.svg'
-    },
-    {
-      id: 'safety',
-      num: '03',
-      shortName: 'Safety First',
-      title: 'Safety First — Engenharia, Laudos & Gestão SST',
-      category: 'PROJETO 03 · ENGENHARIA & SEGURANÇA DO TRABALHO (B2B)',
-      desc: 'Transformação de um site institucional estático em uma plataforma B2B imersiva de alta autoridade para captação de contratos industriais (PGR, LTCAT, NR-10, NR-12 e e-Social).',
-      url: 'safety-first/index.html',
-      externalUrl: 'safety-first/index.html',
-      domainLabel: 'safetyfirst.com.br · Engenharia & SST',
-      poster: 'cases/safety-novo.png'
-    },
-    {
       id: 'maca',
-      num: '04',
+      num: '01',
+      scopeType: 'standard',
+      scopeBadge: 'Padrão R$ 490 · Página única',
       shortName: "Maçã d'Amor",
       title: "Maçã d'Amor — Confeitaria Gourmet & Eventos",
-      category: 'PROJETO 04 · GASTRONOMIA & EVENTOS · SÃO PAULO/SP',
+      category: 'PROJETO 01 · GASTRONOMIA & EVENTOS · SÃO PAULO/SP',
       desc: 'Modernização Vocação Update: de uma página antiga que demorava 4.6s para abrir para uma vitrine editorial gourmet (<0.5s) com pedido pré-montado direto no WhatsApp.',
       url: 'maca-de-amor/index.html',
       externalUrl: 'maca-de-amor/index.html',
@@ -1605,11 +1630,27 @@ body {
       poster: 'cases/maca-novo.png'
     },
     {
+      id: 'safety',
+      num: '02',
+      scopeType: 'standard',
+      scopeBadge: 'Padrão R$ 490 · Página única',
+      shortName: 'Safety First',
+      title: 'Safety First — Engenharia, Laudos & Gestão SST',
+      category: 'PROJETO 02 · ENGENHARIA & SEGURANÇA DO TRABALHO (B2B)',
+      desc: 'Transformação de um site institucional estático em uma plataforma B2B imersiva de alta autoridade para captação de contratos industriais (PGR, LTCAT, NR-10, NR-12 e e-Social).',
+      url: 'safety-first/index.html',
+      externalUrl: 'safety-first/index.html',
+      domainLabel: 'safetyfirst.com.br · Engenharia & SST',
+      poster: 'cases/safety-novo.png'
+    },
+    {
       id: 'samurai',
-      num: '05',
+      num: '03',
+      scopeType: 'standard',
+      scopeBadge: 'Padrão R$ 490 · Página única',
       shortName: 'Samurai Car Styling',
       title: 'Samurai Car Styling — Estética Automotiva',
-      category: 'PROJETO 05 · ESTÉTICA AUTOMOTIVA · SOROCABA/SP',
+      category: 'PROJETO 03 · ESTÉTICA AUTOMOTIVA · SOROCABA/SP',
       desc: 'Vitrine digital de impacto para oficina especializada em polimento técnico, vitrificação, restauração de faróis e higienização interna em Sorocaba.',
       url: 'samurai/index.html',
       externalUrl: 'samurai/index.html',
@@ -1618,10 +1659,12 @@ body {
     },
     {
       id: 'zanoni',
-      num: '06',
+      num: '04',
+      scopeType: 'standard',
+      scopeBadge: 'Padrão R$ 490 · Página única',
       shortName: 'Irmãs Zanoni',
       title: 'Sorelle Zanoni (Irmãs Zanoni) — Boutique Feminina',
-      category: 'PROJETO 06 · MODA & ALFAIATARIA FEMININA · GUARULHOS/SP',
+      category: 'PROJETO 04 · MODA & ALFAIATARIA FEMININA · GUARULHOS/SP',
       desc: 'Posicionamento digital elegante para a marca das irmãs Zanoni, unindo storytelling familiar, curadoria de coleções e atendimento consultivo personalizado.',
       url: 'https://sorellezanoni.netlify.app/',
       externalUrl: 'https://sorellezanoni.netlify.app/',
@@ -1629,8 +1672,38 @@ body {
       poster: 'cases/sorelle-preview.png'
     },
     {
+      id: 'musgo',
+      num: '05',
+      scopeType: 'custom',
+      scopeBadge: 'Projeto sob medida · 8 páginas e filtros',
+      shortName: 'Musgo in Vitro',
+      title: 'Musgo in Vitro — Terrários, Kokedamas & Catálogo WhatsApp',
+      category: 'PROJETO 05 · BOTÂNICA & TERRÁRIOS ARTESANAIS',
+      desc: 'Vitrine botânica em 8 páginas com galeria filtrável, modal de detalhes e seleção inteligente de referências com orçamento montado no WhatsApp.',
+      url: 'musgo-in-vitro/index.html',
+      externalUrl: 'musgo-in-vitro/index.html',
+      domainLabel: 'musgoinvitro.com.br · Terrários & Kokedamas',
+      poster: 'musgo-in-vitro/assets/terrario-1.webp'
+    },
+    {
+      id: 'chico',
+      num: '06',
+      scopeType: 'custom',
+      scopeBadge: 'Projeto sob medida · Simulador 3D',
+      shortName: 'Prof. Chico UEPG',
+      title: 'Prof. Chico · UEPG — Quantum Symmetry Lab 3D',
+      category: 'PROJETO 06 · PLATAFORMA ACADÊMICA & SIMULADOR 3D',
+      desc: 'Laboratório interativo em 3D para ensino de Simetria Molecular, Grupos Pontuais, Tabela de Caracteres e orbitais LCAO-MO construído sob medida.',
+      url: 'chico-uepg/index.html',
+      externalUrl: 'chico-uepg/index.html',
+      domainLabel: 'chicouepg · Quantum Symmetry Lab 3D',
+      poster: 'cases/chico-uepg-poster.svg'
+    },
+    {
       id: 'tiwshirts',
       num: '07',
+      scopeType: 'custom',
+      scopeBadge: 'Projeto sob medida · Loja + Checkout',
       shortName: 'TiwShirts',
       title: 'TiwShirts — Manifesto Portátil & Streetwear Cultural',
       category: 'PROJETO 07 · MODA AUTORAL & E-COMMERCE · D2C & B2B',
@@ -1643,6 +1716,8 @@ body {
     {
       id: 'manual',
       num: '08',
+      scopeType: 'custom',
+      scopeBadge: 'Projeto sob medida · Vídeo no Scroll',
       shortName: 'Manual do Usuário',
       title: 'Manual do Usuário — Documentário Interativo Scroll-World',
       category: 'PROJETO 08 · EXPERIÊNCIA EDITORIAL IMERSIVA · SCROLL-WORLD',
@@ -1655,6 +1730,8 @@ body {
     {
       id: 'jardim',
       num: '09',
+      scopeType: 'custom',
+      scopeBadge: 'Projeto sob medida · Vídeo no Scroll',
       shortName: 'Jardim Vivo',
       title: 'Jardim Vivo Essencial — Experiência Imersiva das 7 Ervas',
       category: 'PROJETO 09 · CULTIVO URBANO & BOTÂNICA · SCROLL-WORLD',
@@ -1676,10 +1753,12 @@ body {
   const activeIframe = document.getElementById('activeIframe');
   const activeHudUrl = document.getElementById('activeHudUrl');
   const activeFullLink = document.getElementById('activeFullLink');
+  const activeProjScopeBadge = document.getElementById('activeProjScopeBadge');
   const activeProjCategory = document.getElementById('activeProjCategory');
   const activeProjTitle = document.getElementById('activeProjTitle');
   const activeProjDesc = document.getElementById('activeProjDesc');
   const activeWhatsappCta = document.getElementById('activeWhatsappCta');
+  const activeWhatsappCtaLabel = document.getElementById('activeWhatsappCtaLabel');
   const widthRange = document.getElementById('liquidWidthRange');
   const viewportReadout = document.getElementById('viewportReadout');
 
@@ -1710,6 +1789,8 @@ body {
       card.className = 'fan-wing-card';
       card.id = 'wing-card-' + idx;
       card.onclick = () => selectProject(idx);
+      const wingScopeClass = p.scopeType === 'standard' ? 'fan-wing-scope--standard' : 'fan-wing-scope--custom';
+      const wingScopeLabel = p.scopeType === 'standard' ? 'Padrão R$ 490' : 'Sob medida';
       card.innerHTML = `
         <img class="fan-wing-img" src="${p.poster}" alt="${p.shortName}" loading="lazy" />
         <div class="fan-wing-overlay">
@@ -1718,6 +1799,7 @@ body {
             <span class="fan-wing-action">Trazer ao Centro ↗</span>
           </div>
           <div class="fan-wing-bottom">
+            <span class="fan-wing-scope ${wingScopeClass}">${wingScopeLabel}</span>
             <p>${p.shortName}</p>
             <h3>${p.title.split('—')[0].trim()}</h3>
           </div>
@@ -1806,17 +1888,27 @@ body {
 
   function updateActiveProjectDOM() {
     const p = PROJECTS[activeIndex];
+    const isStandard = p.scopeType === 'standard';
     disableMobileIframeInteraction();
     if (activeIframe.getAttribute('src') !== p.url) {
       activeIframe.setAttribute('src', p.url);
     }
     activeHudUrl.textContent = p.domainLabel;
     activeFullLink.href = p.externalUrl;
+    if (activeProjScopeBadge) {
+      activeProjScopeBadge.textContent = p.scopeBadge;
+      activeProjScopeBadge.className = 'scope-badge ' + (isStandard ? 'scope-badge--standard' : 'scope-badge--custom');
+    }
     activeProjCategory.textContent = p.category;
     activeProjTitle.textContent = p.title;
     activeProjDesc.textContent = p.desc;
-    const msg = encodeURIComponent(`Olá! Vi o projeto ${p.shortName} no portfólio da Vocação e quero um orçamento para minha empresa.`);
+    const msg = isStandard
+      ? encodeURIComponent(`Olá! Vi o projeto ${p.shortName} (padrão R$ 490) no portfólio da Vocação e quero um site para minha empresa.`)
+      : encodeURIComponent(`Olá! Vi o projeto ${p.shortName} (sob medida) no portfólio da Vocação e quero conversar sobre um site com funcionalidades adicionais.`);
     activeWhatsappCta.href = `https://wa.me/5515981512083?text=${msg}`;
+    if (activeWhatsappCtaLabel) {
+      activeWhatsappCtaLabel.textContent = isStandard ? 'Quero um site nesse padrão (R$ 490)' : 'Orçar projeto sob medida';
+    }
 
     // Update selector pills
     Array.from(selectorBar.children).forEach((pill, idx) => {

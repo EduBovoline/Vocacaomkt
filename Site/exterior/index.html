@@ -95,6 +95,14 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "O que exatamente entra no pacote?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Página única profissional (até 7 seções), textos e fotos organizados a partir do seu site ou Instagram, entrega em inglês ou português, até 2 rodadas de ajuste antes da publicação, integração direta ao WhatsApp e 30 dias de garantia técnica pós-entrega."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "O site pode ser em inglês mesmo eu falando em português com vocês?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -103,26 +111,26 @@
         },
         {
           "@type": "Question",
-          "name": "Como funciona o pagamento via Stripe?",
+          "name": "Como funcionam domínio e hospedagem para quem começa do zero (e para quem já tem site)?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Enviamos um link oficial de checkout da Stripe no valor único na moeda da sua região. Você paga com cartão internacional, Apple Pay ou Google Pay em poucos segundos, sem mensalidades."
+            "text": "Quem já tem site mantém domínio e e-mails funcionando normalmente. Quem começa do zero tem hospedagem estática rápida sem mensalidade da Vocação e pode publicar de graça em um endereço .vocacao.digital ou registrar um domínio próprio (.com, .pt, .co.uk) no nome da empresa — nós fazemos toda a configuração sem taxa extra."
           }
         },
         {
           "@type": "Question",
-          "name": "Existe alguma mensalidade depois que o site fica pronto?",
+          "name": "Como funciona o pagamento via Stripe e quando começam os 4 a 5 dias úteis?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Não. O valor é único e o site pertence integralmente à sua empresa, mantendo seu domínio e e-mails profissionais."
+            "text": "Enviamos um link oficial de checkout da Stripe no valor único na moeda da sua região (cartão internacional, Apple Pay ou Google Pay). Os 4 a 5 dias úteis começam após a confirmação do pagamento e o envio do seu link atual, @ do Instagram ou informações básicas."
           }
         },
         {
           "@type": "Question",
-          "name": "Vocês também ajustam o Google Business Profile (Google Maps)?",
+          "name": "O que acontece depois da publicação? Vocês também ajustam o Google Maps ou fazem sites maiores?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sim. Como complemento opcional, organizamos categorias, serviços e botões de contato da sua ficha no Google Maps para aumentar ligações e mensagens locais."
+            "text": "Não existe mensalidade nem contrato. O site fica 100% com a sua empresa e conta com 30 dias de garantia técnica pós-entrega. Também oferecemos otimização de ficha no Google Business Profile (Google Maps) como opcional e projetos multi-página sob medida mediante orçamento no WhatsApp."
           }
         }
       ]
@@ -220,9 +228,90 @@
     background: #f2c929;
     transform: translateY(-2px);
   }
+  .ext-link-box {
+    max-width: 760px;
+    margin: 0 auto 28px;
+    background: rgba(6, 27, 40, 0.95);
+    border: 1px solid rgba(229, 185, 16, 0.48);
+    border-radius: 18px;
+    padding: 28px;
+    scroll-margin-top: 96px;
+  }
+  .ext-input-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .ext-url-input {
+    flex: 1;
+    background: #02090e;
+    border: 1px solid #233b4e;
+    border-radius: 10px;
+    padding: 15px 18px;
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 14.5px;
+    outline: none;
+  }
+  .ext-url-input:focus {
+    border-color: #E5B910;
+    box-shadow: 0 0 12px rgba(229, 185, 16, 0.28);
+  }
+  .ext-scope-wrap {
+    max-width: 700px;
+    margin: 0 auto 28px;
+    text-align: left;
+  }
+  .ext-scope-heading {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #E5B910;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  .ext-scope-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .ext-scope-item {
+    background: rgba(4, 18, 27, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .ext-scope-item--full {
+    grid-column: 1 / -1;
+  }
+  .ext-scope-item strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .ext-scope-item p {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #cbd5e1;
+    margin: 0;
+  }
+  .ext-scope-note {
+    text-align: center;
+    font-size: 13px;
+    color: #94a3b8;
+    margin: 14px 0 0;
+  }
   @media (max-width: 900px) {
     .ext-grid-3 { grid-template-columns: 1fr; }
     .ext-checkout-card { padding: 32px 20px; }
+    .ext-link-box { padding: 22px 16px; }
+    .ext-input-group { flex-direction: column; }
+    .ext-scope-grid { grid-template-columns: 1fr; }
+    .ext-scope-item--full { grid-column: auto; }
   }
 </style>
 </head>
@@ -269,11 +358,11 @@
           Criamos ou reformamos o site da sua empresa nos EUA, Portugal, Europa ou Reino Unido em 4 a 5 dias úteis. Você resolve tudo em português pelo WhatsApp e recebe o site pronto (em inglês ou português), abrindo em menos de 0,5 segundo no celular.
         </p>
         <div class="hero-ctas">
-          <a href="#investimento" class="btn btn-primary">
-            Quero Meu Site por <span class="js-intl-price">US$ 490</span>
+          <a href="/portfolio" class="btn btn-primary">
+            Ver sites prontos
             <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"></path></svg>
           </a>
-          <a href="/portfolio" class="btn btn-ghost">Ver Sites Prontos ao Vivo</a>
+          <a href="#enviar-link" class="btn btn-ghost" onclick="setTimeout(function(){var i=document.getElementById('extSiteUrlInput');if(i)i.focus();},450);">Enviar meu site ou Instagram</a>
         </div>
       </div>
 
@@ -348,6 +437,22 @@
 
 <section class="ext-section" id="investimento">
   <div class="wrap">
+    <div class="ext-link-box" id="enviar-link">
+      <span class="ext-tag" style="margin-bottom:6px;">Opção 01 · Sem compromisso · Tirar dúvida antes de fechar</span>
+      <h3 style="font-size:clamp(20px, 2.6vw, 26px);font-weight:800;color:#fff;margin:0 0 8px;">
+        Cole abaixo o endereço do seu site ou o @ do seu Instagram:
+      </h3>
+      <p style="color:#a3b8c2;font-size:15px;margin:0;line-height:1.55;">
+        Ainda está decidindo se o pacote de valor único serve para o seu negócio? A gente analisa o que você já tem e responde em português no WhatsApp.
+      </p>
+      <div class="ext-input-group">
+        <input type="text" id="extSiteUrlInput" class="ext-url-input" placeholder="Ex: www.yourbusiness.com ou @yourbusiness" onkeydown="if(event.key==='Enter'){event.preventDefault();dispararWhatsAppExterior();}" />
+        <button type="button" class="ext-cta-btn" style="padding:15px 24px;font-size:14.5px;border:none;cursor:pointer;white-space:nowrap;" onclick="dispararWhatsAppExterior()">
+          Enviar meu link no WhatsApp →
+        </button>
+      </div>
+    </div>
+
     <div class="ext-checkout-card">
       <span class="ext-tag">Escopo fechado · Zero mensalidade</span>
       <h2 style="font-size:clamp(28px, 4vw, 42px);color:#fff;margin:14px 0 12px;">Seu site profissional pronto em 4 a 5 dias úteis.</h2>
@@ -363,6 +468,33 @@
         <div style="font-size:14px;color:#cbd5e1;margin-top:10px;">
           Pagamento seguro via <strong style="color:#E5B910;">Stripe</strong> (Cartão internacional, Apple Pay ou Google Pay). Sem taxas mensais.
         </div>
+      </div>
+
+      <div class="ext-scope-wrap">
+        <div class="ext-scope-heading">O que entra exatamente no pacote</div>
+        <div class="ext-scope-grid">
+          <div class="ext-scope-item">
+            <strong>1. Estrutura inclusa</strong>
+            <p>Site profissional em página única com até 7 seções (apresentação, serviços ou produtos, fotos/galeria, diferenciais, avaliações, dúvidas e botões diretos para WhatsApp ou telefone).</p>
+          </div>
+          <div class="ext-scope-item">
+            <strong>2. Ajustes antes de publicar</strong>
+            <p>Até 2 rodadas de ajustes de textos, fotos e detalhes visuais para aprovar tudo pelo celular antes de colocar no ar.</p>
+          </div>
+          <div class="ext-scope-item">
+            <strong>3. Quando começa o prazo</strong>
+            <p>Os 4 a 5 dias úteis começam a contar após a confirmação do pagamento via Stripe e o envio do link atual, @ do Instagram ou informações básicas do negócio.</p>
+          </div>
+          <div class="ext-scope-item">
+            <strong>4. Domínio e hospedagem (inclusive do zero)</strong>
+            <p>Hospedagem estática rápida gratuita, sem mensalidade da Vocação. Quem já tem domínio e e-mails mantém tudo igual. Quem começa do zero pode publicar de graça em <code style="color:#E5B910;">suaempresa.vocacao.digital</code> ou registrar um domínio próprio (<code style="color:#E5B910;">.com</code>, <code style="color:#E5B910;">.pt</code>, <code style="color:#E5B910;">.co.uk</code>) no seu nome direto no registrador — configuramos sem cobrar taxa.</p>
+          </div>
+          <div class="ext-scope-item ext-scope-item--full">
+            <strong>5. Depois da publicação</strong>
+            <p>O site fica 100% com a sua empresa + <strong>30 dias de garantia técnica</strong> para correções e pequenos ajustes pós-entrega. Sem contrato mensal; melhorias futuras são opcionais e pontuais.</p>
+          </div>
+        </div>
+        <p class="ext-scope-note">Precisa de site com várias páginas, catálogo com filtros, loja online ou vídeo interativo? Orçamos sob medida no WhatsApp.</p>
       </div>
 
       <a href="https://wa.me/5515981512083?text=Ol%C3%A1!%20Moro%20fora%20do%20Brasil%20e%20quero%20contratar%20meu%20site%20profissional%20com%20a%20Voca%C3%A7%C3%A3o." data-wa-template="Olá! Moro fora do Brasil e quero contratar meu site profissional com a Vocação ({price} via Stripe)." class="ext-cta-btn js-wa-intl" target="_blank" rel="noopener">
@@ -389,20 +521,24 @@
 
     <div class="faq-list">
       <div class="faq-item">
+        <button class="faq-q" type="button">O que exatamente entra no pacote?<span class="plus" aria-hidden="true"></span></button>
+        <div class="faq-a"><div style="padding-top:6px;">Página única profissional (até 7 seções), textos e fotos organizados a partir do seu site ou Instagram, entrega em inglês ou português, até 2 rodadas de ajuste antes da publicação, integração direta ao WhatsApp e <b>30 dias de garantia técnica</b> pós-entrega.</div></div>
+      </div>
+      <div class="faq-item">
         <button class="faq-q" type="button">O site pode ser em inglês mesmo eu falando em português com vocês?<span class="plus" aria-hidden="true"></span></button>
         <div class="faq-a"><div style="padding-top:6px;">Sim. Todo o alinhamento acontece em português no WhatsApp e entregamos a página final em inglês natural para o mercado local (EUA, Canadá, Reino Unido) ou em português para a comunidade brasileira e Portugal.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" type="button">Como funciona o pagamento via Stripe?<span class="plus" aria-hidden="true"></span></button>
-        <div class="faq-a"><div style="padding-top:6px;">Enviamos um link oficial de checkout da Stripe no valor único de <strong class="js-intl-price">US$ 490</strong>. Você paga com cartão internacional, Apple Pay ou Google Pay em poucos segundos, sem mensalidades.</div></div>
+        <button class="faq-q" type="button">Como funcionam domínio e hospedagem para quem começa do zero (e para quem já tem site)?<span class="plus" aria-hidden="true"></span></button>
+        <div class="faq-a"><div style="padding-top:6px;">Quem já tem site mantém domínio e e-mails funcionando normalmente. Quem começa do zero tem hospedagem estática rápida sem mensalidade da Vocação e pode publicar de graça em um endereço <b>.vocacao.digital</b> ou registrar um domínio próprio (<b>.com</b>, <b>.pt</b>, <b>.co.uk</b>) no nome da empresa — nós fazemos toda a configuração sem taxa extra.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" type="button">Existe alguma mensalidade depois que o site fica pronto?<span class="plus" aria-hidden="true"></span></button>
-        <div class="faq-a"><div style="padding-top:6px;">Não. O valor é único e o site pertence integralmente à sua empresa, mantendo seu domínio e e-mails profissionais.</div></div>
+        <button class="faq-q" type="button">Como funciona o pagamento via Stripe e quando começam os 4 a 5 dias úteis?<span class="plus" aria-hidden="true"></span></button>
+        <div class="faq-a"><div style="padding-top:6px;">Enviamos um link oficial de checkout da Stripe no valor único de <strong class="js-intl-price">US$ 490</strong> (cartão internacional, Apple Pay ou Google Pay). Os 4 a 5 dias úteis começam após a confirmação do pagamento e o envio do seu link atual, @ do Instagram ou informações básicas.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" type="button">Vocês também ajustam o Google Business Profile (Google Maps)?<span class="plus" aria-hidden="true"></span></button>
-        <div class="faq-a"><div style="padding-top:6px;">Sim. Como complemento opcional, organizamos categorias, serviços e botões de contato da sua ficha no Google Maps para aumentar ligações e mensagens locais.</div></div>
+        <button class="faq-q" type="button">O que acontece depois da publicação? Vocês também ajustam o Google Maps ou fazem sites maiores?<span class="plus" aria-hidden="true"></span></button>
+        <div class="faq-a"><div style="padding-top:6px;">Não existe mensalidade nem contrato. O site fica 100% com a sua empresa e conta com <b>30 dias de garantia técnica</b> pós-entrega. Também oferecemos otimização de ficha no Google Business Profile (Google Maps) como opcional e projetos multi-página sob medida via orçamento no WhatsApp.</div></div>
       </div>
     </div>
   </div>
@@ -498,6 +634,15 @@
       label = '€490';
     }
   } catch (e) {}
+
+  window.__VOC_INTL_PRICE__ = label;
+  window.dispararWhatsAppExterior = function() {
+    const input = document.getElementById('extSiteUrlInput');
+    const siteUrl = input ? input.value.trim() : '';
+    const suffix = siteUrl ? `\nLink ou @ atual: ${siteUrl}` : '';
+    const msg = encodeURIComponent(`Olá! Moro fora do Brasil e quero saber se o pacote de site (${label} via Stripe) serve para o meu negócio.${suffix}`);
+    window.open(`https://wa.me/5515981512083?text=${msg}`, '_blank', 'noopener,noreferrer');
+  };
 
   document.querySelectorAll('.js-intl-price').forEach(el => {
     el.textContent = label;
