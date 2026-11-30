@@ -74,6 +74,9 @@ A Vocação Comunicação & Marketing opera no modelo de serviço produtizado ú
 - [Como automatizar atendimento no WhatsApp sem levar bloqueio da Meta](https://vocacao.digital/blog/como-integrar-whatsapp-crm-sem-bloqueio): Guia prático para integrar WhatsApp ao CRM com segurança: diferenças entre API oficial e não oficial, warm-up de número, janela de 24 horas e cuidados com a LGPD.
 - [Linha editorial automatizada: como transformar 1 artigo em 1 semana de conteúdo](https://vocacao.digital/blog/automacao-de-conteudo-blog-redes-sociais): Aprenda a estruturar uma esteira editorial para reaproveitar conteúdo do blog nas redes sociais mantendo voz humana, profundidade técnica e revisão rápida.
 - [Painel admin sob medida vs planilhas soltas: quando vale construir o seu](https://vocacao.digital/blog/dashboards-operacionais-sob-medida-supabase): Entenda quando substituir planilhas soltas por um painel admin sob medida no Supabase, analisando custo mensal, segurança com RLS e autonomia operacional.
+- [Segurança e LGPD em automações com IA: o básico obrigatório para não ter risco](https://vocacao.digital/blog/seguranca-e-lgpd-em-automacoes-com-ia): Guia prático de segurança e LGPD para automações com IA: proteção de tokens no servidor, Row Level Security (RLS), minimização de dados e prevenção contra prompt injection.
+- [Integrações via API: conectando pagamentos, frete e estoque sem ERP pesado](https://vocacao.digital/blog/integracoes-via-api-pagamentos-frete-estoque): Entenda como lojas e operações enxutas conectam pagamentos, cálculo de frete e baixa automática de estoque via API e webhooks sem depender de um ERP pesado.
+- [Como prospectar lojistas multimarcas para vender no atacado B2B](https://vocacao.digital/blog/como-prospectar-lojistas-multimarcas-atacado): Guia prático de como prospectar lojistas multimarcas no atacado B2B usando filtros de fit cultural, autonomia de balcão e abordagem enxuta no WhatsApp.
 
 ---
 
