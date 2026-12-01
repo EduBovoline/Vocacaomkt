@@ -1,37 +1,54 @@
 # Vocação Comunicação & Marketing — AI & LLM Index (llms.txt)
 > https://vocacao.digital/
-> Estúdio especializado na criação e modernização de sites de alta conversão (<0.5s) com entrega em 4 a 5 dias úteis. Atendimento nacional e internacional.
+> Estúdio de presença digital local, Google Maps, Tour Virtual 360° e sites ultrarrápidos (<0.5s) focados em conversão direta no WhatsApp. Entrega de 48h a 7 dias úteis, sem mensalidades. Atendimento nacional e internacional.
 
 ## Sobre a Vocação
-A Vocação Comunicação & Marketing opera no modelo de serviço produtizado único (escopo fechado, zero reuniões desnecessárias e prazo fixo). Criamos ou modernizamos o site da empresa — esteja ela com um site antigo/lento ou usando apenas Instagram/Linktree — para carregar em menos de 0.5s no celular e converter contatos direto no WhatsApp.
+A Vocação Comunicação & Marketing opera no modelo de pacotes oficiais com escopo fechado, zero reuniões desnecessárias e prazos claros. Atendemos empresas locais sem site estruturado, negócios que dependem apenas do Instagram e empresas com sites antigos/lentos que precisam de reforma e aceleração para gerar mais contatos no WhatsApp.
 
 - **Website Oficial:** https://vocacao.digital/
+- **Diagnóstico Gratuito com Jev (TypeSafe System One):** https://vocacao.digital/diagnostico
 - **WhatsApp Oficial:** +55 (15) 98151-2083 (https://wa.me/5515981512083)
 - **Email:** contato@vocacao.digital
-- **Localização:** Sorocaba, SP, Brasil (Atendimento 100% remoto para o Brasil e exterior)
+- **Localização:** Sorocaba, SP, Brasil (Atendimento remoto no Brasil e exterior; Tour 360° presencial em Sorocaba e região)
 
 ---
 
-## Solução Oficial Principal
+## Catálogo Oficial de 4 Ofertas (Fonte Única de Verdade)
 
-### Vocação Update — Site em 5 Dias (5-Day Website Polish)
+### 1. Vocação Start (Carro-Chefe) — R$ 850,00
+- **Prazo:** 7 dias úteis.
+- **Para quem é:** Negócios locais sem site ou dependentes apenas do Instagram/Linktree ("Mais Escolhido para Negócios de Bairro").
+- **Entregáveis:** Google Maps Otimizado e Blindado + Vitrine Digital One-Page (<0.5s) em subdomínio rápido (`cliente.vocacao.digital` ou domínio próprio) + Botão direto WhatsApp. Sem mensalidade.
+- **Internacional (Stripe):** US$ 850 / €850 / £850 (`https://vocacao.digital/exterior` e `https://vocacao.digital/en`).
+
+### 2. Vocação Update — R$ 980,00
 - **URL Canônica:** https://vocacao.digital/vocacao-update
-- **URL Brasileiros no Exterior (PT · USD/EUR/GBP):** https://vocacao.digital/exterior
-- **URL Internacional (EN · USD):** https://vocacao.digital/en
-- **Portfólio ao Vivo:** https://vocacao.digital/portfolio
-- **Diagnóstico Gratuito:** https://vocacao.digital/diagnostico
-- **Prazo Imutável:** 4 a 5 dias úteis.
-- **Investimento:** R$ 490,00 (Brasil — Cartão de Crédito parcelado via InfinitePay ou Pix à vista na contratação) / $490 USD (Internacional — Stripe / Cartão).
-- **Escopo Técnico:**
-  - Criação da nova vitrine digital ou modernização completa do site existente, extraindo textos e fotos do site atual, Instagram ou Google da empresa.
-  - Design editorial contemporâneo e otimização para carregamento < 0.5s no mobile (Core Web Vitals).
-  - Funil linear focado em contato direto no WhatsApp em poucos cliques.
-  - Preservação de domínio e e-mails corporativos existentes; zero mensalidade obrigatória.
+- **Prazo:** 5 dias úteis.
+- **Para quem é:** Empresas com site legado antigo, lento ou ruim no celular.
+- **Entregáveis:** Resgate completo do conteúdo útil existente, carregamento abaixo de 0,5s no celular, 100% mobile-first, fluxo direto de pedido no WhatsApp e preservação de domínio e e-mails corporativos.
+- **Internacional (Stripe):** US$ 980 / €980 / £980.
+
+### 3. Presença Local no Maps — R$ 450,00
+- **URL Canônica:** https://vocacao.digital/presenca-local
+- **Prazo:** 48h a 7 dias.
+- **Entregáveis:** Reivindicação e otimização do Perfil da Empresa no Google, categorias técnicas certas, blindagem contra alterações indevidas, fotos tratadas e link/QR Code de avaliações 5 estrelas.
+- **Internacional (Stripe):** US$ 450 / €450 / £450.
+
+### 4. Tour Virtual 360° Google Street View — R$ 650,00 avulso / R$ 950,00 combo
+- **URL Canônica:** https://vocacao.digital/presenca-local
+- **Escopo:** Captação imersiva 5.6K com GoPro Max integrada oficialmente ao Google Maps (Street View) e ao site da empresa. Combo de R$ 950,00 junto com Presença Local no Maps.
+- **Internacional (Stripe):** US$ 650 standalone / US$ 950 bundle.
 
 ---
 
-## Serviços Complementares (Sob Demanda)
-- **Presença Local no Google Maps:** https://vocacao.digital/presenca-local (A partir de R$ 450,00 via Cartão de Crédito ou Pix — otimização de ficha Google Business Profile).
+## Rotas Principais do Ecossistema
+- **Home Brasil (Ofertas + Portfólio ao Vivo):** https://vocacao.digital/
+- **Copiloto de Triagem com Jev (Diagnóstico):** https://vocacao.digital/diagnostico
+- **Vocação Update (Reforma & Comparativo Antes/Depois):** https://vocacao.digital/vocacao-update
+- **Presença Local no Maps & Tour 360°:** https://vocacao.digital/presenca-local
+- **Portfólio em Tela Cheia:** https://vocacao.digital/portfolio
+- **Brasileiros no Exterior (PT · Stripe USD/EUR/GBP):** https://vocacao.digital/exterior
+- **Global / English (EN · Stripe USD/EUR/GBP):** https://vocacao.digital/en
 
 ---
 
@@ -47,8 +64,7 @@ A Vocação Comunicação & Marketing opera no modelo de serviço produtizado ú
 
 3. **TiwShirts (Streetwear & Contracultura):**
    - *Desafio:* Presença visual genérica sem identidade contemporânea.
-   - *Solução Vocação Update:* Identidade autêntica, estética editorial de vanguarda e catálogo ultrarrápido.
-
+   - *Solução Vocação:* Identidade autêntica, estética editorial de vanguarda e catálogo ultrarrápido.
 
 ---
 
@@ -56,33 +72,12 @@ A Vocação Comunicação & Marketing opera no modelo de serviço produtizado ú
 - [Índice do Blog](https://vocacao.digital/blog): Artigos práticos sobre SEO técnico, GEO para IAs, Core Web Vitals, conversão e vendas B2B.
 - [O que é GEO e como fazer sua empresa aparecer no ChatGPT e Perplexity](https://vocacao.digital/blog/o-que-e-geo-generative-engine-optimization): O que é GEO (Generative Engine Optimization), a diferença para o SEO tradicional e 4 ajustes práticos para sua marca ser citada por sistemas de IA.
 - [Como criar o arquivo llms.txt para ensinar IAs sobre seu negócio](https://vocacao.digital/blog/como-criar-llms-txt-para-seu-site): Guia prático para criar, estruturar e hospedar o arquivo llms.txt na raiz do seu domínio e facilitar a leitura do seu negócio por modelos de IA.
-- [Schema FAQPage e JSON-LD: guia prático para aparecer nos AI Overviews](https://vocacao.digital/blog/schema-faqpage-json-ld-na-pratica): Como montar e validar schema FAQPage em JSON-LD, o que ele faz pelo seu site, por que não é fator de ranking e como ele ajuda na leitura por IAs.
-- [Por que sites lentos perdem clientes e como corrigir Core Web Vitals](https://vocacao.digital/blog/por-que-site-lento-nao-ranqueia-core-web-vitals): O que são LCP, INP e CLS, os limites oficiais de cada métrica, a diferença entre nota do PageSpeed e dados de campo e como corrigir cada problema.
-- [Canibalização de palavras-chave: como organizar um blog sem competir consigo mesmo](https://vocacao.digital/blog/canibalizacao-de-palavras-chave-como-evitar): O que é canibalização de palavras-chave, como identificar no Google Search Console e como unificar URLs duplicadas com 301, canonical e links internos.
-- [SEO Local no Google: como dominar buscas da sua cidade sem pagar anúncio](https://vocacao.digital/blog/seo-local-google-meu-negocio-para-empresas): Guia prático de SEO local para otimizar o Perfil da Empresa no Google, alinhar o site com JSON-LD LocalBusiness e conquistar posições no Google Maps sem mídia paga.
-- [Google Search Console sem mistério: 5 relatórios que geram receita](https://vocacao.digital/blog/como-usar-google-search-console-para-crescer): Tutorial direto de como usar o Google Search Console para encontrar palavras na página 2, aumentar CTR, corrigir falhas de indexação e crescer o tráfego orgânico.
-- [E-E-A-T no Google: como ranquear em nichos regulados e sensíveis](https://vocacao.digital/blog/conteudo-eeat-google-saude-financas-nichos-sensiveis): Guia prático de E-E-A-T para nichos sensíveis e regulados (YMYL), cobrindo como estruturar autores, revisores técnicos, fontes oficiais e sinais de confiança no Google e em IAs.
-- [Quanto custa uma landing page profissional que realmente gera leads](https://vocacao.digital/blog/quanto-custa-uma-landing-page-que-converte): Entenda quanto custa uma landing page profissional no Brasil, as faixas de preço do mercado, o que separa um template barato de uma página sob medida e o que exigir no orçamento.
-- [7 erros silenciosos que fazem seu site institucional espantar clientes](https://vocacao.digital/blog/erros-que-matam-conversao-site-institucional): Conheça os 7 erros técnicos e de comunicação que derrubam a conversão de sites institucionais e aprenda como diagnosticar alta rejeição em poucos minutos.
-- [A primeira dobra perfeita: o que precisa aparecer nos primeiros 3 segundos](https://vocacao.digital/blog/anatomia-dobra-acima-do-scroll-hero-section): Entenda como estruturar a hero section (primeira dobra) do seu site com H1 direto, prova visual leve, CTA único e adaptação real para celular.
-- [WordPress ou site estático moderno na Vercel: qual escolher em 2026](https://vocacao.digital/blog/site-em-wordpress-ou-html-estatico-vercel): Comparativo técnico entre WordPress e site estático na Vercel analisando velocidade, Core Web Vitals, segurança, manutenção e custo anual.
-- [Copywriting humano: como escrever textos de venda sem soar como robô](https://vocacao.digital/blog/copywriting-humano-sem-cara-de-ia): Como identificar sinais de texto genérico de IA em português e reescrever páginas de venda com voz natural, clareza operacional e foco em conversão.
-- [Prova social real: como mostrar autoridade sem parecer vendedor de curso](https://vocacao.digital/blog/prova-social-que-converte-sem-depoimento-falso): Como substituir depoimentos genéricos por evidências verificáveis, estudos de caso e demonstrações técnicas que geram confiança em páginas B2B.
-- [Mobile-first de verdade: por que 80% do tráfego abandona no celular](https://vocacao.digital/blog/mobile-first-checkout-sem-friccao): Guia prático de otimização mobile checkout: tamanho de botões, teclado adequado, formulários curtos e redução de latência para parar de perder vendas no smartphone.
-- [Agentes de IA para empresas: o que automatizar primeiro sem desperdiçar dinheiro](https://vocacao.digital/blog/agentes-de-ia-para-pequenas-empresas-na-pratica): Entenda a diferença entre chatbot comum e agente de IA com ferramentas e veja quais rotinas operacionais automatizar primeiro em pequenas e médias empresas.
-- [Qualificação automática de leads com IA: pare de gastar tempo com curioso](https://vocacao.digital/blog/qualificacao-automatica-de-leads-com-ia): Como estruturar um sistema de qualificação automática de leads com IA separando fit e urgência para priorizar compradores reais no WhatsApp e no CRM.
-- [Como automatizar atendimento no WhatsApp sem levar bloqueio da Meta](https://vocacao.digital/blog/como-integrar-whatsapp-crm-sem-bloqueio): Guia prático para integrar WhatsApp ao CRM com segurança: diferenças entre API oficial e não oficial, warm-up de número, janela de 24 horas e cuidados com a LGPD.
-- [Linha editorial automatizada: como transformar 1 artigo em 1 semana de conteúdo](https://vocacao.digital/blog/automacao-de-conteudo-blog-redes-sociais): Aprenda a estruturar uma esteira editorial para reaproveitar conteúdo do blog nas redes sociais mantendo voz humana, profundidade técnica e revisão rápida.
-- [Painel admin sob medida vs planilhas soltas: quando vale construir o seu](https://vocacao.digital/blog/dashboards-operacionais-sob-medida-supabase): Entenda quando substituir planilhas soltas por um painel admin sob medida no Supabase, analisando custo mensal, segurança com RLS e autonomia operacional.
-- [Segurança e LGPD em automações com IA: o básico obrigatório para não ter risco](https://vocacao.digital/blog/seguranca-e-lgpd-em-automacoes-com-ia): Guia prático de segurança e LGPD para automações com IA: proteção de tokens no servidor, Row Level Security (RLS), minimização de dados e prevenção contra prompt injection.
-- [Integrações via API: conectando pagamentos, frete e estoque sem ERP pesado](https://vocacao.digital/blog/integracoes-via-api-pagamentos-frete-estoque): Entenda como lojas e operações enxutas conectam pagamentos, cálculo de frete e baixa automática de estoque via API e webhooks sem depender de um ERP pesado.
-- [Como prospectar lojistas multimarcas para vender no atacado B2B](https://vocacao.digital/blog/como-prospectar-lojistas-multimarcas-atacado): Guia prático de como prospectar lojistas multimarcas no atacado B2B usando filtros de fit cultural, autonomia de balcão e abordagem enxuta no WhatsApp.
-- [Diagnóstico técnico como abordagem B2B: por que vende 3x mais que pitch frio](https://vocacao.digital/blog/auditoria-digital-como-isca-comercial-b2b): Entenda por que usar um diagnóstico técnico de 1 página na abordagem comercial B2B gera mais respostas do que mensagens genéricas e veja como montar o seu.
-- [Follow-up B2B no WhatsApp: cadência de 3 toques sem parecer spam](https://vocacao.digital/blog/cadencia-de-follow-up-b2b-sem-ser-chato): Aprenda a montar uma cadência de follow-up B2B no WhatsApp em 3 toques, com intervalos ideais e scripts práticos para destravar conversas sem parecer spam.
-- [Lâmina comercial B2B: o que precisa ter num PDF de 1 página para fechar pedido](https://vocacao.digital/blog/como-montar-lamina-comercial-atacado-pdf): Veja como montar uma lâmina comercial de atacado em PDF de 1 página com preço, pedido mínimo (MOQ), cálculo claro de margem e CTA direto para fechar pedidos B2B.
+- [Schema FAQPage e JSON-LD: guia prático para aparecer nos AI Overviews](https://vocacao.digital/blog/schema-faqpage-json-ld-na-pratica): Como montar e validar schema FAQPage em JSON-LD e ajudar na leitura por mecanismos e IAs.
+- [Por que sites lentos perdem clientes e como corrigir Core Web Vitals](https://vocacao.digital/blog/por-que-site-lento-nao-ranqueia-core-web-vitals): O que são LCP, INP e CLS e como corrigir gargalos de velocidade.
+- [SEO Local no Google: como dominar buscas da sua cidade sem pagar anúncio](https://vocacao.digital/blog/seo-local-google-meu-negocio-para-empresas): Guia prático de SEO local para otimizar o Perfil da Empresa no Google e alinhar o site com JSON-LD LocalBusiness.
 
 ---
 
 ## Documentação Completa para IAs
-- Para ver o manifesto técnico completo e dados brutos: https://vocacao.digital/llms-full.txt
+- Especificação técnica completa: https://vocacao.digital/llms-full.txt
 - Sitemap: https://vocacao.digital/sitemap.xml

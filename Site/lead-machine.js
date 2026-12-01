@@ -1,126 +1,62 @@
 /* ============================================
-   LEAD MACHINE — Multi-step diagnostic intake
-   + Envio Automático para Banco de Dados (Cloud + Local)
-   + Tela de Obrigado (Sem botão de mensagem copiada no WhatsApp)
+   LEAD MACHINE + JEV — Copiloto de Triagem Instantânea
+   Integra /api/jev-diagnostico (choice, score, noul)
+   e registra o lead + veredito via /api/diagnostico
    ============================================ */
 
-(function(){
+(function () {
   'use strict';
 
-  const STORAGE_KEY = 'vocacao-lm-v3';
+  const STORAGE_KEY = 'vocacao-lm-v4-jev';
+  const JEV_API_URL = '/api/jev-diagnostico';
   const CLOUD_API_URL = '/api/diagnostico';
   const LOCAL_WEBHOOK_URL = 'http://localhost:5690/api/diagnostico-intake';
 
+  const CENARIO_OPTIONS = [
+    { key: 'sem_site', label: 'Não tenho site' },
+    { key: 'site_legado', label: 'Tenho site antigo ou lento' },
+    { key: 'so_instagram', label: 'Só uso Instagram / Linktree' },
+    { key: 'site_ok', label: 'Já tenho site rápido e atualizado' }
+  ];
+
+  const MAPS_OPTIONS = [
+    { key: 'sem_ficha', label: 'Não tenho ficha no Google Maps' },
+    { key: 'ficha_abandonada', label: 'Ficha abandonada com poucas fotos' },
+    { key: 'ficha_sem_site', label: 'Ficha com avaliações, mas sem site profissional' },
+    { key: 'ficha_otimizada', label: 'Ficha bem otimizada e atualizada' }
+  ];
+
   const STEPS = [
     {
-      id: 'intro',
-      eyebrow: 'Diagnóstico Estrutural Gratuito',
-      title: 'Vamos auditar sua <em>presença digital</em>.',
-      help: 'Em perguntas rápidas, mapeamos onde sua empresa perde clientes no Google e no celular. Nós analisamos tudo internamente e enviamos o seu relatório detalhado direto no seu WhatsApp.',
-      type: 'intro'
+      id: 'empresa_cidade',
+      eyebrow: 'Copiloto Jev · Passo 01 de 04',
+      title: 'Qual o nome do seu <em>negócio</em> e cidade?',
+      help: 'Em menos de 1 minuto o Jev analisa seu cenário digital, mede a urgência comercial e indica o pacote exato da Vocação.',
+      type: 'empresa_cidade'
     },
     {
-      id: 'empresa',
-      eyebrow: '01 · Sua empresa',
-      title: 'Qual o nome da sua empresa?',
-      help: 'Como ela aparece — ou deveria aparecer — quando alguém pesquisa no Google.',
-      type: 'text',
-      placeholder: 'Ex.: Clínica Piacitelli / Marcenaria Sucesso',
-      required: true
+      id: 'cenario_site',
+      eyebrow: 'Cenário do Site · Passo 02 de 04',
+      title: 'Como está o <em>site</em> da sua empresa hoje?',
+      help: 'Escolha a situação que descreve melhor a sua vitrine atual na internet.',
+      type: 'key_options',
+      options: CENARIO_OPTIONS,
+      labelField: 'site'
     },
     {
-      id: 'segmento',
-      eyebrow: '02 · O que vocês fazem',
-      title: 'Em que setor sua empresa atua?',
-      help: 'Selecione a área que mais se aproxima da sua operação.',
-      type: 'options',
-      options: [
-        'Saúde, clínica, estética ou bem-estar',
-        'Serviço profissional (engenharia, jurídico, consultoria, B2B)',
-        'Marcenaria, arquitetura, construção ou reforma',
-        'Comércio físico, loja ou showroom',
-        'Gastronomia, confeitaria, eventos ou alimentação',
-        'Serviço técnico (manutenção, segurança, automotivo, TI)',
-        'Outro segmento local ou regional'
-      ]
-    },
-    {
-      id: 'tempo',
-      eyebrow: '03 · Tempo de operação',
-      title: 'Há quanto tempo sua empresa existe?',
-      help: 'Negócios novos precisam de base rápida para tráfego. Empresas consolidadas precisam que o digital reflita a reputação que já têm.',
-      type: 'options',
-      options: [
-        'Menos de 1 ano',
-        '1 a 3 anos',
-        '3 a 7 anos',
-        'Mais de 7 anos'
-      ]
-    },
-    {
-      id: 'site',
-      eyebrow: '04 · Site Profissional',
-      title: 'Como está o site da sua empresa hoje?',
-      help: 'Avaliamos se quem clica no seu link entende em 5 segundos o seu valor e chama no WhatsApp.',
-      type: 'options',
-      options: [
-        'Sim, temos site rápido e atualizado',
-        'Temos site, mas é antigo, lento ou ruim no celular',
-        'Tínhamos site, mas saiu do ar',
-        'Ainda não temos site (usamos só Instagram / Linktree)'
-      ]
-    },
-    {
-      id: 'google',
-      eyebrow: '05 · Google Maps (Meu Negócio)',
-      title: 'Como está sua ficha no Google Maps?',
-      help: '76% das buscas locais no celular geram contato ou visita em até 24h.',
-      type: 'options',
-      options: [
-        'Bem configurada, com fotos atuais e boas avaliações',
-        'Existe, mas está desatualizada ou sem otimização',
-        'Existe, mas não temos controle / está abandonada',
-        'Nunca configuramos no Google Maps'
-      ]
-    },
-    {
-      id: 'redes',
-      eyebrow: '06 · Redes Sociais & Fotos',
-      title: 'Como estão suas redes e materiais visuais?',
-      help: 'Não precisa postar todo dia — mas o perfil precisa transmitir empresa ativa e confiável.',
-      type: 'options',
-      options: [
-        'Ativas e com boas fotos reais da estrutura/serviço',
-        'Existem, mas postamos pouco ou falta organização',
-        'Perfis parados há meses',
-        'Não temos perfil oficial estruturado'
-      ]
-    },
-    {
-      id: 'gargalo',
-      eyebrow: '07 · O gargalo principal',
-      title: 'O que mais <em>incomoda</em> você hoje?',
-      help: 'Escolha o ponto que mais trava o seu crescimento comercial neste momento.',
-      type: 'options',
-      options: [
-        'Clientes pesquisam no bairro e acham o concorrente primeiro',
-        'Nossa estrutura física/entrega é ótima, mas online parece amadora',
-        'Curiosos perguntam preço, mas poucos fecham no WhatsApp',
-        'Quero organizar tudo rápido sem perder tempo com reuniões longas'
-      ]
-    },
-    {
-      id: 'links',
-      eyebrow: '08 · Seus canais atuais',
-      title: 'Onde encontramos sua empresa hoje?',
-      help: 'Cole os links ou @ que tiver (opcionais). Nosso motor analisa seu site e sua ficha do Google para montar o seu relatório detalhado.',
-      type: 'links'
+      id: 'status_maps',
+      eyebrow: 'Google Maps · Passo 03 de 04',
+      title: 'E como está sua ficha no <em>Google Maps</em>?',
+      help: 'Buscas no mapa do celular decidem grande parte dos contatos locais no mesmo dia.',
+      type: 'key_options',
+      options: MAPS_OPTIONS,
+      labelField: 'google'
     },
     {
       id: 'contato',
-      eyebrow: '09 · Para enviarmos seu relatório',
-      title: 'Em qual WhatsApp você prefere receber o diagnóstico?',
-      help: 'Ao concluir, seus dados vão direto para nossa base de análise e nossa equipe enviará o seu relatório detalhado pelo WhatsApp.',
+      eyebrow: 'Veredito Técnico · Passo 04 de 04',
+      title: 'Onde enviamos o seu <em>veredito completo</em>?',
+      help: 'Informe seu WhatsApp para liberar o resultado do Jev na tela e já deixar tudo pronto para os próximos passos.',
       type: 'contact'
     },
     {
@@ -129,10 +65,10 @@
     }
   ];
 
-  // ---- State ----
   let answers = {};
   let stepIdx = 0;
   let dbSubmitted = false;
+  let currentVerdict = null;
 
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
@@ -141,84 +77,140 @@
       if (parsed && typeof parsed === 'object') {
         answers = parsed.answers || {};
         stepIdx = Math.min(parsed.stepIdx || 0, STEPS.length - 1);
+        if (stepIdx === STEPS.length - 1 && !parsed.verdict) {
+          stepIdx = STEPS.length - 2;
+        }
+        currentVerdict = parsed.verdict || null;
       }
     }
   } catch (e) {}
 
   function persist() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ answers, stepIdx }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ answers, stepIdx, verdict: currentVerdict }));
     } catch (e) {}
   }
 
-  // ---- Instant Preliminary Engine ----
-  function computeInstantDiagnosis(ans) {
-    let score = 45;
-    const findings = [];
-
-    const siteAns = ans.site || '';
-    if (siteAns.includes('Ainda não temos') || siteAns.includes('saiu do ar')) {
-      score -= 18;
-      findings.push('<b>Ausência de Vitrine Própria:</b> Sem site próprio ativo, o cliente que pesquisa no Google não encontra uma estrutura rápida para validar sua autoridade.');
-    } else if (siteAns.includes('antigo, lento')) {
-      score -= 12;
-      findings.push('<b>Fricção Mobile no Site Atual:</b> Vamos medir o tempo de carregamento e o comportamento em telas de celular no seu relatório detalhado.');
-    } else {
-      score += 20;
-      findings.push('<b>Base Web Existente:</b> Auditaremos a velocidade sub-segundo (<0.5s) e o fluxo de conversão para o WhatsApp.');
-    }
-
-    const googleAns = ans.google || '';
-    if (googleAns.includes('Nunca configuramos') || googleAns.includes('abandonada')) {
-      score -= 15;
-      findings.push('<b>Vulnerabilidade no Google Maps:</b> Buscas locais do seu bairro podem estar sendo desviadas para concorrentes diretos.');
-    } else if (googleAns.includes('desatualizada')) {
-      score -= 8;
-      findings.push('<b>Ficha Local Sub-Otimizada:</b> Avaliaremos categorias, SEO local e fotos estratégicas da sua ficha no Google Meu Negócio.');
-    } else {
-      score += 18;
-      findings.push('<b>Ficha Ativa no Google Maps:</b> Verificaremos a blindagem contra edições de terceiros e o posicionamento no mapa.');
-    }
-
-    const gargaloAns = ans.gargalo || '';
-    if (gargaloAns.includes('acham o concorrente')) {
-      findings.push('<b>Foco do Relatório:</b> Mapeamento dos concorrentes do seu bairro no Google Maps + plano de blindagem local.');
-    } else if (gargaloAns.includes('parece amadora')) {
-      findings.push('<b>Foco do Relatório:</b> Comparativo visual Antes & Depois para alinhar sua imagem online ao porte real da sua empresa.');
-    } else {
-      findings.push('<b>Foco do Relatório:</b> Estruturação de jornada direta para o cliente chegar no seu WhatsApp pronto para fechar.');
-    }
-
-    score = Math.max(18, Math.min(88, score));
-
-    let recTitle = 'Vocação Update — Site & Vitrine de Alta Conversão (< 0.5s)';
-    let recTime = 'Prazo de referência: 4 a 5 dias úteis · R$ 490 (Cartão ou Pix)';
-    let recDesc = 'Extraímos suas informações atuais e colocamos no ar um site rápido (<0.5s) focado em levar clientes direto para o WhatsApp, sem você escrever textos do zero.';
-    let recCode = 'VOCACAO_UPDATE';
-
-    if (siteAns.includes('antigo, lento') || (ans.link_site && !siteAns.includes('Ainda não temos'))) {
-      recTitle = 'Vocação Update — Modernização de Site (< 0.5s)';
-      recTime = 'Prazo de referência: 4 a 5 dias úteis · R$ 490 (Cartão ou Pix)';
-      recDesc = 'Aproveitamos seus textos e domínio atuais e renovamos 100% do visual e da velocidade mobile em 4 a 5 dias úteis.';
-      recCode = 'VOCACAO_UPDATE';
-    } else if (siteAns.includes('rápido e atualizado') && !googleAns.includes('Bem configurada')) {
-      recTitle = 'Presença no Google Maps (Complementar)';
-      recTime = 'Prazo de referência: 3 a 5 dias úteis · Cartão ou Pix';
-      recDesc = 'Complemente seu site atual com a blindagem completa da ficha no Google Meu Negócio para ganhar relevância nas buscas locais.';
-      recCode = 'PRESENCA_MAPS';
-    }
-
-    return { score, findings, recTitle, recTime, recDesc, recCode };
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
   }
 
-  // ---- Envio Automático para o Banco de Dados (Cloud API + Local Webhook) ----
-  function submitLeadToDatabase(ans, diag) {
+  function clientSafetyVerdict(ans) {
+    const cenario = ans.cenario_site || 'sem_site';
+    const maps = ans.status_maps || 'ficha_abandonada';
+    const empresa = (ans.empresa || 'Empresa').trim();
+
+    let choice = 'vocacao_start';
+    let package_name = 'Vocação Start';
+    let package_price = 'R$ 850,00';
+    let package_deadline = '7 dias úteis';
+    let package_url = '/#investimento';
+    let score = 2;
+    let noul = 0.87;
+
+    if (cenario === 'site_legado') {
+      choice = 'vocacao_update';
+      package_name = 'Vocação Update';
+      package_price = 'R$ 980,00';
+      package_deadline = '5 dias úteis';
+      package_url = '/vocacao-update';
+      score = maps === 'ficha_otimizada' ? 1 : 2;
+      noul = maps === 'ficha_otimizada' ? 0.74 : 0.89;
+    } else if (cenario === 'site_ok') {
+      choice = 'presenca_maps';
+      package_name = 'Presença Local no Maps';
+      package_price = 'R$ 450,00';
+      package_deadline = '48h a 7 dias';
+      package_url = '/presenca-local';
+      if (maps === 'sem_ficha' || maps === 'ficha_abandonada') {
+        score = 2;
+        noul = 0.82;
+      } else if (maps === 'ficha_sem_site') {
+        score = 1;
+        noul = 0.61;
+      } else {
+        score = 0;
+        noul = 0.28;
+      }
+    }
+
+    const urgency_label = score >= 2 ? 'crítica (nível 2)' : (score === 1 ? 'moderada (nível 1)' : 'estável (nível 0)');
+    const loss_pct = Math.round(noul * 100);
+    const wa_text = `Olá Edu! O teste do Jev indicou que a ${empresa} tem urgência ${urgency_label} e o pacote ideal é o ${package_name}. Quero ver os próximos passos.`;
+
+    return {
+      ok: true,
+      source: 'fallback-local',
+      choice,
+      package_name,
+      package_price,
+      package_deadline,
+      package_url,
+      package_summary: 'Pacote oficial Vocação com escopo fechado, entrega rápida e zero mensalidade.',
+      upsell_tour: 'Opcional para presença física: Tour Virtual 360° GoPro Max (R$ 650,00 avulso ou R$ 950,00 no combo com Maps).',
+      score,
+      urgency_label,
+      noul,
+      loss_pct,
+      findings: [
+        'Análise baseada no cenário atual do seu site e na visibilidade local no Google Maps.',
+        `Estimativa calibrada de ${loss_pct}% de perda em buscas locais no smartphone.`,
+        `Recomendação direta: ${package_name} (${package_price} · ${package_deadline}).`
+      ],
+      wa_text,
+      wa_url: `https://wa.me/5515981512083?text=${encodeURIComponent(wa_text)}`
+    };
+  }
+
+  async function requestJevVerdict(ans) {
+    const payload = {
+      empresa: (ans.empresa || '').trim(),
+      cidade: (ans.cidade || '').trim(),
+      cenario_site: ans.cenario_site || 'sem_site',
+      status_maps: ans.status_maps || 'ficha_abandonada',
+      url_site: (ans.link_site || '').trim(),
+      instagram: (ans.link_instagram || '').trim()
+    };
+
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 7000);
+      const res = await fetch(JEV_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: controller.signal
+      });
+      clearTimeout(timer);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      if (!data || !data.ok) throw new Error('Invalid Jev response');
+      return data;
+    } catch (err) {
+      return clientSafetyVerdict(ans);
+    }
+  }
+
+  function submitLeadToDatabase(ans, verdict) {
     if (dbSubmitted) return;
     dbSubmitted = true;
 
     if (!ans.protocol_id) {
       ans.protocol_id = 'VOC-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + String(Math.floor(1000 + Math.random() * 9000));
     }
+
+    const diagCompat = {
+      score: Math.max(0, 100 - (verdict.loss_pct || 50)),
+      recTitle: `${verdict.package_name} (${verdict.package_price})`,
+      recTime: verdict.package_deadline,
+      recDesc: verdict.package_summary,
+      recCode: String(verdict.choice || 'vocacao_start').toUpperCase(),
+      findings: verdict.findings || []
+    };
 
     const payload = {
       lead_id: ans.protocol_id,
@@ -229,19 +221,18 @@
         law: 'Lei 13.709/2018 (LGPD)'
       },
       answers: ans,
-      instant_diagnosis: diag
+      instant_diagnosis: diagCompat,
+      jev_verdict: verdict
     };
 
     const statusBadge = document.getElementById('dbSyncStatus');
 
-    // 1. Dispara para a API Cloud (/api/diagnostico) — funciona 24/7 em qualquer dispositivo
     const cloudPromise = fetch(CLOUD_API_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     }).then(r => r.ok).catch(() => false);
 
-    // 2. Dispara para o Motor Local apenas em ambiente de desenvolvimento
     const isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
     const localPromise = isLocalHost
       ? fetch(LOCAL_WEBHOOK_URL, {
@@ -254,18 +245,15 @@
 
     Promise.all([cloudPromise, localPromise]).then(([cloudOk, localOk]) => {
       if (cloudOk || localOk) {
-        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
         if (statusBadge) {
-          statusBadge.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E5B910" stroke-width="2.5" style="vertical-align:-2px;margin-right:6px;"><polyline points="20 6 9 17 4 12"/></svg> Dados gravados com segurança · Protocolo ' + escapeHtml(ans.protocol_id);
+          statusBadge.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E5B910" stroke-width="2.5" style="vertical-align:-2px;margin-right:6px;"><polyline points="20 6 9 17 4 12"/></svg> Veredito Jev registrado com segurança · Protocolo ' + escapeHtml(ans.protocol_id);
         }
       } else if (statusBadge) {
-        const waMsg = encodeURIComponent(`Olá! Acabei de preencher o diagnóstico (${ans.empresa || 'minha empresa'} · Protocolo ${ans.protocol_id}) e quero receber meu relatório.`);
-        statusBadge.innerHTML = `<span style="color:#f87171;">Não foi possível confirmar o envio automático.</span> <a href="https://wa.me/5515981512083?text=${waMsg}" target="_blank" rel="noopener noreferrer" style="color:#E5B910;text-decoration:underline;margin-left:6px;">Enviar Protocolo ${escapeHtml(ans.protocol_id)} no WhatsApp →</a>`;
+        statusBadge.innerHTML = `<span style="color:#CBD5E1;">Diagnóstico pronto na tela · Protocolo ${escapeHtml(ans.protocol_id)} · Envie no botão amarelo abaixo</span>`;
       }
     });
   }
 
-  // ---- DOM ----
   const qArea = document.getElementById('questionArea');
   const progressBar = document.getElementById('progressBar');
   const stepCounter = document.getElementById('stepCounter');
@@ -274,27 +262,125 @@
 
   function pad(n) { return String(n).padStart(2, '0'); }
 
+  function renderVerdict(verdict) {
+    currentVerdict = verdict;
+    answers.recommended_offer = `${verdict.package_name} (${verdict.package_price})`;
+    answers.preliminary_score = verdict.score;
+    if (!answers.protocol_id) {
+      answers.protocol_id = 'VOC-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + String(Math.floor(1000 + Math.random() * 9000));
+    }
+    persist();
+
+    if (typeof window.trackDiagnosticConversion === 'function') {
+      window.trackDiagnosticConversion(answers);
+    }
+
+    const lvlClass = verdict.score >= 2 ? 'lvl-2' : (verdict.score === 1 ? 'lvl-1' : 'lvl-0');
+    const urgencyTitle = verdict.score >= 2
+      ? 'Nível 2 · Urgência Crítica'
+      : (verdict.score === 1 ? 'Nível 1 · Urgência Moderada' : 'Nível 0 · Base Estável');
+
+    qArea.innerHTML = `
+      <div class="lm-success">
+        <div class="lm-eye" id="dbSyncStatus" style="color:#E5B910;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E5B910" stroke-width="2.5" style="vertical-align:-2px;margin-right:6px;"><polyline points="20 6 9 17 4 12"/></svg>
+          Veredito Técnico Jev · Protocolo ${escapeHtml(answers.protocol_id)}
+        </div>
+        <h2>Pronto, <em>${escapeHtml((answers.name || '').split(' ')[0] || 'tudo analisado')}</em>!</h2>
+        <p style="font-size:clamp(16px, 2vw, 19px); color:var(--ink); max-width:620px; margin:12px auto 24px; line-height:1.55;">
+          O Copiloto <b>Jev</b> cruzou o cenário da <b>${escapeHtml(answers.empresa || 'sua empresa')}</b>${answers.cidade ? ` (${escapeHtml(answers.cidade)})` : ''} e identificou a prioridade abaixo:
+        </p>
+
+        <div class="rx-card">
+          <div class="rx-header">
+            <div>
+              <span style="font-family:var(--mono);font-size:11px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.1em;display:block;">Card de Veredito Técnico · ${escapeHtml(verdict.source)}</span>
+              <strong style="font-family:var(--display);font-size:24px;color:#FFF;">${escapeHtml(answers.empresa || 'Empresa Auditada')}</strong>
+            </div>
+            <div class="rx-score-pill">
+              <span>${escapeHtml(urgencyTitle)}</span>
+            </div>
+          </div>
+
+          <div class="jev-metrics-grid">
+            <div class="jev-metric-box">
+              <span class="jev-metric-label">Grau de Urgência (0 a 2)</span>
+              <div class="jev-metric-value">${escapeHtml(urgencyTitle)}</div>
+              <div class="jev-urgency-track"><div class="jev-urgency-fill ${lvlClass}"></div></div>
+            </div>
+            <div class="jev-metric-box">
+              <span class="jev-metric-label">Perda Estimada de Mercado Local</span>
+              <div class="jev-metric-value" style="color:#E5B910;">${escapeHtml(verdict.loss_pct)}%</div>
+              <div style="font-size:12.5px;color:#CBD5E1;margin-top:6px;">
+                ${escapeHtml(verdict.loss_pct)}% de probabilidade de estar perdendo buscas locais no smartphone
+              </div>
+            </div>
+          </div>
+
+          <ul class="rx-findings">
+            ${(verdict.findings || []).map(f => `<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E5B910" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><div>${escapeHtml(f)}</div></li>`).join('')}
+          </ul>
+
+          <div class="rx-rec-box">
+            <span class="tag">Pacote Ideal Recomendado · Entrega em ${escapeHtml(verdict.package_deadline)}</span>
+            <h5 style="font-family:var(--display);font-size:24px;">${escapeHtml(verdict.package_name)} — <span style="color:#E5B910;">${escapeHtml(verdict.package_price)}</span></h5>
+            <p style="margin-bottom:10px;">${escapeHtml(verdict.package_summary)}</p>
+            <p style="font-size:12px;color:#94A3B8;">${escapeHtml(verdict.upsell_tour || '')}</p>
+          </div>
+        </div>
+
+        <div class="btn-row" style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:24px;">
+          <a href="${escapeHtml(verdict.wa_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary magnet" style="background:#E5B910;color:#061B28;font-weight:700;">
+            Ver Próximos Passos no WhatsApp
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"></path></svg>
+          </a>
+          <a href="${escapeHtml(verdict.package_url)}" class="btn btn-ghost magnet">Detalhes do Pacote Recomendado</a>
+        </div>
+
+        <div class="lm-summary" style="margin-top:28px;">
+          <h4>Resumo da Triagem (LGPD)</h4>
+          ${renderSummaryRows()}
+        </div>
+
+        <p style="margin-top:20px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3);">
+          <a href="#" id="resetForm" style="text-decoration:underline">Avaliar outra empresa</a>
+        </p>
+      </div>
+    `;
+
+    submitLeadToDatabase(answers, verdict);
+
+    const reset = document.getElementById('resetForm');
+    if (reset) {
+      reset.addEventListener('click', (e) => {
+        e.preventDefault();
+        answers = {};
+        stepIdx = 0;
+        dbSubmitted = false;
+        currentVerdict = null;
+        persist();
+        render();
+      });
+    }
+  }
+
   function render() {
     const step = STEPS[stepIdx];
     const total = STEPS.length - 1;
     const isSuccess = step.type === 'success';
-    const isIntro = step.type === 'intro';
 
     const pct = isSuccess ? 100 : ((stepIdx + 1) / total) * 100;
     progressBar.style.width = pct + '%';
     stepCounter.textContent = isSuccess
-      ? 'Diagnóstico Solicitado'
+      ? 'Veredito Técnico Jev'
       : `Passo ${pad(stepIdx + 1)} de ${pad(total)}`;
 
     prevBtn.style.visibility = (stepIdx === 0 || isSuccess) ? 'hidden' : 'visible';
 
     if (isSuccess) {
       nextBtn.style.display = 'none';
-    } else if (isIntro) {
-      nextBtn.innerHTML = 'Iniciar Diagnóstico <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"></path></svg>';
-      nextBtn.style.display = '';
     } else if (stepIdx === STEPS.length - 2) {
-      nextBtn.innerHTML = 'Enviar e Solicitar Meu Relatório <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"></path></svg>';
+      nextBtn.innerHTML = 'Rodar Diagnóstico com Jev <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"></path></svg>';
       nextBtn.style.display = '';
     } else {
       nextBtn.innerHTML = 'Continuar <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"></path></svg>';
@@ -305,96 +391,47 @@
     void qArea.offsetWidth;
     qArea.classList.add('step-anim');
 
-    if (step.type === 'intro') {
+    if (step.type === 'success') {
+      if (currentVerdict) {
+        renderVerdict(currentVerdict);
+        return;
+      }
+      qArea.innerHTML = `
+        <div class="jev-loading-box">
+          <div class="jev-spinner"></div>
+          <div style="font-family:var(--mono);font-size:11.5px;color:#E5B910;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:8px;">TypeSafe System One · Jev</div>
+          <h3 style="font-family:var(--display);font-size:28px;color:#fff;margin:0 0 8px;">Processando presença digital da ${escapeHtml(answers.empresa || 'sua empresa')}...</h3>
+          <p style="font-size:14.5px;color:#CBD5E1;margin:0;">Calculando nível de urgência e probabilidade de perda em buscas locais.</p>
+        </div>
+      `;
+      requestJevVerdict(answers).then((verdict) => {
+        renderVerdict(verdict);
+      });
+      return;
+    }
+
+    if (step.type === 'empresa_cidade') {
       qArea.innerHTML = `
         <div class="lm-eye">${step.eyebrow}</div>
         <h2>${step.title}</h2>
         <p class="help">${step.help}</p>
-        <div class="lm-final-marks">
-          <div class="m"><b>9</b><span>perguntas objetivas sobre seu momento atual</span></div>
-          <div class="m"><b>100%</b><span>processado pela nossa engenharia de presença</span></div>
-          <div class="m"><b>No WhatsApp</b><span>você recebe o relatório detalhado sem compromisso</span></div>
+        <div class="lm-options" style="gap:14px;">
+          <input type="text" class="lm-input" id="empresaInput" placeholder="Nome da empresa (ex.: Clínica Piacitelli)" value="${escapeHtml(answers.empresa || '')}" autocomplete="organization" />
+          <input type="text" class="lm-input" id="cidadeInput" placeholder="Bairro e Cidade (ex.: Campolim, Sorocaba/SP)" value="${escapeHtml(answers.cidade || '')}" />
         </div>
       `;
-    } else if (step.type === 'success') {
-      const diag = computeInstantDiagnosis(answers);
-      answers.recommended_offer = diag.recTitle;
-      answers.preliminary_score = diag.score;
-      if (!answers.protocol_id) {
-        answers.protocol_id = 'VOC-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + String(Math.floor(1000 + Math.random() * 9000));
-      }
-      persist();
-
-      if (typeof window.trackDiagnosticConversion === 'function') {
-        window.trackDiagnosticConversion(answers);
-      }
-
-      qArea.innerHTML = `
-        <div class="lm-success">
-          <div class="lm-eye" id="dbSyncStatus" style="color:#E5B910;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E5B910" stroke-width="2.5" style="vertical-align:-2px;margin-right:6px;"><polyline points="20 6 9 17 4 12"/></svg>
-            Solicitação Registrada · Protocolo ${escapeHtml(answers.protocol_id)}
-          </div>
-          <h2>Obrigado, <em>${escapeHtml((answers.name || '').split(' ')[0] || 'tudo certo')}</em>!</h2>
-          <p style="font-size:clamp(17px, 2vw, 20px); color:var(--ink); max-width:600px; margin:14px auto 10px; line-height:1.55;">
-            Já recebemos os dados da <b>${escapeHtml(answers.empresa || 'sua empresa')}</b>. Logo entraremos em contato via WhatsApp no número <b>${escapeHtml(answers.phone || 'informado')}</b> com o seu relatório detalhado.
-          </p>
-          <p style="font-size:14.5px; color:var(--ink-2); max-width:560px; margin:0 auto 28px;">
-            Enquanto nossa equipe e nosso motor de auditoria preparam o comparativo completo dos seus canais, confira abaixo o resumo preliminar identificado:
-          </p>
-
-          <div class="rx-card">
-            <div class="rx-header">
-              <div>
-                <span style="font-family:var(--mono);font-size:11px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.1em;display:block;">Prévia da Auditoria · Em Processamento</span>
-                <strong style="font-size:20px;color:#FFF;">${escapeHtml(answers.empresa || 'Empresa Auditada')}</strong>
-              </div>
-              <div class="rx-score-pill">
-                <span>Índice Preliminar:</span>
-                <b style="font-size:15px;">${diag.score}/100</b>
-              </div>
-            </div>
-
-            <ul class="rx-findings">
-              ${diag.findings.map(f => `<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E5B910" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><div>${f}</div></li>`).join('')}
-            </ul>
-
-            <div class="rx-rec-box">
-              <span class="tag">Frente que será detalhada no seu WhatsApp · ${diag.recTime}</span>
-              <h5>${diag.recTitle}</h5>
-              <p>${diag.recDesc}</p>
-            </div>
-          </div>
-
-          <div class="lm-summary">
-            <h4>Ficha Registrada em Nosso Sistema (Proteção LGPD)</h4>
-            ${renderSummaryRows()}
-          </div>
-
-          <div class="btn-row" style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:28px;">
-            <a href="portfolio.html" class="btn btn-primary magnet">
-              Explorar Nosso Portfólio Interativo
-              <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"></path></svg>
-            </a>
-            <a href="index.html" class="btn btn-ghost magnet">Voltar para o Início</a>
-          </div>
-
-          <p style="margin-top:26px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3);">
-            <a href="#" id="resetForm" style="text-decoration:underline">Enviar diagnóstico de outra empresa</a>
-          </p>
-        </div>
-      `;
-
-      submitLeadToDatabase(answers, diag);
-
-      const reset = document.getElementById('resetForm');
-      if (reset) reset.addEventListener('click', (e) => {
-        e.preventDefault();
-        answers = {}; stepIdx = 0; dbSubmitted = false;
-        persist();
-        render();
+      const empEl = document.getElementById('empresaInput');
+      const cidEl = document.getElementById('cidadeInput');
+      empEl.focus();
+      empEl.addEventListener('input', () => { answers.empresa = empEl.value; persist(); });
+      cidEl.addEventListener('input', () => { answers.cidade = cidEl.value; persist(); });
+      [empEl, cidEl].forEach(el => {
+        el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); next(); } });
       });
-    } else if (step.type === 'options') {
+      return;
+    }
+
+    if (step.type === 'key_options') {
       const value = answers[step.id];
       qArea.innerHTML = `
         <div class="lm-eye">${step.eyebrow}</div>
@@ -402,87 +439,55 @@
         <p class="help">${step.help}</p>
         <div class="lm-options">
           ${step.options.map((opt) => `
-            <button class="lm-option ${value === opt ? 'selected' : ''}" data-val="${opt.replace(/"/g, '&quot;')}" type="button">
-              <span>${opt}</span>
-              <span class="badge">${value === opt ? '✓' : ''}</span>
+            <button class="lm-option ${value === opt.key ? 'selected' : ''}" data-key="${escapeHtml(opt.key)}" data-label="${escapeHtml(opt.label)}" type="button">
+              <span>${escapeHtml(opt.label)}</span>
+              <span class="badge">${value === opt.key ? '✓' : ''}</span>
             </button>
           `).join('')}
         </div>
       `;
       qArea.querySelectorAll('.lm-option').forEach(btn => {
         btn.addEventListener('click', () => {
-          answers[step.id] = btn.dataset.val;
+          answers[step.id] = btn.dataset.key;
+          if (step.labelField) {
+            answers[step.labelField] = btn.dataset.label;
+          }
           persist();
           setTimeout(() => {
             stepIdx = Math.min(stepIdx + 1, STEPS.length - 1);
             persist();
             render();
             window.scrollTo({ top: 0, behavior: 'smooth' });
-          }, 240);
+          }, 200);
         });
       });
-    } else if (step.type === 'text') {
-      const value = answers[step.id] || '';
-      qArea.innerHTML = `
-        <div class="lm-eye">${step.eyebrow}</div>
-        <h2>${step.title}</h2>
-        <p class="help">${step.help}</p>
-        <input type="text" class="lm-input" id="textInput" placeholder="${step.placeholder || ''}" value="${value.replace(/"/g, '&quot;')}" autocomplete="organization" />
-      `;
-      const input = document.getElementById('textInput');
-      input.focus();
-      input.addEventListener('input', () => {
-        answers[step.id] = input.value;
-        persist();
-      });
-      input.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') { e.preventDefault(); next(); }
-      });
-    } else if (step.type === 'links') {
-      qArea.innerHTML = `
-        <div class="lm-eye">${step.eyebrow}</div>
-        <h2>${step.title}</h2>
-        <p class="help">${step.help}</p>
-        <div class="lm-options" style="gap:14px;">
-          <input type="text" class="lm-input" id="linkSite" placeholder="Site atual (ex: minhaempresa.com.br)" value="${(answers.link_site || '').replace(/"/g, '&quot;')}" autocomplete="url" />
-          <input type="text" class="lm-input" id="linkInstagram" placeholder="Instagram (ex: @minhaempresa)" value="${(answers.link_instagram || '').replace(/"/g, '&quot;')}" />
-          <input type="text" class="lm-input" id="linkGoogle" placeholder="Google Maps — link do perfil ou nome + bairro" value="${(answers.link_google || '').replace(/"/g, '&quot;')}" />
-        </div>
-      `;
-      const lSite    = document.getElementById('linkSite');
-      const lInsta   = document.getElementById('linkInstagram');
-      const lGoogle  = document.getElementById('linkGoogle');
-      lSite.focus();
-      [['link_site', lSite], ['link_instagram', lInsta], ['link_google', lGoogle]].forEach(([k, el]) => {
-        el.addEventListener('input', () => { answers[k] = el.value; persist(); });
-        el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); next(); } });
-      });
-    } else if (step.type === 'contact') {
+      return;
+    }
+
+    if (step.type === 'contact') {
       const checked = answers.lgpd_consent === true;
       qArea.innerHTML = `
         <div class="lm-eye">${step.eyebrow}</div>
         <h2>${step.title}</h2>
         <p class="help">${step.help}</p>
         <div class="lm-options" style="gap:14px;">
-          <input type="text" class="lm-input" id="contactName" placeholder="Seu nome e sobrenome" value="${(answers.name || '').replace(/"/g, '&quot;')}" autocomplete="name" />
-          <input type="tel" class="lm-input" id="contactPhone" placeholder="WhatsApp com DDD (ex: 15 99999-9999)" value="${(answers.phone || '').replace(/"/g, '&quot;')}" autocomplete="tel" />
-          <input type="email" class="lm-input" id="contactEmail" placeholder="E-mail corporativo (opcional)" value="${(answers.email || '').replace(/"/g, '&quot;')}" autocomplete="email" />
+          <input type="text" class="lm-input" id="contactName" placeholder="Seu nome" value="${escapeHtml(answers.name || '')}" autocomplete="name" />
+          <input type="tel" class="lm-input" id="contactPhone" placeholder="WhatsApp com DDD (ex.: 15 99999-9999)" value="${escapeHtml(answers.phone || '')}" autocomplete="tel" />
+          <input type="text" class="lm-input" id="linkSite" placeholder="Site atual ou @ do Instagram (opcional)" value="${escapeHtml(answers.link_site || '')}" />
           <label class="lgpd-consent-box" for="lgpdConsent">
             <input type="checkbox" id="lgpdConsent" ${checked ? 'checked' : ''} />
-            <span><b>Permissão LGPD (Lei nº 13.709/2018):</b> Autorizo o armazenamento dos dados informados na base da Vocação Comunicação &amp; Marketing exclusivamente para elaboração do diagnóstico de presença digital e envio do relatório detalhado via WhatsApp/e-mail. Zero spam.</span>
+            <span><b>Permissão LGPD (Lei nº 13.709/2018):</b> Autorizo o processamento destes dados pela Vocação Comunicação &amp; Marketing exclusivamente para gerar o diagnóstico e continuar o atendimento pelo WhatsApp. Zero spam.</span>
           </label>
         </div>
       `;
       const name = document.getElementById('contactName');
       const phone = document.getElementById('contactPhone');
-      const email = document.getElementById('contactEmail');
+      const linkSite = document.getElementById('linkSite');
       const lgpd = document.getElementById('lgpdConsent');
       name.focus();
-      [['name', name], ['phone', phone], ['email', email]].forEach(([k, el]) => {
-        el.addEventListener('input', () => {
-          answers[k] = el.value;
-          persist();
-        });
+      [['name', name], ['phone', phone], ['link_site', linkSite]].forEach(([k, el]) => {
+        el.addEventListener('input', () => { answers[k] = el.value; persist(); });
+        el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); next(); } });
       });
       lgpd.addEventListener('change', () => {
         answers.lgpd_consent = lgpd.checked;
@@ -496,18 +501,12 @@
     const map = {
       protocol_id: 'Protocolo',
       empresa: 'Empresa',
-      segmento: 'Setor',
-      tempo: 'Tempo de operação',
-      site: 'Site atual',
+      cidade: 'Bairro / Cidade',
+      site: 'Cenário do site',
       google: 'Google Maps',
-      redes: 'Redes sociais',
-      gargalo: 'Gargalo principal',
-      link_site: 'Site informado',
-      link_instagram: 'Instagram',
-      link_google: 'Google Maps / Bairro',
+      link_site: 'Site / Instagram informado',
       name: 'Responsável',
-      phone: 'WhatsApp para recebimento',
-      email: 'E-mail'
+      phone: 'WhatsApp'
     };
     const rows = Object.keys(map)
       .filter(k => answers[k])
@@ -516,27 +515,21 @@
     return rows.join('');
   }
 
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
-
   function validate() {
     const step = STEPS[stepIdx];
-    if (step.type === 'intro') return true;
     if (step.type === 'success') return true;
-    if (step.type === 'text') {
-      const v = (answers[step.id] || '').trim();
-      if (!v) {
+    if (step.type === 'empresa_cidade') {
+      if (!(answers.empresa || '').trim()) {
         flash('Digite o nome da sua empresa para continuar.');
+        return false;
+      }
+      if (!(answers.cidade || '').trim()) {
+        flash('Informe o bairro ou cidade do seu negócio.');
         return false;
       }
       return true;
     }
-    if (step.type === 'options') {
+    if (step.type === 'key_options') {
       if (!answers[step.id]) {
         flash('Selecione uma opção para avançar.');
         return false;
@@ -546,13 +539,13 @@
     if (step.type === 'contact') {
       const name = (answers.name || '').trim();
       const phone = (answers.phone || '').trim();
-      if (!name) { flash('Informe seu nome para registrarmos seu diagnóstico.'); return false; }
+      if (!name) { flash('Informe seu nome para continuarmos.'); return false; }
       if (!phone || phone.replace(/\D/g, '').length < 10) {
-        flash('Informe um WhatsApp válido com DDD para enviarmos o relatório.');
+        flash('Informe um WhatsApp válido com DDD.');
         return false;
       }
       if (!answers.lgpd_consent) {
-        flash('Marque a autorização LGPD para concluirmos o envio.');
+        flash('Marque a autorização LGPD para rodar o diagnóstico.');
         return false;
       }
       answers.lgpd_timestamp = new Date().toISOString();
@@ -581,6 +574,10 @@
 
   function next() {
     if (!validate()) return;
+    if (stepIdx === STEPS.length - 2) {
+      currentVerdict = null;
+      dbSubmitted = false;
+    }
     stepIdx = Math.min(stepIdx + 1, STEPS.length - 1);
     persist();
     render();

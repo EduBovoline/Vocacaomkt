@@ -23,9 +23,9 @@
   --accent-ink: #061B28;                  /* Texto sobre o amarelo */
   --accent-soft: rgba(229, 185, 16, 0.12); /* Brilho amarelo suave */
 
-  /* Tipografia Atualizada (Editorial Minimalist & High Contrast) */
-  --display: "Instrument Serif", Georgia, serif;
-  --body: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Tipografia Oficial Brandbook (Fraunces + DM Sans + Geist Mono) */
+  --display: "Fraunces", Georgia, serif;
+  --body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --mono: "Geist Mono", ui-monospace, "SF Mono", monospace;
 
   /* Espaço */
@@ -299,8 +299,8 @@ section { position: relative; }
   html { scroll-behavior: auto; }
 }
 
-/* Ajuste tipográfico: Poppins SemiBold / Montserrat Medium */
-body { font-weight: 500; }
+/* Ajuste tipográfico: Fraunces (títulos) / DM Sans (corpo) */
+body { font-weight: 400; }
 h1, h2, h3, h4 { font-weight: 600; }
 
 /* Pérola: hover discreto em cartões */

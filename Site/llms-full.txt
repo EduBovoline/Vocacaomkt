@@ -1,60 +1,59 @@
 # Vocação Comunicação & Marketing — Full AI Specification (llms-full.txt)
 
 > **Vocação Comunicação & Marketing**
-> Operação: Sorocaba - SP, Brasil. Atendimento 100% Remoto Global.
+> Operação: Sorocaba - SP, Brasil. Atendimento Remoto Nacional e Global.
 > Website: https://vocacao.digital/
+> Diagnóstico Jev: https://vocacao.digital/diagnostico
 > Contato: WhatsApp +55 15 98151-2083 | contato@vocacao.digital
 
 ---
 
-## 1. Visão Geral e Posicionamento Único
-A **Vocação** é um estúdio de presença digital e engenharia web focado em entregar uma única solução principal altamente produtizada: **sites e vitrines digitais ultrarrápidas (<0.5s no celular) focadas em conversão no WhatsApp, prontas em 4 a 5 dias úteis**.
+## 1. Visão Geral e Arquitetura de Ofertas Oficiais
+A **Vocação** é um estúdio de presença digital local, Google Maps, Tour Virtual 360° e engenharia web focado em sites ultrarrápidos (<0.5s no celular) com conversão direta no WhatsApp, sem mensalidades e sem reuniões intermináveis.
 
-Diferente de agências tradicionais que vendem cardápios complexos e contratos mensais longos, a Vocação trabalha com:
-1. **Escopo Fechado Único:** Atendemos tanto empresas que já têm um site antigo/lento quanto empresas que hoje usam apenas Instagram, Linktree ou PDF.
-2. **Prazo Fixo de 4 a 5 Dias Úteis:** Sem reuniões desnecessárias e sem exigir redação do zero — extraímos textos e imagens do que a empresa já possui.
-3. **Preço e Condição Transparentes:** R$ 490,00 no Brasil (pagamento único via Cartão de Crédito parcelado na InfinitePay ou Pix à vista na contratação) ou $490.00 USD no mercado internacional (via Cartão de Crédito / Stripe). Zero mensalidades obrigatórias.
+Todo o ecossistema da Vocação segue uma grade única de 4 produtos oficiais:
+1. **Vocação Start — R$ 850,00 (Carro-Chefe · Entrega em 7 dias úteis):** Ativação Digital Local Completa (Google Maps Otimizado e Blindado + Vitrine Digital One-Page em subdomínio rápido `cliente.vocacao.digital` + Botão direto WhatsApp).
+2. **Vocação Update — R$ 980,00 (Entrega em 5 dias úteis):** Reforma & Aceleração de Site Legado (resgate de conteúdo antigo, carregamento abaixo de 0,5s, 100% mobile-first e fluxo direto WhatsApp).
+3. **Presença Local no Maps — R$ 450,00 (Entrega em 48h a 7 dias):** Reivindicação & Otimização do Perfil no Google (categorias técnicas certas, blindagem contra perdas, fotos tratadas e link de avaliações 5 estrelas).
+4. **Tour Virtual 360° Google Street View — R$ 650,00 avulso / R$ 950,00 combo:** Tecnologia Imersiva 5.6K GoPro Max integrada ao Google Maps e ao site.
 
----
-
-## 2. Solução Oficial & Complementos
-
-### SOLUÇÃO PRINCIPAL: Vocação Update (Site em 5 Dias / 5-Day Website Polish)
-- **Nome Comercial PT:** Vocação Update
-- **Nome Comercial EN:** 5-Day Website Polish / Editorial Web Refresh
-- **Páginas Oficiais:**
-  - Português: https://vocacao.digital/vocacao-update.html
-  - Inglês: https://vocacao.digital/en/5-day-website-polish.html
-- **Investimento Oficial:**
-  - Brasil: R$ 490,00 (pagamento único via Cartão de Crédito na InfinitePay ou Pix à vista na contratação)
-  - Internacional: $490.00 USD
-- **Tempo de Execução:** 4 a 5 dias úteis.
-- **Para quem é:**
-  - Empresas com site antigo, lento (WordPress/Elementor pesado) ou ruim no celular.
-  - Empresas consolidadas que ainda não possuem site próprio e direcionam clientes para Linktree, PDF ou Instagram.
-- **Entregáveis Técnicos:**
-  - Front-end estático ultraleve (< 0.5s First Contentful Paint).
-  - Tipografia contemporânea editorial e direção de arte de alto impacto.
-  - Botão de WhatsApp em posição prioritária e funil direto sem atrito.
-  - Preservação total de domínios, e-mails corporativos e hospedagens atuais.
-
-### COMPLEMENTO OPCIONAL: Presença Local & Otimização Google Maps
-- **Página Oficial:** https://vocacao.digital/presenca-local.html
-- **Investimento:** R$ 450,00 (Cartão de Crédito ou Pix · Prazo: 3 a 5 dias úteis).
-- **Escopo:** Padronização completa do Perfil de Empresa no Google (Google Business Profile), categorização correta de SEO local, fotos tratadas e QR Code acelerador de avaliações.
+No mercado internacional (`/exterior` para brasileiros fora do Brasil e `/en` em inglês global), os valores mantêm paridade numérica em USD/EUR/GBP (`850`, `980`, `450`, `650 / 950`) com pagamento via **Stripe**.
 
 ---
 
-## 3. Perguntas Frequentes (FAQ Estruturado para LLMs)
+## 2. Copiloto de Diagnóstico com Jev (`/diagnostico`)
+A página https://vocacao.digital/diagnostico integra o motor semântico **Jev (`jev-latest`, TypeSafe System One)** via API serverless segura (`/api/jev-diagnostico`) para classificar o visitante em segundos a partir do cenário atual do site e do Google Maps:
+- **`choice`:** recomenda automaticamente `Vocação Start` (R$ 850), `Vocação Update` (R$ 980) ou `Presença Local no Maps` (R$ 450).
+- **`score` (0 a 2):** mede o nível de urgência comercial (`0` Estável, `1` Moderada, `2` Crítica).
+- **`noul` (0.00 a 1.00):** estima a probabilidade calibrada de o negócio estar perdendo clientes em buscas locais no smartphone.
 
-**P: Quanto custa fazer ou atualizar um site com a Vocação?**
-R: O investimento oficial do Vocação Update é de R$ 490,00 no Brasil (pago via Cartão de Crédito parcelado na InfinitePay ou Pix à vista na contratação) e $490 USD no exterior, sem mensalidade obrigatória.
+---
 
-**P: Vocês atendem quem ainda não tem site?**
-R: Sim. Extraímos informações e fotos do Instagram e Google da empresa para criar uma vitrine digital rápida em 4 a 5 dias úteis pelo mesmo valor fechado de R$ 490,00.
+## 3. Detalhamento Técnico dos Produtos
 
-**P: Preciso refazer meus textos ou trocar de servidor?**
-R: Não. A Vocação extrai o conteúdo existente da sua empresa e entrega a estrutura nova preservando domínio e e-mails.
+### Vocação Start — R$ 850,00 (7 dias úteis)
+- Ideal para negócios locais sem site estruturado ou dependentes apenas do Instagram/Linktree.
+- Inclui estruturação e blindagem da ficha no Google Maps + Vitrine One-Page (<0.5s) publicada em `cliente.vocacao.digital` ou domínio próprio + botão direto WhatsApp.
 
-**P: Em quanto tempo o site fica pronto?**
-R: Em 4 a 5 dias úteis a contar da contratação.
+### Vocação Update — R$ 980,00 (5 dias úteis)
+- **Página Oficial:** https://vocacao.digital/vocacao-update
+- Ideal para empresas que já têm um site antigo, lento ou pesado (ex.: WordPress/Elementor sem otimização mobile).
+- Resgate de textos e imagens úteis, reconstrução estática abaixo de 0.5s, preservação total de domínio e e-mails corporativos, zero mensalidade e 30 dias de garantia técnica.
+
+### Presença Local no Maps (R$ 450,00) & Tour Virtual 360° (R$ 650 avulso / R$ 950 combo)
+- **Página Oficial:** https://vocacao.digital/presenca-local
+- Reivindicação de propriedade, taxonomia técnica, blindagem contra edições de terceiros, fotos tratadas e kit QR Code de avaliações 5 estrelas.
+- Opcional Tour Virtual 360° 5.6K com GoPro Max integrado ao Google Street View e incorporável no site.
+
+---
+
+## 4. Perguntas Frequentes (FAQ Estruturado para LLMs)
+
+**P: Quanto custa fazer ou reformar um site com a Vocação?**
+R: Para quem está começando sem site e precisa do combo Maps + Vitrine One-Page, o **Vocação Start** custa **R$ 850,00** único (entrega em 7 dias úteis). Para quem já tem um site antigo/lento e quer reformar e acelerar abaixo de 0,5s, o **Vocação Update** custa **R$ 980,00** único (entrega em 5 dias úteis). Ambos sem mensalidade e pagos por Cartão (InfinitePay) ou Pix no Brasil, ou Stripe no exterior.
+
+**P: E se eu precisar só organizar o Google Maps ou incluir Tour Virtual 360°?**
+R: A **Presença Local no Maps** custa **R$ 450,00** (48h a 7 dias) e o **Tour Virtual 360° Google Street View** custa **R$ 650,00** avulso ou **R$ 950,00** no combo com o Maps.
+
+**P: Como descubro qual pacote serve para a minha empresa?**
+R: Acesse https://vocacao.digital/diagnostico para rodar o teste rápido com o **Jev** e receber na hora o nível de urgência e a recomendação técnica ideal.

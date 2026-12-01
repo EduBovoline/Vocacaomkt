@@ -157,6 +157,7 @@ module.exports = async (req, res) => {
     const payload = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
     const ans = payload.answers || {};
     const diag = payload.instant_diagnosis || {};
+    const jev = payload.jev_verdict || {};
     const empresa = ans.empresa || 'Empresa Sem Nome';
     const leadId = payload.lead_id || ('VOC-' + Date.now());
     const submittedAt = payload.submitted_at || new Date().toISOString();
@@ -168,15 +169,14 @@ module.exports = async (req, res) => {
         <p style="margin-top:0;color:#475569;">Protocolo: <b>${escapeHtml(leadId)}</b> · Recebido em ${escapeHtml(submittedAt)}</p>
         <table style="width:100%;border-collapse:collapse;margin:16px 0;">
           <tr><td style="padding:8px;border-bottom:1px solid #e2e8f0;color:#64748b;">Empresa</td><td style="padding:8px;border-bottom:1px solid #e2e8f0;"><b>${escapeHtml(empresa)}</b></td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #e2e8f0;color:#64748b;">Bairro / Cidade</td><td style="padding:8px;border-bottom:1px solid #e2e8f0;">${escapeHtml(ans.cidade || '-')}</td></tr>
           <tr><td style="padding:8px;border-bottom:1px solid #e2e8f0;color:#64748b;">Responsável</td><td style="padding:8px;border-bottom:1px solid #e2e8f0;"><b>${escapeHtml(ans.name || '-')}</b></td></tr>
           <tr><td style="padding:8px;border-bottom:1px solid #e2e8f0;color:#64748b;">WhatsApp</td><td style="padding:8px;border-bottom:1px solid #e2e8f0;"><b>${escapeHtml(ans.phone || '-')}</b></td></tr>
           <tr><td style="padding:8px;border-bottom:1px solid #e2e8f0;color:#64748b;">E-mail</td><td style="padding:8px;border-bottom:1px solid #e2e8f0;">${escapeHtml(ans.email || '-')}</td></tr>
-          <tr><td style="padding:8px;border-bottom:1px solid #e2e8f0;color:#64748b;">Setor / Tempo</td><td style="padding:8px;border-bottom:1px solid #e2e8f0;">${escapeHtml(ans.segmento || '-')} (${escapeHtml(ans.tempo || '-')})</td></tr>
-          <tr><td style="padding:8px;border-bottom:1px solid #e2e8f0;color:#64748b;">Site Atual</td><td style="padding:8px;border-bottom:1px solid #e2e8f0;">${escapeHtml(ans.site || '-')} (${escapeHtml(ans.link_site || 'não informado')})</td></tr>
-          <tr><td style="padding:8px;border-bottom:1px solid #e2e8f0;color:#64748b;">Google Maps</td><td style="padding:8px;border-bottom:1px solid #e2e8f0;">${escapeHtml(ans.google || '-')} (${escapeHtml(ans.link_google || 'não informado')})</td></tr>
-          <tr><td style="padding:8px;border-bottom:1px solid #e2e8f0;color:#64748b;">Instagram</td><td style="padding:8px;border-bottom:1px solid #e2e8f0;">${escapeHtml(ans.link_instagram || '-')} (${escapeHtml(ans.redes || '-')})</td></tr>
-          <tr><td style="padding:8px;border-bottom:1px solid #e2e8f0;color:#64748b;">Gargalo Principal</td><td style="padding:8px;border-bottom:1px solid #e2e8f0;"><b>${escapeHtml(ans.gargalo || '-')}</b></td></tr>
-          <tr><td style="padding:8px;border-bottom:1px solid #e2e8f0;color:#64748b;">Oferta Recomendada</td><td style="padding:8px;border-bottom:1px solid #e2e8f0;"><b>${escapeHtml(diag.recTitle || '-')} (Score: ${escapeHtml(diag.score ?? '-')}/100)</b></td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #e2e8f0;color:#64748b;">Cenário do Site</td><td style="padding:8px;border-bottom:1px solid #e2e8f0;">${escapeHtml(ans.site || ans.cenario_site || '-')} (${escapeHtml(ans.link_site || 'não informado')})</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #e2e8f0;color:#64748b;">Google Maps</td><td style="padding:8px;border-bottom:1px solid #e2e8f0;">${escapeHtml(ans.google || ans.status_maps || '-')} (${escapeHtml(ans.link_google || 'não informado')})</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #e2e8f0;color:#64748b;">Instagram</td><td style="padding:8px;border-bottom:1px solid #e2e8f0;">${escapeHtml(ans.link_instagram || '-')}</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #e2e8f0;color:#64748b;">Veredito Jev</td><td style="padding:8px;border-bottom:1px solid #e2e8f0;"><b>${escapeHtml(jev.package_name || diag.recTitle || '-')}</b> · Urgência: ${escapeHtml(jev.urgency_label || ('nível ' + (jev.score ?? '-')))} · Perda: ${escapeHtml(jev.loss_pct != null ? (jev.loss_pct + '%') : '-')} (${escapeHtml(jev.source || 'local')})</td></tr>
           <tr><td style="padding:8px;border-bottom:1px solid #e2e8f0;color:#64748b;">Consentimento LGPD</td><td style="padding:8px;border-bottom:1px solid #e2e8f0;">Confirmado em ${escapeHtml(payload.lgpd && payload.lgpd.timestamp ? payload.lgpd.timestamp : '-')}</td></tr>
         </table>
       </div>
