@@ -77,6 +77,9 @@ A Vocação Comunicação & Marketing opera no modelo de serviço produtizado ú
 - [Segurança e LGPD em automações com IA: o básico obrigatório para não ter risco](https://vocacao.digital/blog/seguranca-e-lgpd-em-automacoes-com-ia): Guia prático de segurança e LGPD para automações com IA: proteção de tokens no servidor, Row Level Security (RLS), minimização de dados e prevenção contra prompt injection.
 - [Integrações via API: conectando pagamentos, frete e estoque sem ERP pesado](https://vocacao.digital/blog/integracoes-via-api-pagamentos-frete-estoque): Entenda como lojas e operações enxutas conectam pagamentos, cálculo de frete e baixa automática de estoque via API e webhooks sem depender de um ERP pesado.
 - [Como prospectar lojistas multimarcas para vender no atacado B2B](https://vocacao.digital/blog/como-prospectar-lojistas-multimarcas-atacado): Guia prático de como prospectar lojistas multimarcas no atacado B2B usando filtros de fit cultural, autonomia de balcão e abordagem enxuta no WhatsApp.
+- [Diagnóstico técnico como abordagem B2B: por que vende 3x mais que pitch frio](https://vocacao.digital/blog/auditoria-digital-como-isca-comercial-b2b): Entenda por que usar um diagnóstico técnico de 1 página na abordagem comercial B2B gera mais respostas do que mensagens genéricas e veja como montar o seu.
+- [Follow-up B2B no WhatsApp: cadência de 3 toques sem parecer spam](https://vocacao.digital/blog/cadencia-de-follow-up-b2b-sem-ser-chato): Aprenda a montar uma cadência de follow-up B2B no WhatsApp em 3 toques, com intervalos ideais e scripts práticos para destravar conversas sem parecer spam.
+- [Lâmina comercial B2B: o que precisa ter num PDF de 1 página para fechar pedido](https://vocacao.digital/blog/como-montar-lamina-comercial-atacado-pdf): Veja como montar uma lâmina comercial de atacado em PDF de 1 página com preço, pedido mínimo (MOQ), cálculo claro de margem e CTA direto para fechar pedidos B2B.
 
 ---
 
