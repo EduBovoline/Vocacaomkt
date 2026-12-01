@@ -1,9 +1,5 @@
 {
-  "source": "Site/index.html",
-  "last_synced_commit": "0ff015b961287189d37e4415edf615cd867e4f5d",
-  "last_synced_at": "2026-11-29",
-  "targets": [
-    "Site/exterior/index.html",
-    "Site/en/index.html"
-  ]
+  "last_synced_commit": "73180fab3f85d870fb794e0fc169804712be3fbc",
+  "last_synced_at": "2026-12-01",
+  "notes": "Unificação das 4 ofertas oficiais (Start 850 / Update 980 / Maps 450 / Tour 360 650-950), tipografia Fraunces + DM Sans e Copiloto Jev."
 }
