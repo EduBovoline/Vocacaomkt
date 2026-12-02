@@ -84,7 +84,7 @@
   <!-- BLOG VOCAÇÃO START -->
   <url>
     <loc>https://vocacao.digital/blog</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -241,6 +241,24 @@
   <url>
     <loc>https://vocacao.digital/blog/como-montar-lamina-comercial-atacado-pdf</loc>
     <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://vocacao.digital/blog/prospeccao-ativa-vs-inbound-b2b</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://vocacao.digital/blog/script-de-abordagem-whatsapp-empresas-locais</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://vocacao.digital/blog/como-estruturar-portal-atacado-com-simulador</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
