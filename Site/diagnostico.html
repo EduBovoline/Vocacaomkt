@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Diagnóstico Instantâneo com Jev — Vocação</title>
-<meta name="description" content="Copiloto de Triagem Instantânea com Jev: descubra em segundos seu nível de urgência, a probabilidade de perda de buscas locais no celular e o pacote exato da Vocação." />
+<title>Diagnóstico Gratuito de Presença Digital — Vocação</title>
+<meta name="description" content="Descubra em menos de 1 minuto o nível de urgência da sua empresa no Google, a estimativa de perda em buscas locais no celular e o pacote exato da Vocação." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 <link rel="icon" type="image/png" href="logo-vocacao.png" />
-<link rel="stylesheet" href="styles.css" />
-<link rel="stylesheet" href="styles-sections.css" />
-<link rel="stylesheet" href="styles-more.css" />
-<link rel="stylesheet" href="styles-premium.css" />
-<link rel="stylesheet" href="styles-landings.css" />
+<link rel="stylesheet" href="styles.css?v=20261202" />
+<link rel="stylesheet" href="styles-sections.css?v=20261202" />
+<link rel="stylesheet" href="styles-more.css?v=20261202" />
+<link rel="stylesheet" href="styles-premium.css?v=20261202" />
+<link rel="stylesheet" href="styles-landings.css?v=20261202" />
 <style>
   html, body { max-width: 100%; overflow-x: hidden; overflow-y: auto; }
   .lm-nav .ghost svg { width: 14px; height: 14px; }
@@ -240,9 +240,22 @@
     border-radius: 999px;
     transition: width 0.6s cubic-bezier(.16,1,.3,1);
   }
-  .jev-urgency-fill.lvl-0 { width: 30%; background: #38bdf8; }
+  .jev-urgency-fill.lvl-0 { width: 30%; background: #0B5E47; }
   .jev-urgency-fill.lvl-1 { width: 65%; background: #E5B910; }
   .jev-urgency-fill.lvl-2 { width: 100%; background: linear-gradient(90deg, #E5B910 0%, #ef4444 100%); }
+  .lm-shell > .wrap {
+    width: 100%;
+  }
+  .lm-progress {
+    margin-top: 96px;
+  }
+  .lm-step-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px 24px;
+    flex-wrap: wrap;
+  }
   .jev-loading-box {
     padding: 48px 24px;
     text-align: center;
@@ -287,18 +300,27 @@
 <body class="is-landing">
 
 <!-- NAV -->
-<header class="nav" id="nav">
+<header class="nav" id="nav" style="background: rgba(6, 27, 40, 0.94); border-bottom-color: rgba(184, 191, 195, 0.18);">
   <div class="wrap nav-inner">
-    <a href="index.html" class="brand"><img src="logo-vocacao-white-gold.svg" alt="Vocação" class="brand-logo" /> Vocação</a>
+    <a href="/" class="brand"><img src="logo-vocacao-white-gold.svg" alt="Vocação" class="brand-logo" /> Vocação</a>
     <nav class="nav-links">
-      <a href="index.html">Início</a>
-      <a href="vocacao-update.html">Site em 5 Dias</a>
-      <a href="portfolio.html">Portfólio</a>
-      <a href="diagnostico.html" style="color:var(--accent);font-weight:600;">Diagnóstico</a>
+      <a href="/#portfolio">Sites Prontos</a>
+      <a href="/#solucao">Como Funciona</a>
+      <a href="/#investimento">Ofertas</a>
+      <a href="/diagnostico" style="color:var(--accent);font-weight:600;">Diagnóstico</a>
+      <a href="/#faq">Dúvidas</a>
+      <a href="/blog">Blog</a>
     </nav>
-    <a href="https://wa.me/5515981512083" class="btn btn-ghost magnet" target="_blank" rel="noopener">WhatsApp direto</a>
+    <a href="https://wa.me/5515981512083?text=Ol%C3%A1!%20Quero%20saber%20sobre%20os%20pacotes%20da%20Voca%C3%A7%C3%A3o%20para%20minha%20empresa" class="btn btn-primary" target="_blank" rel="noopener">
+      Falar no WhatsApp
+      <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"></path></svg>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </header>
+<div class="nav-overlay" id="navOverlay"></div>
 
 <!-- LEAD MACHINE -->
 <div class="lm-shell">
@@ -308,7 +330,7 @@
     </div>
     <div class="lm-step-meta">
       <span id="stepCounter">Passo 01 de 04</span>
-      <span id="stepTime">~ 1 min · Veredito instantâneo com Jev</span>
+      <span id="stepTime">~ 1 min · Resultado instantâneo na tela</span>
     </div>
   </div>
 
@@ -379,6 +401,34 @@
   window.__TWEAKS__ = { "accent": "#E5B910", "palette": "warm", "displayFont": "Fraunces", "bodyFont": "DM Sans", "grain": true };
 </script>
 <script src="motion.js"></script>
-<script src="lead-machine.js"></script>
+<script src="lead-machine.js?v=20261202"></script>
+<script>
+(function() {
+  var toggle = document.getElementById('navToggle');
+  var links = document.querySelector('.nav-links');
+  var overlay = document.getElementById('navOverlay');
+  if (!toggle || !links || !overlay) return;
+  function openMenu() {
+    toggle.classList.add('open');
+    links.classList.add('open');
+    overlay.classList.add('open');
+    toggle.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMenu() {
+    toggle.classList.remove('open');
+    links.classList.remove('open');
+    overlay.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+  toggle.addEventListener('click', function() {
+    links.classList.contains('open') ? closeMenu() : openMenu();
+  });
+  overlay.addEventListener('click', closeMenu);
+  links.querySelectorAll('a').forEach(function(a) { a.addEventListener('click', closeMenu); });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeMenu(); });
+})();
+</script>
 </body>
 </html>

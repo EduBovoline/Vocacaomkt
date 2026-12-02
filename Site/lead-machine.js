@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  const STORAGE_KEY = 'vocacao-lm-v4-jev';
+  const STORAGE_KEY = 'vocacao-lm-v5';
   const JEV_API_URL = '/api/jev-diagnostico';
   const CLOUD_API_URL = '/api/diagnostico';
   const LOCAL_WEBHOOK_URL = 'http://localhost:5690/api/diagnostico-intake';
@@ -29,9 +29,9 @@
   const STEPS = [
     {
       id: 'empresa_cidade',
-      eyebrow: 'Copiloto Jev · Passo 01 de 04',
+      eyebrow: 'Diagnóstico Gratuito · Passo 01 de 04',
       title: 'Qual o nome do seu <em>negócio</em> e cidade?',
-      help: 'Em menos de 1 minuto o Jev analisa seu cenário digital, mede a urgência comercial e indica o pacote exato da Vocação.',
+      help: 'Em menos de 1 minuto analisamos seu cenário digital, medimos a urgência comercial e indicamos o pacote exato da Vocação.',
       type: 'empresa_cidade'
     },
     {
@@ -54,9 +54,9 @@
     },
     {
       id: 'contato',
-      eyebrow: 'Veredito Técnico · Passo 04 de 04',
+      eyebrow: 'Resultado do Diagnóstico · Passo 04 de 04',
       title: 'Onde enviamos o seu <em>veredito completo</em>?',
-      help: 'Informe seu WhatsApp para liberar o resultado do Jev na tela e já deixar tudo pronto para os próximos passos.',
+      help: 'Informe seu WhatsApp para liberar o resultado completo na tela e receber os próximos passos.',
       type: 'contact'
     },
     {
@@ -140,7 +140,7 @@
 
     const urgency_label = score >= 2 ? 'crítica (nível 2)' : (score === 1 ? 'moderada (nível 1)' : 'estável (nível 0)');
     const loss_pct = Math.round(noul * 100);
-    const wa_text = `Olá Edu! O teste do Jev indicou que a ${empresa} tem urgência ${urgency_label} e o pacote ideal é o ${package_name}. Quero ver os próximos passos.`;
+    const wa_text = `Olá Edu! Fiz o diagnóstico gratuito no site da Vocação para a ${empresa} (${urgency_label}) e o pacote indicado foi o ${package_name}. Quero ver os próximos passos.`;
 
     return {
       ok: true,
@@ -246,7 +246,7 @@
     Promise.all([cloudPromise, localPromise]).then(([cloudOk, localOk]) => {
       if (cloudOk || localOk) {
         if (statusBadge) {
-          statusBadge.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E5B910" stroke-width="2.5" style="vertical-align:-2px;margin-right:6px;"><polyline points="20 6 9 17 4 12"/></svg> Veredito Jev registrado com segurança · Protocolo ' + escapeHtml(ans.protocol_id);
+          statusBadge.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.5" style="vertical-align:-2px;margin-right:6px;"><polyline points="20 6 9 17 4 12"/></svg> Diagnóstico registrado com segurança · Protocolo ' + escapeHtml(ans.protocol_id);
         }
       } else if (statusBadge) {
         statusBadge.innerHTML = `<span style="color:#CBD5E1;">Diagnóstico pronto na tela · Protocolo ${escapeHtml(ans.protocol_id)} · Envie no botão amarelo abaixo</span>`;
@@ -282,19 +282,19 @@
 
     qArea.innerHTML = `
       <div class="lm-success">
-        <div class="lm-eye" id="dbSyncStatus" style="color:#E5B910;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E5B910" stroke-width="2.5" style="vertical-align:-2px;margin-right:6px;"><polyline points="20 6 9 17 4 12"/></svg>
-          Veredito Técnico Jev · Protocolo ${escapeHtml(answers.protocol_id)}
+        <div class="lm-eye" id="dbSyncStatus" style="color:#34D399;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.5" style="vertical-align:-2px;margin-right:6px;"><polyline points="20 6 9 17 4 12"/></svg>
+          Diagnóstico concluído · Protocolo ${escapeHtml(answers.protocol_id)}
         </div>
         <h2>Pronto, <em>${escapeHtml((answers.name || '').split(' ')[0] || 'tudo analisado')}</em>!</h2>
         <p style="font-size:clamp(16px, 2vw, 19px); color:var(--ink); max-width:620px; margin:12px auto 24px; line-height:1.55;">
-          O Copiloto <b>Jev</b> cruzou o cenário da <b>${escapeHtml(answers.empresa || 'sua empresa')}</b>${answers.cidade ? ` (${escapeHtml(answers.cidade)})` : ''} e identificou a prioridade abaixo:
+          Cruzamos o cenário da <b>${escapeHtml(answers.empresa || 'sua empresa')}</b>${answers.cidade ? ` (${escapeHtml(answers.cidade)})` : ''} e identificamos a prioridade abaixo:
         </p>
 
         <div class="rx-card">
           <div class="rx-header">
             <div>
-              <span style="font-family:var(--mono);font-size:11px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.1em;display:block;">Card de Veredito Técnico · ${escapeHtml(verdict.source)}</span>
+              <span style="font-family:var(--mono);font-size:11px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.1em;display:block;">Resultado Técnico Vocação</span>
               <strong style="font-family:var(--display);font-size:24px;color:#FFF;">${escapeHtml(answers.empresa || 'Empresa Auditada')}</strong>
             </div>
             <div class="rx-score-pill">
@@ -372,7 +372,7 @@
     const pct = isSuccess ? 100 : ((stepIdx + 1) / total) * 100;
     progressBar.style.width = pct + '%';
     stepCounter.textContent = isSuccess
-      ? 'Veredito Técnico Jev'
+      ? 'Diagnóstico Concluído'
       : `Passo ${pad(stepIdx + 1)} de ${pad(total)}`;
 
     prevBtn.style.visibility = (stepIdx === 0 || isSuccess) ? 'hidden' : 'visible';
@@ -380,7 +380,7 @@
     if (isSuccess) {
       nextBtn.style.display = 'none';
     } else if (stepIdx === STEPS.length - 2) {
-      nextBtn.innerHTML = 'Rodar Diagnóstico com Jev <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"></path></svg>';
+      nextBtn.innerHTML = 'Ver Resultado do Diagnóstico <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"></path></svg>';
       nextBtn.style.display = '';
     } else {
       nextBtn.innerHTML = 'Continuar <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"></path></svg>';
@@ -399,8 +399,8 @@
       qArea.innerHTML = `
         <div class="jev-loading-box">
           <div class="jev-spinner"></div>
-          <div style="font-family:var(--mono);font-size:11.5px;color:#E5B910;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:8px;">TypeSafe System One · Jev</div>
-          <h3 style="font-family:var(--display);font-size:28px;color:#fff;margin:0 0 8px;">Processando presença digital da ${escapeHtml(answers.empresa || 'sua empresa')}...</h3>
+          <div style="font-family:var(--mono);font-size:11.5px;color:#E5B910;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:8px;">Diagnóstico Técnico Vocação</div>
+          <h3 style="font-family:var(--display);font-size:28px;color:#fff;margin:0 0 8px;">Analisando presença digital da ${escapeHtml(answers.empresa || 'sua empresa')}...</h3>
           <p style="font-size:14.5px;color:#CBD5E1;margin:0;">Calculando nível de urgência e probabilidade de perda em buscas locais.</p>
         </div>
       `;

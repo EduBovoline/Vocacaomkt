@@ -11,7 +11,7 @@
   --sterling-silver: #B8BFC3;
 
   /* Mapeamento do Tema */
-  --bg: #F8F9F9;                          /* Chalk White */
+  --bg: #FAFAF8;                          /* Off-White Quente Editorial */
   --bg-2: #F0F2F4;                        /* Soft Chalk */
   --bg-3: #061B28;                        /* Obsidian Black */
   --ink: #061B28;                         /* Obsidian Black */
@@ -19,9 +19,12 @@
   --ink-3: #526370;                       /* Meta / rótulos */
   --line: rgba(184, 191, 195, 0.35);      /* Divisória Sterling Silver */
   --line-2: #B8BFC3;                      /* Borda Sterling Silver */
+  --border: #E2E8E5;                      /* Borda Sutil Brandbook */
   --accent: #E5B910;                      /* Citron Yellow */
   --accent-ink: #061B28;                  /* Texto sobre o amarelo */
   --accent-soft: rgba(229, 185, 16, 0.12); /* Brilho amarelo suave */
+  --emerald: #0B5E47;                     /* Verde Esmeralda Vocação (selos/garantia) */
+  --emerald-soft: #E8F4EF;                /* Fundo suave esmeralda */
 
   /* Tipografia Oficial Brandbook (Fraunces + DM Sans + Geist Mono) */
   --display: "Fraunces", Georgia, serif;
@@ -299,9 +302,16 @@ section { position: relative; }
   html { scroll-behavior: auto; }
 }
 
-/* Ajuste tipográfico: Fraunces (títulos) / DM Sans (corpo) */
+/* Ajuste tipográfico: Fraunces editorial leve (títulos) / DM Sans (corpo) */
 body { font-weight: 400; }
-h1, h2, h3, h4 { font-weight: 600; }
+h1, h2 {
+  font-weight: 400;
+  font-variation-settings: "opsz" 72, "SOFT" 40;
+}
+h3, h4 {
+  font-weight: 500;
+  font-variation-settings: "opsz" 48, "SOFT" 30;
+}
 
 /* Pérola: hover discreto em cartões */
 .after-item, .pillar, .testi { transition: background 0.35s var(--ease), box-shadow 0.35s var(--ease), transform 0.35s var(--ease); }

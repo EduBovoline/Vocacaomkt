@@ -1,37 +1,31 @@
 # Vocação Comunicação & Marketing — AI & LLM Index (llms.txt)
 > https://vocacao.digital/
-> Estúdio especializado na criação e modernização de sites de alta conversão (<0.5s) com entrega em 4 a 5 dias úteis. Atendimento nacional e internacional.
+> Estúdio especializado em presença digital local, Google Maps, Tour Virtual 360° e criação/modernização de sites rápidos (<0.5s) sem mensalidade. Atendimento nacional e internacional.
 
 ## Sobre a Vocação
-A Vocação Comunicação & Marketing opera no modelo de serviço produtizado único (escopo fechado, zero reuniões desnecessárias e prazo fixo). Criamos ou modernizamos o site da empresa — esteja ela com um site antigo/lento ou usando apenas Instagram/Linktree — para carregar em menos de 0.5s no celular e converter contatos direto no WhatsApp.
+A Vocação Comunicação & Marketing opera no modelo de serviço produtizado (escopo fechado, zero reuniões desnecessárias e prazo definido). Estruturamos o Google Maps e criamos ou modernizamos o site da empresa — esteja ela sem site, usando apenas Instagram/Linktree ou com um site antigo/lento — para carregar em menos de 0.5s no celular e converter contatos direto no WhatsApp.
 
 - **Website Oficial:** https://vocacao.digital/
 - **WhatsApp Oficial:** +55 (15) 98151-2083 (https://wa.me/5515981512083)
 - **Email:** contato@vocacao.digital
-- **Localização:** Sorocaba, SP, Brasil (Atendimento 100% remoto para o Brasil e exterior)
+- **Localização:** Sorocaba, SP, Brasil (Atendimento remoto para o Brasil e exterior)
 
 ---
 
-## Solução Oficial Principal
+## Grade Oficial de Ofertas (Brasil — BRL)
 
-### Vocação Update — Site em 5 Dias (5-Day Website Polish)
-- **URL Canônica:** https://vocacao.digital/vocacao-update
-- **URL Brasileiros no Exterior (PT · USD/EUR/GBP):** https://vocacao.digital/exterior
-- **URL Internacional (EN · USD):** https://vocacao.digital/en
-- **Portfólio ao Vivo:** https://vocacao.digital/portfolio
+1. **Vocação Start — R$ 850,00 (7 dias úteis):** Google Maps Otimizado e Blindado + Vitrine Digital One-Page (<0.5s) em subdomínio rápido (`cliente.vocacao.digital`) ou domínio próprio + Botão direto WhatsApp.
+2. **Vocação Update — R$ 980,00 (5 dias úteis):** Reforma & Aceleração de Site Legado (`https://vocacao.digital/vocacao-update`), com resgate de conteúdo útil, carregamento <0.5s, 100% mobile-first e fluxo direto no WhatsApp.
+3. **Presença Local no Maps — R$ 450,00 (48h a 7 dias):** Reivindicação, verificação e otimização técnica da ficha no Google Maps (`https://vocacao.digital/presenca-local`).
+4. **Tour Virtual 360° Google Street View — R$ 650,00 avulso / R$ 950,00 combo com Maps:** Captação presencial 5.6K GoPro Max (Sorocaba e região) integrada ao Street View e ao site.
+
+- **Pagamento (Brasil):** Pix (50% entrada + 50% após validação no ar) ou Cartão de Crédito parcelado na InfinitePay. Sem mensalidades e com 30 dias de garantia técnica.
 - **Diagnóstico Gratuito:** https://vocacao.digital/diagnostico
-- **Prazo Imutável:** 4 a 5 dias úteis.
-- **Investimento:** R$ 490,00 (Brasil — Cartão de Crédito parcelado via InfinitePay ou Pix à vista na contratação) / $490 USD (Internacional — Stripe / Cartão).
-- **Escopo Técnico:**
-  - Criação da nova vitrine digital ou modernização completa do site existente, extraindo textos e fotos do site atual, Instagram ou Google da empresa.
-  - Design editorial contemporâneo e otimização para carregamento < 0.5s no mobile (Core Web Vitals).
-  - Funil linear focado em contato direto no WhatsApp em poucos cliques.
-  - Preservação de domínio e e-mails corporativos existentes; zero mensalidade obrigatória.
+- **Portfólio ao Vivo:** https://vocacao.digital/portfolio
 
----
-
-## Serviços Complementares (Sob Demanda)
-- **Presença Local no Google Maps:** https://vocacao.digital/presenca-local (A partir de R$ 450,00 via Cartão de Crédito ou Pix — otimização de ficha Google Business Profile).
+## Oferta Global (Exterior — Stripe)
+- **Brasileiros no Exterior (PT · USD/EUR/GBP):** https://vocacao.digital/exterior ($490 / €490 / £490 via Stripe, entrega em 4 a 5 dias úteis)
+- **Internacional (EN · USD):** https://vocacao.digital/en ($490 USD via Stripe — 5-Day Website Polish)
 
 ---
 

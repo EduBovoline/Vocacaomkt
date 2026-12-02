@@ -279,7 +279,7 @@ module.exports = async (req, res) => {
     const urgencyLabel = formatUrgencyLabel(evalResult.score);
     const lossPct = Math.round(evalResult.noul * 100);
     const findings = buildFindings(pkg.choice, input.cenario_site, input.status_maps, input.cidade);
-    const waText = `Olá Edu! O teste do Jev indicou que a ${input.empresa} tem urgência ${urgencyLabel} e o pacote ideal é o ${pkg.package_name}. Quero ver os próximos passos.`;
+    const waText = `Olá Edu! Fiz o diagnóstico gratuito no site da Vocação para a ${input.empresa} (${urgencyLabel}) e o pacote indicado foi o ${pkg.package_name}. Quero ver os próximos passos.`;
     const waUrl = `https://wa.me/5515981512083?text=${encodeURIComponent(waText)}`;
 
     return res.status(200).json({
