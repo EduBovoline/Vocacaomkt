@@ -1,8 +1,6 @@
 /**
  * Vercel Serverless Function — /api/jev-diagnostico
- * Copiloto de Decisão Rápida com Jev (TypeSafe System One · model: "jev-latest").
- * Mantém fallback determinístico calibrado se TYPESAFE_API_KEY não estiver configurada
- * ou se o endpoint remoto oscilar, garantindo resposta 200 imediata em /diagnostico.
+ * Classificação de cenário digital com regras coerentes da Vocação (e suporte opcional a Jev / TypeSafe System One).
  */
 
 const ALLOWED_ORIGINS = new Set([
@@ -10,45 +8,60 @@ const ALLOWED_ORIGINS = new Set([
   'https://www.vocacao.digital'
 ]);
 
+const MAPS_DEADLINE_OFICIAL = 'Confirmamos o prazo após avaliar sua ficha. Se for necessária, a verificação tem prazo próprio do Google.';
+const PAYMENT_TERMS_OFICIAL = 'Pix (50% entrada + 50% após validação no ar) ou Cartão parcelado na InfinitePay.';
+
 const CATALOG = {
   vocacao_start: {
     choice: 'vocacao_start',
     package_name: 'Vocação Start',
     package_price: 'R$ 850,00',
     package_deadline: '7 dias úteis',
+    package_payment: PAYMENT_TERMS_OFICIAL,
     package_url: '/#investimento',
-    package_summary: 'Ativação Digital Local Completa: Google Maps Otimizado e Blindado + Vitrine Digital One-Page (<0,5s) em subdomínio cliente.vocacao.digital + Botão direto WhatsApp. Zero mensalidade.'
+    package_summary: 'Para quem ainda não tem site: organização do perfil no Google Maps (acesso, categorias, fotos e informações) + Vitrine Digital One-Page em subdomínio cliente.vocacao.digital ou domínio próprio + botão direto WhatsApp.'
   },
   vocacao_update: {
     choice: 'vocacao_update',
     package_name: 'Vocação Update',
     package_price: 'R$ 980,00',
     package_deadline: '5 dias úteis',
+    package_payment: PAYMENT_TERMS_OFICIAL,
     package_url: '/vocacao-update',
-    package_summary: 'Reforma & Aceleração de Site Legado: resgate do conteúdo útil atual, carregamento abaixo de 0,5s no celular, 100% mobile-first e fluxo direto de pedido no WhatsApp.'
+    package_summary: 'Para quem já tem site que não representa mais a empresa: resgate do conteúdo útil mantendo domínio e e-mails, novo visual pensado para o celular e contato direto no WhatsApp.'
   },
   presenca_maps: {
     choice: 'presenca_maps',
     package_name: 'Presença Local no Maps',
     package_price: 'R$ 450,00',
-    package_deadline: '48h a 7 dias',
+    package_deadline: MAPS_DEADLINE_OFICIAL,
+    package_payment: PAYMENT_TERMS_OFICIAL,
     package_url: '/presenca-local',
-    package_summary: 'Reivindicação e Otimização do Perfil no Google Maps: categorias técnicas certas, blindagem contra alterações de terceiros, fotos tratadas e link de avaliações 5 estrelas.'
+    package_summary: 'Para organizar seu perfil no Google Maps: revisão de acesso e propriedade, categorias, fotos tratadas, informações da ficha e QR Code e link para clientes deixarem uma avaliação honesta.'
+  },
+  base_em_ordem: {
+    choice: 'base_em_ordem',
+    package_name: 'Base digital organizada',
+    package_price: 'Sem pacote obrigatório',
+    package_deadline: 'Não é preciso contratar agora',
+    package_payment: 'Atendimento opcional apenas se quiser um complemento pontual.',
+    package_url: '/#antes-e-depois',
+    package_summary: 'Pelas suas respostas, seu site e seu perfil no Google Maps já estão organizados. Não indicamos contratar um pacote completo neste momento.'
   }
 };
 
 const CENARIO_LABELS = {
   sem_site: 'Não tenho site',
-  site_legado: 'Tenho site antigo ou lento',
+  site_legado: 'Meu site é antigo ou não representa mais a empresa',
   so_instagram: 'Só uso Instagram / Linktree',
-  site_ok: 'Já tenho site rápido e atualizado'
+  site_ok: 'Já tenho site atualizado e funcional'
 };
 
 const MAPS_LABELS = {
   sem_ficha: 'Não tenho ficha no Google Maps',
-  ficha_abandonada: 'Ficha abandonada ou com poucas fotos',
-  ficha_sem_site: 'Ficha com avaliações, mas sem site profissional',
-  ficha_otimizada: 'Ficha bem otimizada e atualizada'
+  ficha_abandonada: 'Ficha desatualizada ou com poucas fotos',
+  ficha_sem_site: 'Ficha ativa no Google, mas com fotos ou informações incompletas',
+  ficha_otimizada: 'Ficha organizada e atualizada'
 };
 
 function sanitizeStr(val, maxLen = 180) {
@@ -65,8 +78,14 @@ function isOriginAllowed(origin) {
   return /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);
 }
 
+function isMapsWeak(statusMaps) {
+  return statusMaps === 'sem_ficha' || statusMaps === 'ficha_abandonada' || statusMaps === 'ficha_sem_site';
+}
+
 function normalizeChoice(rawChoice, cenarioSite, statusMaps) {
   const s = String(rawChoice || '').toLowerCase().trim();
+  if (cenarioSite === 'site_ok' && statusMaps === 'ficha_otimizada') return 'base_em_ordem';
+  if (s.includes('base') || s.includes('ordem')) return 'base_em_ordem';
   if (s.includes('update')) return 'vocacao_update';
   if (s.includes('maps') || s.includes('presenca')) return 'presenca_maps';
   if (s.includes('start')) return 'vocacao_start';
@@ -78,87 +97,111 @@ function normalizeChoice(rawChoice, cenarioSite, statusMaps) {
 
 function computeDeterministicVerdict(input) {
   const { cenario_site, status_maps } = input;
-  let choice = 'vocacao_start';
-  let score = 2;
-  let noul = 0.87;
+  const mapsWeak = isMapsWeak(status_maps);
 
   if (cenario_site === 'site_legado') {
-    choice = 'vocacao_update';
-    score = status_maps === 'ficha_otimizada' ? 1 : 2;
-    noul = status_maps === 'ficha_otimizada' ? 0.74 : 0.89;
-  } else if (cenario_site === 'site_ok') {
-    choice = 'presenca_maps';
-    if (status_maps === 'sem_ficha' || status_maps === 'ficha_abandonada') {
-      score = 2;
-      noul = 0.82;
-    } else if (status_maps === 'ficha_sem_site') {
-      score = 1;
-      noul = 0.61;
-    } else {
-      score = 0;
-      noul = 0.28;
-    }
-  } else {
-    choice = 'vocacao_start';
-    if (status_maps === 'sem_ficha' || status_maps === 'ficha_abandonada') {
-      score = 2;
-      noul = 0.91;
-    } else if (status_maps === 'ficha_sem_site') {
-      score = 2;
-      noul = 0.84;
-    } else {
-      score = 1;
-      noul = 0.68;
-    }
+    return {
+      choice: 'vocacao_update',
+      score: mapsWeak ? 2 : 1,
+      source: 'regras-vocacao'
+    };
   }
-
+  if (cenario_site === 'site_ok') {
+    if (!mapsWeak) {
+      return {
+        choice: 'base_em_ordem',
+        score: 0,
+        source: 'regras-vocacao'
+      };
+    }
+    return {
+      choice: 'presenca_maps',
+      score: status_maps === 'ficha_sem_site' ? 1 : 2,
+      source: 'regras-vocacao'
+    };
+  }
   return {
-    choice,
-    score,
-    noul,
-    confidence: 0.9,
-    source: 'fallback-calibrado'
+    choice: 'vocacao_start',
+    score: mapsWeak ? 2 : 1,
+    source: 'regras-vocacao'
   };
 }
 
-function buildFindings(choice, cenarioSite, statusMaps, cidade) {
-  const findings = [];
-  const cityText = cidade ? ` em ${cidade}` : ' na sua região';
+function buildRecommendationDetails(choice, cenarioSite, statusMaps, cidade) {
+  const mapsWeak = isMapsWeak(statusMaps);
+  const cityText = cidade ? ` em ${cidade}` : '';
 
-  if (cenarioSite === 'sem_site' || cenarioSite === 'so_instagram') {
-    findings.push('Sem vitrine web própria, quem pesquisa seu serviço no Google encontra concorrentes antes de ver sua empresa.');
-  } else if (cenarioSite === 'site_legado') {
-    findings.push('Site antigo ou lento derruba a conversão no 4G/5G do celular antes mesmo de o cliente clicar no WhatsApp.');
-  } else {
-    findings.push('Sua base web atual já está rápida; o ganho imediato está na captação local via Google Maps e Street View.');
+  if (choice === 'base_em_ordem') {
+    return {
+      priority_label: 'Base em ordem',
+      focus_title: 'Manutenção / Revisão opcional',
+      reason: 'Pelas suas respostas, tanto o site quanto o perfil no Google Maps já estão organizados. Não faz sentido forçar a contratação de um pacote completo agora.',
+      complement: 'Opcional: se você atende em espaço físico em Sorocaba e região e quiser mostrá-lo por dentro, o Tour Virtual 360° (R$ 650,00 avulso) é um complemento possível.',
+      findings: [
+        'Seu site já cumpre o papel de apresentar a empresa e facilitar o contato.',
+        `Sua ficha no Google Maps${cityText} já conta com informações e fotos organizadas.`,
+        'Recomendação: mantenha fotos e horários atualizados e avalie um Tour 360° apenas se fizer sentido para o seu espaço.'
+      ]
+    };
   }
 
-  if (statusMaps === 'sem_ficha' || statusMaps === 'ficha_abandonada') {
-    findings.push(`Alta vulnerabilidade nas buscas locais${cityText}: ficha ausente ou desatualizada entrega chamadas e rotas para o concorrente do lado.`);
-  } else if (statusMaps === 'ficha_sem_site') {
-    findings.push(`Sua ficha no Google Maps já gera interesse${cityText}, mas falta um site veloz conectado para fechar mais orçamentos no WhatsApp.`);
-  } else {
-    findings.push(`Ficha no Google Maps com boa base${cityText}; blindagem contínua e Tour 360° ampliam a taxa de cliques.`);
+  if (choice === 'vocacao_update') {
+    return {
+      priority_label: mapsWeak ? 'Prioridade alta' : 'Prioridade média',
+      focus_title: mapsWeak ? 'Reforma do site + revisão do Maps' : 'Reforma do site atual',
+      reason: mapsWeak
+        ? 'Como você já tem site, mas ele está desatualizado e a ficha do Google Maps também precisa de cuidado, o primeiro passo é reformar o site para representar bem a empresa e complementar com a organização do Maps.'
+        : 'Sua ficha no Google Maps já está encaminhada, então o melhor primeiro passo é reformar o site atual para valorizar sua marca e facilitar o contato no celular.',
+      complement: mapsWeak
+        ? `Complemento sugerido: Presença Local no Maps (R$ 450,00) para revisar acesso, categorias, fotos e informações da ficha. ${MAPS_DEADLINE_OFICIAL}`
+        : null,
+      findings: [
+        'Resgatamos o conteúdo útil do site atual mantendo domínio e e-mails que você já utiliza.',
+        mapsWeak
+          ? `A ficha no Google Maps${cityText} também merece revisão de acesso, categorias, fotos e informações.`
+          : `Sua base no Google Maps${cityText} já está organizada, permitindo focar direto na reforma do site.`,
+        'Entrega principal recomendada: Vocação Update (R$ 980,00 · 5 dias úteis).'
+      ]
+    };
   }
 
-  if (choice === 'vocacao_start') {
-    findings.push('Ação recomendada: ativar Google Maps blindado + Vitrine Digital One-Page em 7 dias úteis pelo Vocação Start (R$ 850,00).');
-  } else if (choice === 'vocacao_update') {
-    findings.push('Ação recomendada: reconstruir e acelerar seu site abaixo de 0,5s em 5 dias úteis pelo Vocação Update (R$ 980,00), mantendo domínio e e-mails.');
-  } else {
-    findings.push('Ação recomendada: blindar e otimizar seu perfil no Google Maps em 48h a 7 dias pela Presença Local no Maps (R$ 450,00).');
+  if (choice === 'presenca_maps') {
+    return {
+      priority_label: statusMaps === 'ficha_sem_site' ? 'Prioridade média' : 'Prioridade alta',
+      focus_title: 'Organização do Google Maps',
+      reason: 'Seu site atual já atende bem, então o que vale melhorar primeiro é revisar acesso, categorias, fotos, informações da ficha no Google Maps e link de contato.',
+      complement: 'Complemento opcional: Combo Presença Local no Maps + Tour Virtual 360° (R$ 950,00) para empresas com espaço físico em Sorocaba e região.',
+      findings: [
+        'Como seu site já está em ordem, você não precisa pagar por uma reforma completa de site agora.',
+        `Organizamos acesso e propriedade, categorias, fotos e dados da ficha${cityText}, além de QR Code e link para avaliações honestas.`,
+        `Prazo: ${MAPS_DEADLINE_OFICIAL}`
+      ]
+    };
   }
 
-  return findings;
-}
-
-function formatUrgencyLabel(score) {
-  if (score >= 2) return 'crítica (nível 2)';
-  if (score === 1) return 'moderada (nível 1)';
-  return 'estável (nível 0)';
+  // vocacao_start
+  return {
+    priority_label: mapsWeak ? 'Prioridade alta' : 'Prioridade média',
+    focus_title: mapsWeak ? 'Site novo + Google Maps' : 'Vitrine própria + integração ao Maps',
+    reason: mapsWeak
+      ? 'Pelas suas respostas, ainda falta tanto uma página própria quanto a organização do perfil no Google. O Vocação Start resolve os dois pontos juntos em uma única entrega.'
+      : 'Seu perfil no Google já está encaminhado, mas falta uma página própria para apresentar seus serviços com clareza e levar o visitante direto ao WhatsApp.',
+    complement: 'Complemento opcional: Tour Virtual 360° (R$ 650,00 avulso) se você tiver espaço físico em Sorocaba e região e quiser mostrá-lo por dentro.',
+    findings: [
+      'Sem página própria, quem pesquisa sua empresa encontra menos detalhes sobre seus serviços e formas de contato.',
+      mapsWeak
+        ? `Incluímos a revisão completa da ficha no Google Maps${cityText} (acesso, categorias, fotos e informações) junto com a vitrine.`
+        : `Conectamos a nova vitrine diretamente ao perfil já organizado no Google Maps${cityText} e ao seu WhatsApp.`,
+      'Entrega principal recomendada: Vocação Start (R$ 850,00 · 7 dias úteis).'
+    ]
+  };
 }
 
 async function evaluateWithJev(input, apiKey) {
+  if (input.cenario_site === 'site_ok' && input.status_maps === 'ficha_otimizada') {
+    return { choice: 'base_em_ordem', score: 0, source: 'regras-vocacao' };
+  }
+
   const endpoint = (process.env.TYPESAFE_API_URL || 'https://api.typesafe.ai/v1/systemone').trim();
   const state = {
     empresa: input.empresa,
@@ -176,25 +219,22 @@ async function evaluateWithJev(input, apiKey) {
     questions: {
       oferta_principal: {
         type: 'choice',
-        instructions: 'Escolha a oferta oficial exata da Vocação conforme possui_site_existente e situacao_do_site.',
+        instructions: 'Escolha a recomendação coerente da Vocação conforme possui_site_existente e situacao_do_site.',
         criteria: {
-          vocacao_start: 'Vocação Start (R$ 850 · 7 dias úteis): SOMENTE quando possui_site_existente for false (negócio sem site próprio ou usa apenas Instagram/Linktree).',
-          vocacao_update: 'Vocação Update (R$ 980 · 5 dias úteis): QUANDO possui_site_existente for true e o site atual for antigo, legado ou lento (reforma e aceleração <0,5s).',
-          presenca_maps: 'Presença Local no Maps (R$ 450 · 48h a 7 dias): QUANDO possui_site_existente for true, o site já estiver rápido e atualizado, e o foco for apenas Google Maps.'
+          vocacao_start: 'Vocação Start (R$ 850 · 7 dias úteis): quando não possui site próprio ou usa apenas Instagram/Linktree.',
+          vocacao_update: 'Vocação Update (R$ 980 · 5 dias úteis): quando possui site existente antigo ou que não representa mais a empresa.',
+          presenca_maps: 'Presença Local no Maps (R$ 450): quando o site já está em ordem e o que precisa melhorar é a ficha no Google Maps.',
+          base_em_ordem: 'Base em ordem: somente quando o site e a ficha no Google Maps já estão organizados.'
         }
       },
       urgencia_presenca: {
         type: 'score',
-        instructions: 'Qual o grau de urgência comercial da presença digital local deste negócio?',
+        instructions: 'Classifique a prioridade com base nas respostas informadas.',
         criteria: [
-          'Estável (nível 0): já possui site rápido e ficha do Google Maps bem estruturada.',
-          'Moderada (nível 1): possui presença parcial com oportunidades claras de melhoria no Maps ou no site.',
-          'Crítica (nível 2): sem site funcional, site antigo/lento ou ficha do Maps ausente/abandonada perdendo clientes no bairro.'
+          '0: site e ficha já estão organizados.',
+          '1: apenas um dos canais precisa de ajuste.',
+          '2: site ausente/desatualizado combinado com ficha incompleta ou ausente.'
         ]
-      },
-      perda_mercado_local: {
-        type: 'noul',
-        instructions: 'Este negócio apresenta forte probabilidade de estar perdendo buscas locais no Google/Maps no celular para concorrentes da região?'
       }
     }
   };
@@ -204,7 +244,7 @@ async function evaluateWithJev(input, apiKey) {
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${apiKey}`,
-      'User-Agent': 'Vocacao-JevDiagnostico/2.0'
+      'User-Agent': 'Vocacao-Diagnostico/3.0'
     },
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(6000)
@@ -223,18 +263,41 @@ async function evaluateWithJev(input, apiKey) {
   );
 
   const rawScore = Number(answers.urgencia_presenca && answers.urgencia_presenca.score);
-  const score = Number.isFinite(rawScore) ? Math.max(0, Math.min(2, Math.round(rawScore))) : 2;
+  const score = Number.isFinite(rawScore) ? Math.max(0, Math.min(2, Math.round(rawScore))) : 1;
 
-  const rawNoul = Number(answers.perda_mercado_local && answers.perda_mercado_local.noul);
-  const noul = Number.isFinite(rawNoul) ? Math.max(0.05, Math.min(0.99, rawNoul)) : 0.85;
-
-  const rawConf = Number(answers.oferta_principal && answers.oferta_principal.confidence);
-  const confidence = Number.isFinite(rawConf) ? Math.max(0.5, Math.min(0.99, rawConf)) : 0.9;
-
-  return { choice, score, noul, confidence, source: 'jev-latest' };
+  return { choice, score, source: 'jev-latest' };
 }
 
-module.exports = async (req, res) => {
+function buildDiagnosticResponse(input, evalResult) {
+  const pkg = CATALOG[evalResult.choice] || CATALOG.vocacao_start;
+  const details = buildRecommendationDetails(pkg.choice, input.cenario_site, input.status_maps, input.cidade);
+  const waText = pkg.choice === 'base_em_ordem'
+    ? 'Olá! Fiz o diagnóstico no site da Vocação. Meu site e Maps estão em ordem, mas gostaria de tirar uma dúvida.'
+    : `Olá! Fiz o diagnóstico no site da Vocação e o pacote indicado foi o ${pkg.package_name} (${pkg.package_price}). Quero conversar.`;
+  const waUrl = `https://wa.me/5515981512083?text=${encodeURIComponent(waText)}`;
+
+  return {
+    ok: true,
+    source: evalResult.source,
+    choice: pkg.choice,
+    package_name: pkg.package_name,
+    package_price: pkg.package_price,
+    package_deadline: pkg.package_deadline,
+    package_payment: pkg.package_payment,
+    package_url: pkg.package_url,
+    package_summary: pkg.package_summary,
+    priority_label: details.priority_label,
+    focus_title: details.focus_title,
+    reason: details.reason,
+    complement: details.complement,
+    score: evalResult.score,
+    findings: details.findings,
+    wa_text: waText,
+    wa_url: waUrl
+  };
+}
+
+async function handler(req, res) {
   const origin = req.headers && req.headers.origin;
   res.setHeader('Vary', 'Origin');
   if (isOriginAllowed(origin)) {
@@ -268,41 +331,29 @@ module.exports = async (req, res) => {
       try {
         evalResult = await evaluateWithJev(input, apiKey);
       } catch (err) {
-        console.warn('[api/jev-diagnostico] TypeSafe fallback activated:', err && err.message ? err.message : err);
+        console.warn('[api/jev-diagnostico] Fallback to rules:', err && err.message ? err.message : err);
         evalResult = computeDeterministicVerdict(input);
       }
     } else {
       evalResult = computeDeterministicVerdict(input);
     }
 
-    const pkg = CATALOG[evalResult.choice] || CATALOG.vocacao_start;
-    const urgencyLabel = formatUrgencyLabel(evalResult.score);
-    const lossPct = Math.round(evalResult.noul * 100);
-    const findings = buildFindings(pkg.choice, input.cenario_site, input.status_maps, input.cidade);
-    const waText = `Olá Edu! Fiz o diagnóstico gratuito no site da Vocação para a ${input.empresa} (${urgencyLabel}) e o pacote indicado foi o ${pkg.package_name}. Quero ver os próximos passos.`;
-    const waUrl = `https://wa.me/5515981512083?text=${encodeURIComponent(waText)}`;
-
-    return res.status(200).json({
-      ok: true,
-      source: evalResult.source,
-      choice: pkg.choice,
-      package_name: pkg.package_name,
-      package_price: pkg.package_price,
-      package_deadline: pkg.package_deadline,
-      package_url: pkg.package_url,
-      package_summary: pkg.package_summary,
-      upsell_tour: 'Opcional para presença física: Tour Virtual 360° GoPro Max (R$ 650,00 avulso ou R$ 950,00 no combo com Maps).',
-      score: evalResult.score,
-      urgency_label: urgencyLabel,
-      noul: Number(evalResult.noul.toFixed(2)),
-      loss_pct: lossPct,
-      confidence: Number(evalResult.confidence.toFixed(2)),
-      findings,
-      wa_text: waText,
-      wa_url: waUrl
-    });
+    return res.status(200).json(buildDiagnosticResponse(input, evalResult));
   } catch (err) {
     console.error('[api/jev-diagnostico] Invalid request:', err && err.message ? err.message : err);
     return res.status(400).json({ ok: false, error: 'Payload inválido' });
   }
+}
+
+handler.evaluateRuleScenario = function evaluateRuleScenario(input) {
+  const normalized = {
+    empresa: sanitizeStr(input.empresa || 'Empresa', 120) || 'Empresa',
+    cidade: sanitizeStr(input.cidade || '', 100),
+    cenario_site: sanitizeStr(input.cenario_site || 'sem_site', 40),
+    status_maps: sanitizeStr(input.status_maps || 'ficha_abandonada', 40)
+  };
+  const evalResult = computeDeterministicVerdict(normalized);
+  return buildDiagnosticResponse(normalized, evalResult);
 };
+
+module.exports = handler;

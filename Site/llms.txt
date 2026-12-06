@@ -14,9 +14,9 @@ A Vocação Comunicação & Marketing opera no modelo de serviço produtizado (e
 
 ## Grade Oficial de Ofertas (Brasil — BRL)
 
-1. **Vocação Start — R$ 850,00 (7 dias úteis):** Google Maps Otimizado e Blindado + Vitrine Digital One-Page (<0.5s) em subdomínio rápido (`cliente.vocacao.digital`) ou domínio próprio + Botão direto WhatsApp.
-2. **Vocação Update — R$ 980,00 (5 dias úteis):** Reforma & Aceleração de Site Legado (`https://vocacao.digital/vocacao-update`), com resgate de conteúdo útil, carregamento <0.5s, 100% mobile-first e fluxo direto no WhatsApp.
-3. **Presença Local no Maps — R$ 450,00 (48h a 7 dias):** Reivindicação, verificação e otimização técnica da ficha no Google Maps (`https://vocacao.digital/presenca-local`).
+1. **Vocação Start — R$ 850,00 (7 dias úteis):** Para quem ainda não tem site: organização do perfil no Google Maps (acesso, categorias, fotos e informações) + Vitrine Digital One-Page em subdomínio rápido (`cliente.vocacao.digital`) ou domínio próprio + Botão direto WhatsApp.
+2. **Vocação Update — R$ 980,00 (5 dias úteis):** Para quem já tem site que não representa mais a empresa (`https://vocacao.digital/vocacao-update`), com resgate de conteúdo útil, visual claro no celular e fluxo direto no WhatsApp.
+3. **Presença Local no Maps — R$ 450,00:** Para organizar o perfil no Google Maps (`https://vocacao.digital/presenca-local`): revisão de acesso, categorias, fotos, informações da ficha e QR Code e link para avaliações honestas. Confirmamos o prazo após avaliar sua ficha; se for necessária, a verificação tem prazo próprio do Google.
 4. **Tour Virtual 360° Google Street View — R$ 650,00 avulso / R$ 950,00 combo com Maps:** Captação presencial 5.6K GoPro Max (Sorocaba e região) integrada ao Street View e ao site.
 
 - **Pagamento (Brasil):** Pix (50% entrada + 50% após validação no ar) ou Cartão de Crédito parcelado na InfinitePay. Sem mensalidades e com 30 dias de garantia técnica.

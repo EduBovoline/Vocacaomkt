@@ -1,5 +1,6 @@
 /* ============================================
    VOCAÇÃO — Google Analytics 4, Clarity & Consentimento LGPD/GDPR
+   Medição limpa: sem PII, sem dados de formulário/conversa e sem tratar clique como Lead.
    ============================================ */
 
 (function () {
@@ -42,7 +43,7 @@
     return true;
   }
 
-  // Configurações do Google e Clarity
+  // Configurações do Google e Clarity (GA4 e Ads permanecem pendentes enquanto forem placeholders)
   window.VOCACAO_TRACKING_CONFIG = window.VOCACAO_TRACKING_CONFIG || {
     ga4Id: 'G-XXXXXXXXXX',
     googleAdsId: 'AW-XXXXXXXXXX',
@@ -60,7 +61,10 @@
   window.gtag = gtag;
   gtag('js', new Date());
 
-  if (config.ga4Id && config.ga4Id !== 'G-XXXXXXXXXX') {
+  const hasValidGA4 = Boolean(config.ga4Id && config.ga4Id !== 'G-XXXXXXXXXX');
+  const hasValidAds = Boolean(config.googleAdsId && config.googleAdsId !== 'AW-XXXXXXXXXX');
+
+  if (hasValidGA4 && isAnalyticsAllowed()) {
     const scriptGA4 = document.createElement('script');
     scriptGA4.async = true;
     scriptGA4.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(config.ga4Id);
@@ -68,8 +72,8 @@
     gtag('config', config.ga4Id, { send_page_view: true, anonymize_ip: true });
   }
 
-  if (config.googleAdsId && config.googleAdsId !== 'AW-XXXXXXXXXX') {
-    if (!config.ga4Id || config.ga4Id === 'G-XXXXXXXXXX') {
+  if (hasValidAds && isAnalyticsAllowed()) {
+    if (!hasValidGA4) {
       const scriptAds = document.createElement('script');
       scriptAds.async = true;
       scriptAds.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(config.googleAdsId);
@@ -196,7 +200,7 @@
     initBanner();
   }
 
-  // Captura Parâmetros de UTM e GCLID da URL para persistência
+  // Captura apenas parâmetros de campanha UTM/GCLID (nunca dados de formulário)
   function captureCampaignParams() {
     try {
       const urlParams = new URLSearchParams(window.location.search);
@@ -221,40 +225,104 @@
     }
   }
 
-  window.trackWhatsAppClick = function (locationLabel) {
-    const label = locationLabel || window.location.pathname;
-    const campaignData = getCampaignData();
-    gtag('event', 'click_whatsapp', {
-      event_category: 'Engagement',
-      event_label: label,
-      page_path: window.location.pathname,
-      ...campaignData
-    });
-    if (config.whatsappConversionLabel) {
-      gtag('event', 'conversion', { send_to: config.whatsappConversionLabel, value: 1.0, currency: 'BRL' });
+  function sanitizeSlug(val, fallback) {
+    const cleaned = String(val || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9_-]+/g, '_')
+      .replace(/^_+|_+$/g, '')
+      .slice(0, 64);
+    return cleaned || fallback;
+  }
+
+  function inferWhatsAppContext(target) {
+    const explicitPkg = target && target.getAttribute('data-wa-package');
+    const explicitOrigin = target && target.getAttribute('data-wa-origin');
+    const path = (window.location.pathname || '/').toLowerCase();
+
+    let pkg = explicitPkg;
+    if (!pkg) {
+      if (path.includes('vocacao-update')) pkg = 'vocacao_update';
+      else if (path.includes('presenca-local')) pkg = 'presenca_maps';
+      else pkg = 'geral';
     }
+
+    let origin = explicitOrigin;
+    if (!origin && target) {
+      if (target.classList.contains('wa-float')) origin = 'wa_float';
+      else if (target.classList.contains('sw-topcta')) origin = 'scrollworld_topbar';
+      else if (target.classList.contains('sw-cta')) origin = 'scrollworld_scene';
+      else if (target.closest('header')) origin = 'header';
+      else if (target.closest('footer')) origin = 'footer';
+      else if (target.closest('section') && target.closest('section').id) origin = target.closest('section').id;
+      else origin = 'page_cta';
+    }
+
+    return {
+      packageName: sanitizeSlug(pkg, 'geral'),
+      buttonOrigin: sanitizeSlug(origin, 'page_cta')
+    };
+  }
+
+  function pushAnalyticsEvent(eventName, params) {
+    if (!isAnalyticsAllowed()) return;
+    const payload = Object.assign({
+      page_path: window.location.pathname || '/'
+    }, getCampaignData(), params || {});
+
+    gtag('event', eventName, payload);
+
+    if (typeof window.clarity === 'function') {
+      try {
+        const suffix = payload.package_name ? ':' + payload.package_name : (payload.recommended_package ? ':' + payload.recommended_package : '');
+        window.clarity('event', eventName + suffix);
+      } catch (e) {}
+    }
+  }
+
+  let lastWhatsAppStamp = 0;
+  let lastWhatsAppKey = '';
+
+  window.trackWhatsAppClick = function (meta) {
+    if (!isAnalyticsAllowed()) return;
+    let packageName = 'geral';
+    let buttonOrigin = 'page_cta';
+
+    if (meta && typeof meta === 'object') {
+      packageName = sanitizeSlug(meta.packageName || meta.package_name, 'geral');
+      buttonOrigin = sanitizeSlug(meta.buttonOrigin || meta.button_origin, 'page_cta');
+    } else if (typeof meta === 'string' && meta.trim()) {
+      buttonOrigin = sanitizeSlug(meta, 'page_cta');
+    }
+
+    const now = Date.now();
+    const dedupKey = packageName + '|' + buttonOrigin;
+    if (dedupKey === lastWhatsAppKey && now - lastWhatsAppStamp < 500) {
+      return;
+    }
+    lastWhatsAppKey = dedupKey;
+    lastWhatsAppStamp = now;
+
+    // Clique em WhatsApp é registrado como engajamento, nunca como Lead ou conversão de campanha
+    pushAnalyticsEvent('whatsapp_click', {
+      package_name: packageName,
+      button_origin: buttonOrigin
+    });
   };
 
-  window.trackDiagnosticConversion = function (leadData) {
-    const campaignData = getCampaignData();
-    gtag('event', 'generate_lead', {
-      event_category: 'Diagnostic',
-      event_label: leadData ? leadData.empresa || 'Empresa Sem Nome' : 'Diagnóstico Concluído',
-      setor: leadData ? leadData.segmento : undefined,
-      gargalo: leadData ? leadData.gargalo : undefined,
-      page_path: window.location.pathname,
-      ...campaignData
+  window.trackDiagnosticStart = function () {
+    pushAnalyticsEvent('diagnostic_start', {});
+  };
+
+  window.trackDiagnosticComplete = function (recommendedPackage) {
+    pushAnalyticsEvent('diagnostic_complete', {
+      recommended_package: sanitizeSlug(recommendedPackage, 'vocacao_start')
     });
-    if (config.leadConversionLabel) {
-      gtag('event', 'conversion', { send_to: config.leadConversionLabel, value: 5.0, currency: 'BRL' });
-    }
   };
 
   document.addEventListener('click', function (e) {
-    const target = e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"]');
-    if (target) {
-      const section = target.closest('section') ? target.closest('section').id : 'global';
-      window.trackWhatsAppClick(section || target.textContent.trim());
-    }
+    const target = e.target && e.target.closest ? e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"]') : null;
+    if (!target) return;
+    const ctx = inferWhatsAppContext(target);
+    window.trackWhatsAppClick(ctx);
   });
 })();

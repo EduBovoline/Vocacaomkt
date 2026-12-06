@@ -1,5 +1,6 @@
 /* ============================================
    VOCAÇÃO — Meta Pixel (Facebook/Instagram Ads) Tracking Central
+   Medição limpa: sem PII, sem dados de formulário/conversa e sem tratar clique como Lead.
    ============================================ */
 
 (function () {
@@ -72,21 +73,84 @@
     }
   }
 
-  document.addEventListener('click', function (e) {
-    if (!metaLoaded) return;
-    var alvo = e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"]');
-    if (!alvo) return;
-    var secao = alvo.closest('section') ? alvo.closest('section').id : 'global';
-    var dados = getCampaignData();
-    dados.content_name = window.location.pathname;
-    dados.button_location = secao || 'global';
-    fbq('track', 'Contact', dados);
-  });
+  function sanitizeSlug(val, fallback) {
+    var cleaned = String(val || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9_-]+/g, '_')
+      .replace(/^_+|_+$/g, '')
+      .slice(0, 64);
+    return cleaned || fallback;
+  }
 
-  window.trackMetaLead = function (leadData) {
-    if (!metaLoaded) return;
+  function inferWhatsAppContext(alvo) {
+    var explicitPkg = alvo && alvo.getAttribute('data-wa-package');
+    var explicitOrigin = alvo && alvo.getAttribute('data-wa-origin');
+    var path = (window.location.pathname || '/').toLowerCase();
+
+    var pkg = explicitPkg;
+    if (!pkg) {
+      if (path.indexOf('vocacao-update') !== -1) pkg = 'vocacao_update';
+      else if (path.indexOf('presenca-local') !== -1) pkg = 'presenca_maps';
+      else pkg = 'geral';
+    }
+
+    var origin = explicitOrigin;
+    if (!origin && alvo) {
+      if (alvo.classList.contains('wa-float')) origin = 'wa_float';
+      else if (alvo.classList.contains('sw-topcta')) origin = 'scrollworld_topbar';
+      else if (alvo.classList.contains('sw-cta')) origin = 'scrollworld_scene';
+      else if (alvo.closest('header')) origin = 'header';
+      else if (alvo.closest('footer')) origin = 'footer';
+      else if (alvo.closest('section') && alvo.closest('section').id) origin = alvo.closest('section').id;
+      else origin = 'page_cta';
+    }
+
+    return {
+      packageName: sanitizeSlug(pkg, 'geral'),
+      buttonOrigin: sanitizeSlug(origin, 'page_cta')
+    };
+  }
+
+  var lastMetaWaStamp = 0;
+  var lastMetaWaKey = '';
+
+  window.trackMetaWhatsAppClick = function (meta) {
+    if (!metaLoaded || !canLoadMeta()) return;
+    var packageName = sanitizeSlug(meta && (meta.packageName || meta.package_name), 'geral');
+    var buttonOrigin = sanitizeSlug(meta && (meta.buttonOrigin || meta.button_origin), 'page_cta');
+    var now = Date.now();
+    var dedupKey = packageName + '|' + buttonOrigin;
+    if (dedupKey === lastMetaWaKey && now - lastMetaWaStamp < 500) return;
+    lastMetaWaKey = dedupKey;
+    lastMetaWaStamp = now;
+
     var dados = getCampaignData();
-    if (leadData && leadData.segmento) dados.content_category = leadData.segmento;
-    fbq('track', 'Lead', dados);
+    dados.page_path = window.location.pathname || '/';
+    dados.package_name = packageName;
+    dados.button_origin = buttonOrigin;
+    // Evento customizado não-lead (clique não é Lead)
+    fbq('trackCustom', 'WhatsAppClick', dados);
   };
+
+  window.trackMetaDiagnosticStart = function () {
+    if (!metaLoaded || !canLoadMeta()) return;
+    var dados = getCampaignData();
+    dados.page_path = window.location.pathname || '/';
+    fbq('trackCustom', 'DiagnosticStart', dados);
+  };
+
+  window.trackMetaDiagnosticComplete = function (recommendedPackage) {
+    if (!metaLoaded || !canLoadMeta()) return;
+    var dados = getCampaignData();
+    dados.page_path = window.location.pathname || '/';
+    dados.recommended_package = sanitizeSlug(recommendedPackage, 'vocacao_start');
+    fbq('trackCustom', 'DiagnosticComplete', dados);
+  };
+
+  document.addEventListener('click', function (e) {
+    if (!metaLoaded || !canLoadMeta()) return;
+    var alvo = e.target && e.target.closest ? e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"]') : null;
+    if (!alvo) return;
+    window.trackMetaWhatsAppClick(inferWhatsAppContext(alvo));
+  });
 })();

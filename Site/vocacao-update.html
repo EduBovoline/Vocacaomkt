@@ -9,10 +9,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 <link rel="icon" type="image/png" href="logo-vocacao.png" />
-<link rel="stylesheet" href="styles.css?v=20261202" />
-<link rel="stylesheet" href="styles-sections.css?v=20261202" />
-<link rel="stylesheet" href="styles-more.css?v=20261202" />
-<link rel="stylesheet" href="styles-premium.css?v=20261202" />
+<link rel="stylesheet" href="styles.css?v=20261206" />
+<link rel="stylesheet" href="styles-sections.css?v=20261206" />
+<link rel="stylesheet" href="styles-more.css?v=20261206" />
+<link rel="stylesheet" href="styles-premium.css?v=20261206" />
 
 <!-- Canonical & Open Graph -->
 <link rel="canonical" href="https://vocacao.digital/vocacao-update.html" />
@@ -827,8 +827,8 @@ body.is-scroll-world {
   }
 }
 </style>
-<script src="google-tracking.js"></script>
-<script src="meta-tracking.js"></script>
+<script src="google-tracking.js?v=20261206"></script>
+<script src="meta-tracking.js?v=20261206"></script>
 </head>
 <body class="is-scroll-world">
 
@@ -954,7 +954,7 @@ body.is-scroll-world {
                 <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E5B910" stroke-width="2.5" style="vertical-align:-2px;margin-right:6px;"><polyline points="20 6 9 17 4 12"/></svg> <b>Zero dor de cabeça:</b> O cliente não precisou reescrever nada</li>
               </ul>
             </div>
-            <a href="https://wa.me/5515981512083?text=Ol%C3%A1!%20Quero%20um%20Update%20estilo%20Maca%20do%20Amor%20no%20meu%20site" target="_blank" rel="noopener" class="comp-cta-button btn-vocacao">
+            <a href="https://wa.me/5515981512083?text=Ol%C3%A1!%20Tenho%20interesse%20no%20pacote%20Voca%C3%A7%C3%A3o%20Update%20(R%24%20980)." target="_blank" rel="noopener" class="comp-cta-button btn-vocacao" data-wa-package="vocacao_update" data-wa-origin="vocacao_update_case_maca">
               Quero um Update assim para meu site →
             </a>
           </div>
@@ -1047,7 +1047,7 @@ body.is-scroll-world {
                 <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E5B910" stroke-width="2.5" style="vertical-align:-2px;margin-right:6px;"><polyline points="20 6 9 17 4 12"/></svg> <b>Aprovação Imediata:</b> Concluído em 5 dias úteis sem atrapalhar a rotina da empresa</li>
               </ul>
             </div>
-            <a href="https://wa.me/5515981512083?text=Ol%C3%A1!%20Quero%20um%20Update%20estilo%20Safety%20First%20no%20meu%20site" target="_blank" rel="noopener" class="comp-cta-button btn-vocacao">
+            <a href="https://wa.me/5515981512083?text=Ol%C3%A1!%20Tenho%20interesse%20no%20pacote%20Voca%C3%A7%C3%A3o%20Update%20(R%24%20980)." target="_blank" rel="noopener" class="comp-cta-button btn-vocacao" data-wa-package="vocacao_update" data-wa-origin="vocacao_update_case_safety">
               Quero um Update B2B para minha empresa →
             </a>
           </div>
@@ -1179,7 +1179,7 @@ body.is-scroll-world {
         </div>
 
         <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;">
-          <a href="https://wa.me/5515981512083?text=Ol%C3%A1!%20Quero%20contratar%20meu%20site%20novo%20com%20o%20Voca%C3%A7%C3%A3o%20Update%20(R%24%20980)%20em%205%20dias%20%C3%BAteis" class="btn-update-cta" style="font-size:16px;padding:18px 36px;" target="_blank" rel="noopener">
+          <a href="https://wa.me/5515981512083?text=Ol%C3%A1!%20Tenho%20interesse%20no%20pacote%20Voca%C3%A7%C3%A3o%20Update%20(R%24%20980)." class="btn-update-cta" style="font-size:16px;padding:18px 36px;" target="_blank" rel="noopener" data-wa-package="vocacao_update" data-wa-origin="vocacao_update_cta">
             Quero Meu Site Novo em 5 Dias Úteis
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
@@ -1342,7 +1342,13 @@ body.is-scroll-world {
   function dispararWhatsAppUpdate() {
     const input = document.getElementById('siteUrlInput');
     const siteUrl = input ? input.value.trim() : '';
-    const msg = encodeURIComponent(`Olá! Vi o Vocação Update e quero modernizar meu site atual em 5 dias úteis.\nO link do meu site é: ${siteUrl}`);
+    const msg = encodeURIComponent(`Olá! Tenho interesse no pacote Vocação Update (R$ 980).\nO link do meu site é: ${siteUrl}`);
+    if (typeof window.trackWhatsAppClick === 'function') {
+      window.trackWhatsAppClick({ packageName: 'vocacao_update', buttonOrigin: 'vocacao_update_envio_link' });
+    }
+    if (typeof window.trackMetaWhatsAppClick === 'function') {
+      window.trackMetaWhatsAppClick({ packageName: 'vocacao_update', buttonOrigin: 'vocacao_update_envio_link' });
+    }
     window.open(`https://wa.me/5515981512083?text=${msg}`, '_blank');
   }
 

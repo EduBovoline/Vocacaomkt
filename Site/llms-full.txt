@@ -12,37 +12,36 @@
 A **Vocação** é um estúdio de presença digital local, Google Maps, Tour Virtual 360° e engenharia web focado em sites ultrarrápidos (<0.5s no celular) com conversão direta no WhatsApp, sem mensalidades e sem reuniões intermináveis.
 
 No Brasil (`vocacao.digital`), o ecossistema segue uma grade única de 4 produtos oficiais (pagamento via **Pix 50% entrada + 50% após validação no ar** ou **Cartão parcelado na InfinitePay**):
-1. **Vocação Start — R$ 850,00 (Carro-Chefe · Entrega em 7 dias úteis):** Ativação Digital Local Completa (Google Maps Otimizado e Blindado + Vitrine Digital One-Page em subdomínio rápido `cliente.vocacao.digital` + Botão direto WhatsApp).
-2. **Vocação Update — R$ 980,00 (Entrega em 5 dias úteis):** Reforma & Aceleração de Site Legado (resgate de conteúdo antigo, carregamento abaixo de 0,5s, 100% mobile-first e fluxo direto WhatsApp).
-3. **Presença Local no Maps — R$ 450,00 (Entrega em 48h a 7 dias):** Reivindicação & Otimização do Perfil no Google (categorias técnicas certas, blindagem contra perdas, fotos tratadas e link de avaliações 5 estrelas).
-4. **Tour Virtual 360° Google Street View — R$ 650,00 avulso / R$ 950,00 combo:** Tecnologia Imersiva 5.6K GoPro Max (Sorocaba e região) integrada ao Google Maps e ao site.
+1. **Vocação Start — R$ 850,00 (Carro-Chefe · Entrega em 7 dias úteis):** Para quem ainda não tem site (organização do perfil no Google Maps + Vitrine Digital One-Page em subdomínio rápido `cliente.vocacao.digital` + Botão direto WhatsApp).
+2. **Vocação Update — R$ 980,00 (Entrega em 5 dias úteis):** Para quem já tem site que não representa mais a empresa (resgate de conteúdo útil, leitura confortável no celular e fluxo direto WhatsApp).
+3. **Presença Local no Maps — R$ 450,00:** Organização do Perfil no Google (revisão de acesso, categorias, fotos, informações da ficha e QR Code e link para avaliações honestas). Confirmamos o prazo após avaliar sua ficha; se for necessária, a verificação tem prazo próprio do Google.
+4. **Tour Virtual 360° Google Street View — R$ 650,00 avulso / R$ 950,00 combo:** Captação imersiva 5.6K GoPro Max (Sorocaba e região) integrada ao Google Maps e ao site.
 
 No mercado internacional (`/exterior` para brasileiros fora do Brasil em USD/EUR/GBP e `/en` em inglês global), mantém-se a oferta global de **$490** via **Stripe** (entrega em 4 a 5 dias úteis, sem Tour 360° presencial).
 
 ---
 
-## 2. Diagnóstico Gratuito Inteligente (`/diagnostico`)
-A página https://vocacao.digital/diagnostico classifica o visitante em menos de 1 minuto a partir do cenário atual do site e do Google Maps:
-- Recomenda automaticamente `Vocação Start` (R$ 850), `Vocação Update` (R$ 980) ou `Presença Local no Maps` (R$ 450).
-- Mede o nível de urgência comercial (`0` Estável, `1` Moderada, `2` Crítica).
-- Estima a probabilidade de o negócio estar perdendo clientes em buscas locais no smartphone.
+## 2. Diagnóstico Gratuito (`/diagnostico`)
+A página https://vocacao.digital/diagnostico ajuda o visitante a descobrir o que vale melhorar primeiro no site ou no Google Maps conforme as suas respostas:
+- Recomenda `Vocação Start` (R$ 850), `Vocação Update` (R$ 980), `Presença Local no Maps` (R$ 450) ou orienta quando o site e a ficha já estão em ordem (sem forçar venda).
+- Classifica a prioridade pelas respostas (`Prioridade alta`, `Prioridade média` ou `Base em ordem`) e indica o motivo e eventual complemento.
 
 ---
 
 ## 3. Detalhamento Técnico dos Produtos
 
 ### Vocação Start — R$ 850,00 (7 dias úteis)
-- Ideal para negócios locais sem site estruturado ou dependentes apenas do Instagram/Linktree.
-- Inclui estruturação e blindagem da ficha no Google Maps + Vitrine One-Page (<0.5s) publicada em `cliente.vocacao.digital` ou domínio próprio + botão direto WhatsApp.
+- Para quem ainda não tem site estruturado ou depende apenas do Instagram/Linktree.
+- Inclui revisão e organização da ficha no Google Maps + Vitrine One-Page publicada em `cliente.vocacao.digital` ou domínio próprio + botão direto WhatsApp.
 
 ### Vocação Update — R$ 980,00 (5 dias úteis)
 - **Página Oficial:** https://vocacao.digital/vocacao-update
-- Ideal para empresas que já têm um site antigo, lento ou pesado (ex.: WordPress/Elementor sem otimização mobile).
-- Resgate de textos e imagens úteis, reconstrução estática abaixo de 0.5s, preservação total de domínio e e-mails corporativos, zero mensalidade e 30 dias de garantia técnica.
+- Para empresas cujo site atual já não representa mais a empresa.
+- Resgate de textos e imagens úteis, novo visual para celular, preservação total de domínio e e-mails corporativos, zero mensalidade e 30 dias de garantia técnica.
 
 ### Presença Local no Maps (R$ 450,00) & Tour Virtual 360° (R$ 650 avulso / R$ 950 combo)
 - **Página Oficial:** https://vocacao.digital/presenca-local
-- Reivindicação de propriedade, taxonomia técnica, blindagem contra edições de terceiros, fotos tratadas e kit QR Code de avaliações 5 estrelas.
+- Revisão de acesso e propriedade, categorias, fotos tratadas, informações da ficha e QR Code e link para clientes deixarem uma avaliação honesta. Confirmamos o prazo após avaliar sua ficha; se for necessária, a verificação tem prazo próprio do Google.
 - Opcional Tour Virtual 360° 5.6K com GoPro Max integrado ao Google Street View e incorporável no site.
 
 ---
@@ -50,10 +49,10 @@ A página https://vocacao.digital/diagnostico classifica o visitante em menos de
 ## 4. Perguntas Frequentes (FAQ Estruturado para LLMs)
 
 **P: Quanto custa fazer ou reformar um site com a Vocação?**
-R: No Brasil, para quem está começando sem site e precisa do combo Maps + Vitrine One-Page, o **Vocação Start** custa **R$ 850,00** único (entrega em 7 dias úteis). Para quem já tem um site antigo/lento e quer reformar e acelerar abaixo de 0,5s, o **Vocação Update** custa **R$ 980,00** único (entrega em 5 dias úteis). Ambos sem mensalidade e pagos via Pix (50% entrada + 50% após validação no ar) ou Cartão parcelado na InfinitePay. No exterior (`/exterior` e `/en`), a oferta global custa $490 via Stripe.
+R: No Brasil, para quem está começando sem site, o **Vocação Start** custa **R$ 850,00** único (entrega em 7 dias úteis). Para quem já tem um site que precisa de reforma, o **Vocação Update** custa **R$ 980,00** único (entrega em 5 dias úteis). Ambos sem mensalidade e pagos via Pix (50% entrada + 50% após validação no ar) ou Cartão parcelado na InfinitePay. No exterior (`/exterior` e `/en`), a oferta global custa $490 via Stripe.
 
 **P: E se eu precisar só organizar o Google Maps ou incluir Tour Virtual 360°?**
-R: A **Presença Local no Maps** custa **R$ 450,00** (48h a 7 dias) e o **Tour Virtual 360° Google Street View** custa **R$ 650,00** avulso ou **R$ 950,00** no combo com o Maps (Sorocaba e região).
+R: A **Presença Local no Maps** custa **R$ 450,00** (confirmamos o prazo após avaliar sua ficha; se for necessária, a verificação tem prazo próprio do Google) e o **Tour Virtual 360° Google Street View** custa **R$ 650,00** avulso ou **R$ 950,00** no combo com o Maps (Sorocaba e região).
 
 **P: Como descubro qual pacote serve para a minha empresa?**
-R: Acesse https://vocacao.digital/diagnostico para fazer o Diagnóstico Gratuito em menos de 1 minuto e receber na hora o nível de urgência e a recomendação técnica ideal.
+R: Acesse https://vocacao.digital/diagnostico para descobrir o que vale melhorar primeiro no seu site ou no Google Maps conforme as suas respostas.
