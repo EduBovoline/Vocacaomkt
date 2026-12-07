@@ -81,6 +81,7 @@ function mountScrollWorld(container, config) {
   if (!N) return;
 
   injectCSS();
+  container.querySelectorAll('.sw-ssr-fallback').forEach(node => node.remove());
   container.classList.add('sw-root');
 
   // ---- build the interleaved segment chain: dive0, conn0, dive1, … diveN-1 ----
@@ -161,10 +162,11 @@ function mountScrollWorld(container, config) {
   const copies = [], dots = [];
   SECTIONS.forEach((s, i) => {
     const c = el('article', 'sw-copy'); c.style.setProperty('--sw-accent', s.accent || '');
+    const titleTag = (i === 0) ? 'h1' : 'h2';
     c.innerHTML =
       `<span class="sw-copy__num">${pad(i + 1)} / ${pad(N)}</span>` +
       (s.eyebrow ? `<span class="sw-copy__eyebrow">${esc(s.eyebrow)}</span>` : '') +
-      (s.title ? `<h2 class="sw-copy__title">${esc(s.title)}</h2>` : '') +
+      (s.title ? `<${titleTag} class="sw-copy__title">${esc(s.title)}</${titleTag}>` : '') +
       (s.body ? `<p class="sw-copy__body">${esc(s.body)}</p>` : '') +
       (s.tags && s.tags.length ? `<ul class="sw-copy__tags">${s.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : '') +
       (s.cta ? `<div class="sw-copy__cta">${ctaBtns(s.cta)}</div>` : '');

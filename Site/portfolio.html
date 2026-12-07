@@ -10,16 +10,55 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 <link rel="icon" type="image/png" href="logo-vocacao.png" />
 
-<link rel="canonical" href="https://vocacao.digital/portfolio.html" />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+<link rel="canonical" href="https://vocacao.digital/portfolio" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="pt_BR" />
 <meta property="og:site_name" content="Vocação — Comunicação &amp; Marketing" />
+<meta property="og:url" content="https://vocacao.digital/portfolio" />
 <meta property="og:title" content="Portfólio em Telas Líquidas — Vocação" />
 <meta property="og:description" content="Gire o leque de projetos reais da Vocação e molde o formato da Tela Líquida central (Celular, Tablet, Notebook ou Desktop) para testar a responsividade ao vivo." />
 <meta property="og:image" content="https://vocacao.digital/logo-vocacao.png" />
 <meta name="theme-color" content="#04121b" />
 <script src="google-tracking.js"></script>
 <script src="meta-tracking.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://vocacao.digital/portfolio#collection",
+      "name": "Portfólio em Leque de Telas Líquidas — Vocação Comunicação & Marketing",
+      "url": "https://vocacao.digital/portfolio",
+      "description": "Explore ao vivo os 9 projetos em destaque da Vocação em um leque interativo de Telas Líquidas responsivas.",
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://vocacao.digital/#organization",
+        "name": "Vocação Comunicação & Marketing",
+        "url": "https://vocacao.digital/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://vocacao.digital/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Portfólio",
+          "item": "https://vocacao.digital/portfolio"
+        }
+      ]
+    }
+  ]
+}
+</script>
 
 <style>
 /* ==========================================================================
@@ -1360,15 +1399,16 @@ body {
 <!-- HEADER -->
 <header class="pf-header">
   <nav class="pf-nav">
-    <a href="index.html" class="pf-brand">
+    <a href="/" class="pf-brand">
       <img src="logo-vocacao-white.png" alt="Vocação" onerror="this.src='logo-vocacao.png'" />
       <span>Vocação</span>
     </a>
     <div class="pf-nav-links">
-      <a href="index.html">Início</a>
-      <a href="vocacao-update.html">Site em 5 Dias</a>
-      <a href="portfolio.html" class="active">Portfólio</a>
-      <a href="diagnostico.html">Diagnóstico</a>
+      <a href="/">Início</a>
+      <a href="/vocacao-update">Site em 5 Dias</a>
+      <a href="/presenca-local">Google Maps</a>
+      <a href="/portfolio" class="active">Portfólio</a>
+      <a href="/diagnostico">Diagnóstico</a>
     </div>
     <a href="https://wa.me/5515981512083?text=Ol%C3%A1!%20Vi%20o%20portf%C3%B3lio%20da%20Voca%C3%A7%C3%A3o%20e%20quero%20um%20projeto%20para%20minha%20empresa" target="_blank" rel="noopener" class="pf-nav-cta">
       Pedir Orçamento no WhatsApp ↗
@@ -1446,7 +1486,7 @@ body {
       </div>
       <div class="liquid-hud-actions">
         <button type="button" class="hud-unlock-btn" onclick="disableMobileIframeInteraction()">✕ Rolagem Página</button>
-        <a href="maca-de-amor/index.html" target="_blank" id="activeFullLink" class="hud-action-link">Abrir Tela Cheia ↗</a>
+        <a href="/maca-de-amor" target="_blank" id="activeFullLink" class="hud-action-link">Abrir Tela Cheia ↗</a>
       </div>
     </div>
 
@@ -1459,6 +1499,7 @@ body {
         </button>
       </div>
       <iframe class="liquid-iframe" id="activeIframe" src="maca-de-amor/index.html" title="Site Ativo no Portfólio"></iframe>
+      <img class="liquid-static-preview" id="activeStaticPreview" src="" alt="Captura estática aprovada do projeto" style="display:none;width:100%;height:100%;object-fit:cover;object-position:top center;" />
     </div>
   </div>
 </section>
@@ -1548,7 +1589,7 @@ body {
       </p>
     </div>
     <div style="display:flex;flex-direction:column;gap:12px;">
-      <a href="vocacao-update.html" class="pf-nav-cta" style="display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 24px;font-size:14.5px;border-radius:12px;">
+      <a href="/vocacao-update" class="pf-nav-cta" style="display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 24px;font-size:14.5px;border-radius:12px;">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
         Ver reforma no Vocação Update (R$ 980) →
       </a>
@@ -1564,32 +1605,33 @@ body {
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <a href="index.html" class="brand"><img src="logo-vocacao.png" alt="Vocação" class="brand-logo" /> Vocação</a>
+        <a href="/" class="brand"><img src="logo-vocacao.png" alt="Vocação" class="brand-logo" /> Vocação</a>
         <p class="lede">Engenharia de presença digital e conversão direta. Sites ultrarrápidos em 5 a 7 dias úteis, sem mensalidades e com pagamento via Pix (50/50) ou Cartão na InfinitePay.</p>
       </div>
       <div class="footer-col">
         <h5>Solução Oficial</h5>
         <ul>
-          <li><a href="vocacao-update.html" style="color: var(--accent-gold);">Vocação Update (R$ 980) <span class="arrow">★</span></a></li>
-          <li><a href="index.html#cases">Antes &amp; Depois <span class="arrow">↗</span></a></li>
-          <li><a href="diagnostico.html">Diagnóstico Gratuito <span class="arrow">↗</span></a></li>
+          <li><a href="/vocacao-update" style="color: var(--accent-gold);">Vocação Update (R$ 980) <span class="arrow">★</span></a></li>
+          <li><a href="/presenca-local">Presença no Maps (R$ 450) <span class="arrow">↗</span></a></li>
+          <li><a href="/#antes-e-depois">Antes &amp; Depois <span class="arrow">↗</span></a></li>
+          <li><a href="/diagnostico">Diagnóstico Gratuito <span class="arrow">↗</span></a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h5>Provas &amp; Cases</h5>
         <ul>
-          <li><a href="portfolio.html" style="color: var(--accent-gold);">Portfólio no Ar <span class="arrow">★</span></a></li>
-          <li><a href="safety-first/index.html" target="_blank">Case Safety First <span class="arrow">↗</span></a></li>
-          <li><a href="maca-de-amor/index.html" target="_blank">Case Maçã d'Amor <span class="arrow">↗</span></a></li>
-          <li><a href="en/5-day-website-polish.html">Global / EN <span class="arrow">↗</span></a></li>
+          <li><a href="/portfolio" style="color: var(--accent-gold);">Portfólio no Ar <span class="arrow">★</span></a></li>
+          <li><a href="/#antes-e-depois">Case Safety First <span class="arrow">↗</span></a></li>
+          <li><a href="/maca-de-amor" target="_blank">Case Maçã d'Amor <span class="arrow">↗</span></a></li>
+          <li><a href="/en">Global / EN <span class="arrow">↗</span></a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h5>Contato Direto</h5>
         <ul>
           <li><a href="https://wa.me/5515981512083" target="_blank">WhatsApp Comercial <span class="arrow">↗</span></a></li>
-          <li><a href="diagnostico.html">Diagnóstico Automatizado <span class="arrow">↗</span></a></li>
-          <li><a href="index.html#contato">Solicitar Proposta <span class="arrow">↗</span></a></li>
+          <li><a href="/diagnostico">Diagnóstico Automatizado <span class="arrow">↗</span></a></li>
+          <li><a href="/#enviar-link">Solicitar Proposta <span class="arrow">↗</span></a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -1638,8 +1680,9 @@ body {
       title: 'Safety First — Engenharia, Laudos & Gestão SST',
       category: 'PROJETO 02 · ENGENHARIA & SEGURANÇA DO TRABALHO (B2B)',
       desc: 'Transformação de um site institucional estático em uma plataforma B2B imersiva de alta autoridade para captação de contratos industriais (PGR, LTCAT, NR-10, NR-12 e e-Social).',
-      url: 'safety-first/index.html',
-      externalUrl: 'safety-first/index.html',
+      staticPreview: true,
+      url: '',
+      externalUrl: '/#antes-e-depois',
       domainLabel: 'safetyfirst.com.br · Engenharia & SST',
       poster: 'cases/safety-novo.png'
     },
@@ -1889,12 +1932,31 @@ body {
   function updateActiveProjectDOM() {
     const p = PROJECTS[activeIndex];
     const isStandard = p.scopeType === 'standard';
+    const isStatic = Boolean(p.staticPreview);
+    const staticImg = document.getElementById('activeStaticPreview');
+    const mobileGuard = document.getElementById('mobileScrollGuard');
     disableMobileIframeInteraction();
-    if (activeIframe.getAttribute('src') !== p.url) {
-      activeIframe.setAttribute('src', p.url);
+    if (isStatic) {
+      activeIframe.style.display = 'none';
+      activeIframe.setAttribute('src', 'about:blank');
+      if (staticImg) {
+        staticImg.src = p.poster;
+        staticImg.alt = 'Captura estática aprovada — ' + p.shortName;
+        staticImg.style.display = 'block';
+      }
+      if (mobileGuard) mobileGuard.style.display = 'none';
+    } else {
+      if (staticImg) staticImg.style.display = 'none';
+      if (mobileGuard) mobileGuard.style.display = '';
+      activeIframe.style.display = '';
+      if (activeIframe.getAttribute('src') !== p.url) {
+        activeIframe.setAttribute('src', p.url);
+      }
     }
     activeHudUrl.textContent = p.domainLabel;
     activeFullLink.href = p.externalUrl;
+    activeFullLink.target = p.externalUrl.startsWith('/#') ? '_self' : '_blank';
+    activeFullLink.textContent = isStatic ? 'Ver comparativo ↗' : 'Abrir Tela Cheia ↗';
     if (activeProjScopeBadge) {
       activeProjScopeBadge.textContent = p.scopeBadge;
       activeProjScopeBadge.className = 'scope-badge ' + (isStandard ? 'scope-badge--standard' : 'scope-badge--custom');

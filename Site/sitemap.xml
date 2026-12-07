@@ -10,7 +10,7 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://vocacao.digital/exterior" />
     <xhtml:link rel="alternate" hreflang="en" href="https://vocacao.digital/en" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vocacao.digital/" />
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -44,7 +44,7 @@
   <!-- VOCAÇÃO UPDATE — SOLUÇÃO PRINCIPAL (PT-BR) -->
   <url>
     <loc>https://vocacao.digital/vocacao-update</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -52,7 +52,7 @@
   <!-- PORTFÓLIO DE CASES -->
   <url>
     <loc>https://vocacao.digital/portfolio</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -60,7 +60,7 @@
   <!-- DIAGNÓSTICO -->
   <url>
     <loc>https://vocacao.digital/diagnostico</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -68,7 +68,7 @@
   <!-- COMPLEMENTO SOB DEMANDA: PRESENÇA LOCAL -->
   <url>
     <loc>https://vocacao.digital/presenca-local</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

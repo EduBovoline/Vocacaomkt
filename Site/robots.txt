@@ -1,6 +1,9 @@
 # Robots.txt — Vocação Comunicação & Marketing
+# Regra unificada (RFC 9309): aplica-se igualmente a Googlebot, Bingbot,
+# OAI-SearchBot, ChatGPT-User, PerplexityBot, Applebot e mantém inalterada
+# a permissão atual para bots de treinamento (GPTBot, Google-Extended, ClaudeBot),
+# preservando o bloqueio de rotas internas, legado, /tiwshirts/ e /cases/.
 User-agent: *
-Allow: /
 Disallow: /tweaks-panel.jsx
 Disallow: /tweaks.jsx
 Disallow: /screenshots-check/
@@ -9,32 +12,6 @@ Disallow: /scripts/
 Disallow: /.i18n-sync-state.json
 Disallow: /tiwshirts/
 Disallow: /cases/
-
-# Motores de Busca & AI Search Bots (GEO / SGE / Gemini / ChatGPT / Perplexity / Claude)
-User-agent: Googlebot
 Allow: /
 
-User-agent: Google-Extended
-Allow: /
-
-User-agent: GPTBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Applebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-# Sitemap & LLM Specs
 Sitemap: https://vocacao.digital/sitemap.xml
-# AI Index: https://vocacao.digital/llms.txt
