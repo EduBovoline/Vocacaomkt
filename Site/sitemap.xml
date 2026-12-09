@@ -84,7 +84,7 @@
   <!-- BLOG VOCAÇÃO START -->
   <url>
     <loc>https://vocacao.digital/blog</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -277,6 +277,36 @@
   <url>
     <loc>https://vocacao.digital/blog/embalagem-como-midia-fisica-marca-streetwear</loc>
     <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://vocacao.digital/blog/checkout-pix-taxa-zero-cartao-infinitepay</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://vocacao.digital/blog/logistica-melhor-envio-para-loja-independente</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://vocacao.digital/blog/paginas-de-produto-que-ranqueiam-no-google</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://vocacao.digital/blog/como-lancar-drops-limitados-sem-travar-estoque</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://vocacao.digital/blog/posicionamento-digital-para-marcas-que-nao-podem-anunciar</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
