@@ -90,7 +90,7 @@
       ]
     },
     {
-      "source": "/(videos|img|cases)/(.*)",
+      "source": "/(videos|img|cases|assets)/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
       ]

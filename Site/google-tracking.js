@@ -319,6 +319,17 @@
     });
   };
 
+  const revealedCases = new Set();
+  window.trackCaseReveal = function (caseId) {
+    if (!isAnalyticsAllowed()) return;
+    const cleanId = sanitizeSlug(caseId, 'maca');
+    if (revealedCases.has(cleanId)) return;
+    revealedCases.add(cleanId);
+    pushAnalyticsEvent('case_reveal', {
+      case_id: cleanId
+    });
+  };
+
   document.addEventListener('click', function (e) {
     const target = e.target && e.target.closest ? e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"]') : null;
     if (!target) return;
