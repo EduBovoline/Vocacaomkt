@@ -30,7 +30,7 @@
     mobileNav.hidden = !open;
     mobileNav.classList.toggle('is-open', open);
     menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    menuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    menuBtn.setAttribute('aria-label', open ? (menuBtn.getAttribute('data-close') || 'Fechar menu') : (menuBtn.getAttribute('data-open') || 'Abrir menu'));
   }
 
   if (menuBtn && mobileNav) {
@@ -125,7 +125,7 @@
   function setButtonState(isPlaying) {
     if (!videoBtn) return;
     videoBtn.textContent = isPlaying ? '\u2161' : '\u25B6';
-    videoBtn.setAttribute('aria-label', isPlaying ? 'Pausar vídeo de fundo' : 'Reproduzir vídeo de fundo');
+    videoBtn.setAttribute('aria-label', isPlaying ? (videoBtn.getAttribute('data-pause') || 'Pausar vídeo de fundo') : (videoBtn.getAttribute('data-play') || 'Reproduzir vídeo de fundo'));
     videoBtn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
   }
 

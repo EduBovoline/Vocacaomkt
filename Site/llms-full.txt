@@ -17,7 +17,12 @@ No Brasil (`vocacao.digital`), o ecossistema segue uma grade única de 4 produto
 3. **Presença Local no Maps — R$ 450,00:** Organização do Perfil no Google (revisão de acesso, categorias, fotos, informações da ficha e QR Code e link para avaliações honestas). Confirmamos o prazo após avaliar sua ficha; se for necessária, a verificação tem prazo próprio do Google.
 4. **Tour Virtual 360° Google Street View — R$ 650,00 avulso / R$ 950,00 combo:** Captação imersiva 5.6K GoPro Max (Sorocaba e região) integrada ao Google Maps e ao site.
 
-No mercado internacional (`/exterior` para brasileiros fora do Brasil em USD/EUR/GBP e `/en` em inglês global), mantém-se a oferta global de **$490** via **Stripe** (entrega em 4 a 5 dias úteis, sem Tour 360° presencial).
+No mercado internacional, a oferta global de página única custa **490 na moeda regional** via **Stripe** (cartão, Apple Pay, Google Pay, recibo discriminado, entrega em 4 a 5 dias úteis, sem Tour 360° presencial):
+- `/exterior` (português para brasileiros fora do Brasil): **US$ 490 / €490 / £490**
+- `/en` (inglês EUA e fallback global, `CA`/`AU`/`NZ`/resto do mundo): **US$490**
+- `/en-gb` (inglês britânico — Reino Unido, `GG`, `JE`, `IM`, `GI`): **£490**
+- `/en-euro` (inglês europeu — Zona Euro, Irlanda, Suíça, Noruega, Islândia, Liechtenstein, UE não-Euro e Bálcãs): **€490**
+- `/pt-pt` (português de Portugal): **490 €**
 
 ---
 
@@ -49,7 +54,7 @@ A página https://vocacao.digital/diagnostico ajuda o visitante a descobrir o qu
 ## 4. Perguntas Frequentes (FAQ Estruturado para LLMs)
 
 **P: Quanto custa fazer ou reformar um site com a Vocação?**
-R: No Brasil, para quem está começando sem site, o **Vocação Start** custa **R$ 850,00** único (entrega em 7 dias úteis). Para quem já tem um site que precisa de reforma, o **Vocação Update** custa **R$ 980,00** único (entrega em 5 dias úteis). Ambos sem mensalidade e pagos via Pix (50% entrada + 50% após validação no ar) ou Cartão parcelado na InfinitePay. No exterior (`/exterior` e `/en`), a oferta global custa $490 via Stripe.
+R: No Brasil, para quem está começando sem site, o **Vocação Start** custa **R$ 850,00** único (entrega em 7 dias úteis). Para quem já tem um site que precisa de reforma, o **Vocação Update** custa **R$ 980,00** único (entrega em 5 dias úteis). Ambos sem mensalidade e pagos via Pix (50% entrada + 50% após validação no ar) ou Cartão parcelado na InfinitePay. No exterior, a oferta global de página única via Stripe (cartão, Apple Pay, Google Pay, recibo discriminado) custa **US$490** em `/en` (EUA e inglês global), **£490** em `/en-gb` (Reino Unido), **€490** em `/en-euro` (Europa/UE/EEE/Suíça), **490 €** em `/pt-pt` (Portugal) e **US$ 490 / €490 / £490** em `/exterior` (brasileiros fora do Brasil).
 
 **P: E se eu precisar só organizar o Google Maps ou incluir Tour Virtual 360°?**
 R: A **Presença Local no Maps** custa **R$ 450,00** (confirmamos o prazo após avaliar sua ficha; se for necessária, a verificação tem prazo próprio do Google) e o **Tour Virtual 360° Google Street View** custa **R$ 650,00** avulso ou **R$ 950,00** no combo com o Maps (Sorocaba e região).

@@ -1,0 +1,30 @@
+/* International landing page layout extensions. The Valor stylesheet owns the core design system. */
+.vv-section [id], #send-link {scroll-margin-top:100px}
+.intl-work .vv-card-feature {margin-top:32px}
+.intl-steps h3 {font:500 clamp(22px,2vw,30px)/1.15 var(--vv-font-display);margin:6px 0 12px;letter-spacing:-.025em}
+.intl-footer {display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.intl-footer nav {display:flex;gap:12px 22px;flex-wrap:wrap}
+.intl-footer a,.intl-footer button {display:inline-flex;align-items:center;min-height:44px}
+.intl-footer .vv-footer-brand {font-size:26px;color:var(--vv-cream)}
+.intl-footer [hidden] {display:none}
+.vv-closing .vv-btn {margin-top:28px}
+.intl-offer-actions {display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.intl-offer-actions .vv-btn {min-width:220px}
+.intl-email-note {font-size:13.5px;color:var(--vv-ink-muted);margin:2px 0 0;text-align:right;line-height:1.4}
+.intl-review-actions {display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+.intl-review-note {font-size:14px;color:var(--vv-ink-muted);margin:0}
+#send-link .vv-link-alt {margin-top:16px}
+#send-link .vv-link-form-row input {min-width:0}
+#send-link a.vv-btn {flex-shrink:0}
+@media(max-width:860px){
+ .intl-offer-actions {align-items:flex-start;width:100%}
+ .intl-offer-actions .vv-btn {width:100%;min-width:0}
+ .intl-email-note {text-align:left}
+}
+@media(max-width:640px){
+ #send-link .vv-link-form-row {display:flex;flex-direction:column;align-items:stretch}
+ #send-link .vv-link-form-row .vv-btn {width:100%}
+ #send-link .vv-input {flex:0 1 auto;width:100%}
+ .intl-review-actions {flex-direction:column;align-items:stretch}
+ .intl-review-actions .vv-btn {width:100%}
+}

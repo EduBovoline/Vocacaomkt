@@ -17,9 +17,29 @@
 <!-- Canonical & hreflang -->
 <link rel="canonical" href="https://vocacao.digital/exterior" />
 <link rel="alternate" hreflang="pt-BR" href="https://vocacao.digital/" />
-<link rel="alternate" hreflang="pt-PT" href="https://vocacao.digital/exterior" />
 <link rel="alternate" hreflang="pt" href="https://vocacao.digital/exterior" />
+<link rel="alternate" hreflang="pt-PT" href="https://vocacao.digital/pt-pt" />
+<link rel="alternate" hreflang="en-US" href="https://vocacao.digital/en" />
+<link rel="alternate" hreflang="en-GB" href="https://vocacao.digital/en-gb" />
 <link rel="alternate" hreflang="en" href="https://vocacao.digital/en" />
+<link rel="alternate" hreflang="en-IE" href="https://vocacao.digital/en-euro" />
+<link rel="alternate" hreflang="en-DE" href="https://vocacao.digital/en-euro" />
+<link rel="alternate" hreflang="en-NL" href="https://vocacao.digital/en-euro" />
+<link rel="alternate" hreflang="en-FR" href="https://vocacao.digital/en-euro" />
+<link rel="alternate" hreflang="en-ES" href="https://vocacao.digital/en-euro" />
+<link rel="alternate" hreflang="en-IT" href="https://vocacao.digital/en-euro" />
+<link rel="alternate" hreflang="en-AT" href="https://vocacao.digital/en-euro" />
+<link rel="alternate" hreflang="en-BE" href="https://vocacao.digital/en-euro" />
+<link rel="alternate" hreflang="en-FI" href="https://vocacao.digital/en-euro" />
+<link rel="alternate" hreflang="en-GR" href="https://vocacao.digital/en-euro" />
+<link rel="alternate" hreflang="en-CH" href="https://vocacao.digital/en-euro" />
+<link rel="alternate" hreflang="en-NO" href="https://vocacao.digital/en-euro" />
+<link rel="alternate" hreflang="en-SE" href="https://vocacao.digital/en-euro" />
+<link rel="alternate" hreflang="en-DK" href="https://vocacao.digital/en-euro" />
+<link rel="alternate" hreflang="en-PL" href="https://vocacao.digital/en-euro" />
+<link rel="alternate" hreflang="en-CZ" href="https://vocacao.digital/en-euro" />
+<link rel="alternate" hreflang="en-RO" href="https://vocacao.digital/en-euro" />
+<link rel="alternate" hreflang="en-HU" href="https://vocacao.digital/en-euro" />
 <link rel="alternate" hreflang="x-default" href="https://vocacao.digital/" />
 
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
@@ -50,7 +70,7 @@
       "url": "https://vocacao.digital/",
       "logo": "https://vocacao.digital/logo-vocacao.png",
       "telephone": "+55-15-98151-2083",
-      "areaServed": ["United States", "Canada", "Portugal", "United Kingdom", "European Union"],
+      "areaServed": ["United States", "Canada", "Portugal", "United Kingdom", "European Union", "Switzerland", "Norway", "Iceland", "Liechtenstein", "Europe"],
       "knowsLanguage": ["pt", "pt-BR", "en"],
       "sameAs": ["https://wa.me/5515981512083", "https://share.google/Pn6GF0P0kFkoMPHhM"]
     },
@@ -140,6 +160,72 @@
 </script>
 
 <style>
+  /* Garante folga para o banner de consentimento sem sobrepor os CTAs do hero */
+  .hero {
+    padding-bottom: 112px !important;
+  }
+  @media (min-width: 1024px) {
+    .hero {
+      padding-top: 86px !important;
+      padding-bottom: 108px !important;
+    }
+    .hero-meta {
+      margin-bottom: 14px !important;
+    }
+    .hero h1 {
+      font-size: clamp(44px, 4.5vw, 68px) !important;
+      line-height: 1.03 !important;
+    }
+    .hero-grid {
+      margin-top: 16px !important;
+    }
+    .hero-lede {
+      font-size: 16.5px !important;
+      line-height: 1.48 !important;
+    }
+    .hero-ctas {
+      margin-top: 18px !important;
+    }
+  }
+  @media (max-width: 480px) {
+    .hero {
+      padding-top: 84px !important;
+      padding-bottom: 132px !important;
+    }
+    .hero-ctas {
+      margin-bottom: 8px;
+    }
+  }
+  @media (max-width: 360px) and (max-height: 680px) {
+    .hero {
+      padding-top: 72px !important;
+      padding-bottom: 148px !important;
+    }
+    .hero-meta, .hero-meta-time, .hero-aside {
+      display: none !important;
+    }
+    .hero h1 {
+      font-size: clamp(23px, 7.2vw, 29px) !important;
+      line-height: 1.08 !important;
+      margin-top: 4px !important;
+    }
+    .hero-grid {
+      margin-top: 10px !important;
+    }
+    .hero-lede {
+      font-size: 13.5px !important;
+      line-height: 1.38 !important;
+      margin: 0 !important;
+    }
+    .hero-ctas {
+      margin-top: 12px !important;
+      gap: 8px !important;
+    }
+    .hero-ctas .btn {
+      padding: 10px 14px !important;
+      font-size: 13.5px !important;
+    }
+  }
   .ext-section {
     background: #04121b;
     color: #F8F9F9;
@@ -327,7 +413,7 @@
       <a href="#faq">Dúvidas</a>
       <a href="/portfolio">Portfólio</a>
     </nav>
-    <a href="https://wa.me/5515981512083?text=Ol%C3%A1!%20Moro%20fora%20do%20Brasil%20e%20quero%20saber%20sobre%20um%20site%20profissional%20para%20meu%20neg%C3%B3cio." data-wa-template="Olá! Moro fora do Brasil e quero saber sobre um site profissional com a Vocação ({price} via Stripe)." class="btn btn-primary js-wa-intl" target="_blank" rel="noopener">
+    <a href="https://wa.me/5515981512083?text=Ol%C3%A1!%20Moro%20fora%20do%20Brasil%20e%20quero%20saber%20sobre%20um%20site%20profissional%20para%20meu%20neg%C3%B3cio." data-wa-package="website_exterior" data-wa-origin="ext_header" data-wa-template="Olá! Moro fora do Brasil e quero saber sobre um site profissional com a Vocação ({price} via Stripe)." class="btn btn-primary js-wa-intl" target="_blank" rel="noopener">
       Falar no WhatsApp
       <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"></path></svg>
     </a>
@@ -446,7 +532,7 @@
         Ainda está decidindo se o pacote de valor único serve para o seu negócio? A gente analisa o que você já tem e responde em português no WhatsApp.
       </p>
       <div class="ext-input-group">
-        <input type="text" id="extSiteUrlInput" class="ext-url-input" placeholder="Ex: www.yourbusiness.com ou @yourbusiness" onkeydown="if(event.key==='Enter'){event.preventDefault();dispararWhatsAppExterior();}" />
+        <input type="text" id="extSiteUrlInput" class="ext-url-input" data-clarity-mask="true" autocomplete="off" placeholder="Ex: www.yourbusiness.com ou @yourbusiness" onkeydown="if(event.key==='Enter'){event.preventDefault();dispararWhatsAppExterior();}" />
         <button type="button" class="ext-cta-btn" style="padding:15px 24px;font-size:14.5px;border:none;cursor:pointer;white-space:nowrap;" onclick="dispararWhatsAppExterior()">
           Enviar meu link no WhatsApp →
         </button>
@@ -497,7 +583,7 @@
         <p class="ext-scope-note">Precisa de site com várias páginas, catálogo com filtros, loja online ou vídeo interativo? Orçamos sob medida no WhatsApp.</p>
       </div>
 
-      <a href="https://wa.me/5515981512083?text=Ol%C3%A1!%20Moro%20fora%20do%20Brasil%20e%20quero%20contratar%20meu%20site%20profissional%20com%20a%20Voca%C3%A7%C3%A3o." data-wa-template="Olá! Moro fora do Brasil e quero contratar meu site profissional com a Vocação ({price} via Stripe)." class="ext-cta-btn js-wa-intl" target="_blank" rel="noopener">
+      <a href="https://wa.me/5515981512083?text=Ol%C3%A1!%20Moro%20fora%20do%20Brasil%20e%20quero%20contratar%20meu%20site%20profissional%20com%20a%20Voca%C3%A7%C3%A3o." data-wa-package="website_exterior" data-wa-origin="ext_investimento" data-wa-template="Olá! Moro fora do Brasil e quero contratar meu site profissional com a Vocação ({price} via Stripe)." class="ext-cta-btn js-wa-intl" target="_blank" rel="noopener">
         Quero Meu Site por <span class="js-intl-price">US$ 490</span> →
       </a>
 
@@ -557,17 +643,16 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h5>Versões Regionais</h5>
+        <h5>Recursos</h5>
         <ul>
-          <li><a href="/">Vocação Brasil (PT-BR) ↗</a></li>
-          <li><a href="/en">English Version (Global) ↗</a></li>
           <li><a href="/blog">Blog &amp; Guias GEO ↗</a></li>
+          <li><a href="/privacidade">Política de Privacidade</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h5>Contato Direto</h5>
         <ul>
-          <li><a href="https://wa.me/5515981512083" target="_blank" rel="noopener">WhatsApp Comercial ↗</a></li>
+          <li><a href="https://wa.me/5515981512083" data-wa-package="website_exterior" data-wa-origin="ext_footer" target="_blank" rel="noopener">WhatsApp Comercial ↗</a></li>
           <li><a href="https://share.google/Pn6GF0P0kFkoMPHhM" target="_blank" rel="noopener">Avaliações Google ↗</a></li>
         </ul>
       </div>
@@ -614,16 +699,18 @@
     'Europe/Isle_of_Man', 'Europe/Jersey', 'Europe/Gibraltar'
   ]);
   const EU_TZ = new Set([
-    'Europe/Amsterdam', 'Europe/Andorra', 'Europe/Athens', 'Europe/Berlin',
-    'Europe/Bratislava', 'Europe/Brussels', 'Europe/Bucharest', 'Europe/Budapest',
-    'Europe/Busingen', 'Europe/Copenhagen', 'Europe/Dublin', 'Europe/Helsinki',
-    'Europe/Lisbon', 'Europe/Ljubljana', 'Europe/Luxembourg', 'Europe/Madrid',
-    'Europe/Malta', 'Europe/Monaco', 'Europe/Nicosia', 'Europe/Paris',
+    'Europe/Amsterdam', 'Europe/Andorra', 'Europe/Athens', 'Europe/Belgrade',
+    'Europe/Berlin', 'Europe/Bratislava', 'Europe/Brussels', 'Europe/Bucharest',
+    'Europe/Budapest', 'Europe/Busingen', 'Europe/Chisinau', 'Europe/Copenhagen',
+    'Europe/Dublin', 'Europe/Helsinki', 'Europe/Lisbon', 'Europe/Ljubljana',
+    'Europe/Luxembourg', 'Europe/Madrid', 'Europe/Malta', 'Europe/Monaco',
+    'Europe/Nicosia', 'Europe/Oslo', 'Europe/Paris', 'Europe/Podgorica',
     'Europe/Prague', 'Europe/Riga', 'Europe/Rome', 'Europe/San_Marino',
-    'Europe/Sofia', 'Europe/Stockholm', 'Europe/Tallinn', 'Europe/Vatican',
+    'Europe/Sarajevo', 'Europe/Skopje', 'Europe/Sofia', 'Europe/Stockholm',
+    'Europe/Tallinn', 'Europe/Tirane', 'Europe/Vaduz', 'Europe/Vatican',
     'Europe/Vienna', 'Europe/Vilnius', 'Europe/Warsaw', 'Europe/Zagreb',
-    'Atlantic/Azores', 'Atlantic/Madeira', 'Atlantic/Canary',
-    'Africa/Ceuta', 'Asia/Nicosia'
+    'Europe/Zurich', 'Atlantic/Azores', 'Atlantic/Madeira', 'Atlantic/Canary',
+    'Atlantic/Reykjavik', 'Africa/Ceuta', 'Asia/Nicosia'
   ]);
   let label = 'US$ 490';
   try {
@@ -641,6 +728,9 @@
     const siteUrl = input ? input.value.trim() : '';
     const suffix = siteUrl ? `\nLink ou @ atual: ${siteUrl}` : '';
     const msg = encodeURIComponent(`Olá! Moro fora do Brasil e quero saber se o pacote de site (${label} via Stripe) serve para o meu negócio.${suffix}`);
+    if (typeof window.trackWhatsAppClick === 'function') {
+      window.trackWhatsAppClick({ packageName: 'website_exterior', buttonOrigin: 'ext_enviar_link' });
+    }
     window.open(`https://wa.me/5515981512083?text=${msg}`, '_blank', 'noopener,noreferrer');
   };
 

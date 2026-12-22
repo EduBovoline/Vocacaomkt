@@ -24,8 +24,13 @@ A Vocação Comunicação & Marketing opera no modelo de serviço produtizado (e
 - **Portfólio ao Vivo:** https://vocacao.digital/portfolio
 
 ## Oferta Global (Exterior — Stripe)
-- **Brasileiros no Exterior (PT · USD/EUR/GBP):** https://vocacao.digital/exterior ($490 / €490 / £490 via Stripe, entrega em 4 a 5 dias úteis)
-- **Internacional (EN · USD):** https://vocacao.digital/en ($490 USD via Stripe — 5-Day Website Polish)
+Todas as rotas internacionais incluem pagamento único via Stripe (cartão, Apple Pay, Google Pay) com recibo discriminado para contabilidade, sem mensalidade da Vocação, e fuso BRT/UTC-3 (sobreposição de horário útil com ET, UK/GMT, Portugal e CET/CEST).
+
+- **Brasileiros no Exterior (PT · USD/EUR/GBP):** https://vocacao.digital/exterior (US$ 490 / €490 / £490 via Stripe, entrega em 4 a 5 dias úteis)
+- **United States & Global English (en-US / en):** https://vocacao.digital/en (US$490 via Stripe, uma página com até 7 seções)
+- **United Kingdom & Crown Dependencies (en-GB):** https://vocacao.digital/en-gb (£490 via Stripe, uma página com até 7 seções)
+- **Euro area & Europe (en-IE, DE, NL, FR, ES, IT, AT, BE, FI, GR, CH, NO, SE, DK, PL, CZ, RO, HU, EEA/Bálcãs):** https://vocacao.digital/en-euro (€490 via Stripe, uma página com até 7 seções)
+- **Portugal (pt-PT):** https://vocacao.digital/pt-pt (490 € via Stripe, uma página com até 7 seções)
 
 ---
 

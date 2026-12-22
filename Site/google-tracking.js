@@ -12,9 +12,10 @@
     'Europe/Amsterdam', 'Europe/Andorra', 'Europe/Athens', 'Europe/Berlin', 'Europe/Bratislava', 'Europe/Brussels',
     'Europe/Bucharest', 'Europe/Budapest', 'Europe/Busingen', 'Europe/Copenhagen', 'Europe/Dublin', 'Europe/Helsinki',
     'Europe/Lisbon', 'Europe/Ljubljana', 'Europe/Luxembourg', 'Europe/Madrid', 'Europe/Malta', 'Europe/Monaco',
-    'Europe/Nicosia', 'Europe/Paris', 'Europe/Prague', 'Europe/Riga', 'Europe/Rome', 'Europe/San_Marino',
-    'Europe/Sofia', 'Europe/Stockholm', 'Europe/Tallinn', 'Europe/Vatican', 'Europe/Vienna', 'Europe/Vilnius',
-    'Europe/Warsaw', 'Europe/Zagreb', 'Atlantic/Azores', 'Atlantic/Madeira', 'Atlantic/Canary',
+    'Europe/Nicosia', 'Europe/Oslo', 'Europe/Paris', 'Europe/Prague', 'Europe/Riga', 'Europe/Rome', 'Europe/San_Marino',
+    'Europe/Sofia', 'Europe/Stockholm', 'Europe/Tallinn', 'Europe/Vaduz', 'Europe/Vatican', 'Europe/Vienna',
+    'Europe/Vilnius', 'Europe/Warsaw', 'Europe/Zagreb', 'Europe/Zurich',
+    'Atlantic/Azores', 'Atlantic/Madeira', 'Atlantic/Canary', 'Atlantic/Reykjavik',
     'Africa/Ceuta', 'Asia/Nicosia'
   ]);
 
